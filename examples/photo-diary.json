@@ -1,0 +1,284 @@
+{
+  "application": "Affect Studio",
+  "version": 2,
+  "study": {
+    "title": "Photo diary",
+    "tasks": [
+      {
+        "name": "",
+        "desc": "An illustrative design exercise. The researcher plans one self-report per photograph.",
+        "ctx": "photo",
+        "person": "Photographers",
+        "perspective": "self",
+        "material": [],
+        "exposure": "cue",
+        "other": "",
+        "goal": [
+          "custom"
+        ],
+        "prompt": "How did you feel when you took this photo?",
+        "qualities": "Tiredness, Satisfaction",
+        "measure": "direct",
+        "criterion": "calm",
+        "tie": "force",
+        "time": "after",
+        "replayTarget": "past",
+        "unit": "one",
+        "parts": "Beginning, Middle, End, Overall",
+        "trigger": "participant",
+        "duration": "20",
+        "repeat": "item",
+        "rate": "changes",
+        "hz": "10",
+        "anchor": "elapsed",
+        "source": "",
+        "cue": "pause",
+        "cueText": "Take a moment to recall the scene.",
+        "expression": [
+          "note",
+          "skip"
+        ],
+        "mode": "single",
+        "intensity": "no",
+        "lexicon": "Calm, Happy, Sad, Angry, Anxious, Excited",
+        "account": "text",
+        "referent": "feeling",
+        "must": "yes",
+        "requireNote": "optional",
+        "representation": "sliders",
+        "anchorStyle": "text",
+        "labelStyle": "tags",
+        "scale": "eleven",
+        "anchors": "",
+        "initial": "unset",
+        "help": "",
+        "intScale": "0-5",
+        "origin": "absent",
+        "left": "Item A",
+        "right": "Item B",
+        "device": "touch",
+        "moves": [
+          "drag"
+        ],
+        "playback": [],
+        "layout": "adjacent",
+        "order": "fixed",
+        "present": "once",
+        "orientation": "horizontal",
+        "feedback": "review",
+        "revision": "before",
+        "overwrite": "retain",
+        "ratingHistory": "final",
+        "retention": "raw",
+        "transform": [],
+        "rule": "",
+        "access": "research",
+        "privacy": "Use a photo identifier in place of the image.",
+        "placement": "",
+        "gridHint": "",
+        "alternatives": "",
+        "labelHelp": "",
+        "basis": "",
+        "aim": "",
+        "markScope": "all",
+        "rotation": "",
+        "unlimited": "",
+        "replayLimit": "",
+        "visuals": [],
+        "lightAxis": "",
+        "saturationAxis": "",
+        "lineAxis": "",
+        "lightOrder": "forward",
+        "saturationOrder": "forward",
+        "lineOrder": "forward",
+        "visualRole": "both"
+      }
+    ],
+    "ref": "",
+    "blind": false,
+    "reach": [
+      10
+    ]
+  },
+  "brief": [
+    {
+      "task": "Photograph · After the event · One overall response",
+      "perspective": "self",
+      "prompt": "How did you feel when you took this photo?",
+      "decisions": [
+        {
+          "decision": "Context and perspective",
+          "question": "What are participants responding to?",
+          "answers": [
+            [
+              "Stimulus or context",
+              "Photograph"
+            ],
+            [
+              "What are they rating?",
+              "Their own feelings"
+            ]
+          ]
+        },
+        {
+          "decision": "Reporting goal",
+          "question": "What should the self-report capture?",
+          "answers": [
+            [
+              "Report content",
+              "Custom dimensions"
+            ],
+            [
+              "Which custom dimensions?",
+              "Tiredness, Satisfaction"
+            ]
+          ]
+        },
+        {
+          "decision": "Timing",
+          "question": "When should participants report their feelings?",
+          "answers": [
+            [
+              "Response timing",
+              "After the event"
+            ],
+            [
+              "What is available afterwards?",
+              "A still or brief cue"
+            ]
+          ]
+        },
+        {
+          "decision": "Unit and frequency",
+          "question": "What does one answer cover? Who selects the moments, and how often?",
+          "answers": [
+            [
+              "What does one response describe?",
+              "One overall response"
+            ],
+            [
+              "How often?",
+              "For every item or round"
+            ]
+          ]
+        },
+        {
+          "decision": "Introspection support",
+          "question": "What could help the person notice or recall what they felt without steering them?",
+          "answers": [
+            [
+              "Who are the participants?",
+              "Photographers"
+            ],
+            [
+              "Which support will you offer?",
+              "A pause to reflect"
+            ],
+            [
+              "How would you phrase the cue?",
+              "Take a moment to recall the scene."
+            ]
+          ]
+        },
+        {
+          "decision": "Expression support",
+          "question": "What can people combine, qualify or leave unanswered?",
+          "answers": [
+            [
+              "What else must be possible?",
+              "Add a comment, Prefer not to answer"
+            ]
+          ]
+        },
+        {
+          "decision": "Representation",
+          "question": "How will people understand the response options and the values between them?",
+          "answers": [
+            [
+              "How will they set the ratings?",
+              "Separate sliders"
+            ],
+            [
+              "Which response range?",
+              "0 to 10"
+            ],
+            [
+              "What does the initial position mean?",
+              "Unset"
+            ],
+            [
+              "What helps interpret the response?",
+              "Written anchors"
+            ]
+          ]
+        },
+        {
+          "decision": "Interaction",
+          "question": "Which action enters a response? What else can they do while responding?",
+          "answers": [
+            [
+              "Which input will be available?",
+              "Touch"
+            ],
+            [
+              "Which actions do you need?",
+              "Move a point or slider"
+            ],
+            [
+              "Where is the control?",
+              "Beside the stimulus"
+            ],
+            [
+              "How do the sliders run?",
+              "Horizontal"
+            ],
+            [
+              "What order should the questions follow?",
+              "Ratings first"
+            ],
+            [
+              "How is this item presented?",
+              "One exposure"
+            ]
+          ]
+        },
+        {
+          "decision": "Feedback and revision",
+          "question": "How do they know what will be saved? When may they correct it?",
+          "answers": [
+            [
+              "What can people see before submitting?",
+              "Review the response"
+            ],
+            [
+              "What can change after submission?",
+              "Lock the submitted answer"
+            ]
+          ]
+        },
+        {
+          "decision": "Recorded data",
+          "question": "What information should be recorded?",
+          "answers": [
+            [
+              "Which ratings should the record keep?",
+              "Final ratings only"
+            ],
+            [
+              "What should accompany the response?",
+              "Original response and referent"
+            ],
+            [
+              "Who should be able to access the response?",
+              "Study team"
+            ],
+            [
+              "What should remain private?",
+              "Use a photo identifier in place of the image."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

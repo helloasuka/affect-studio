@@ -1,0 +1,67 @@
+One track, three reports
+
+Design brief · All tasks configured
+
+Task 1 · Music or sound · After the event · Parts and overall
+
+“How did you feel while listening?”
+
+Context and perspective
+What are participants responding to?
+Stimulus or context — Music or sound
+What are they rating? — Their own feelings
+
+Reporting goal
+What should the self-report capture?
+Report content — Valence, Arousal
+How will you obtain valence and arousal? — Ask for both ratings
+
+Timing
+When should participants report their feelings?
+Response timing — After the event
+What is available afterwards? — Recall without replay
+
+Unit and frequency
+What does one answer cover? Who selects the moments, and how often?
+What does one response describe? — Parts and overall
+Which parts should people rate? — Opening, Ending, Overall
+
+Introspection support
+What could help the person notice or recall what they felt without steering them?
+Who are the participants? — Listeners
+Which support will you offer? — A pause to reflect
+How would you phrase the cue? — Take a moment to recall the music.
+
+Expression support
+What can people combine, qualify or leave unanswered?
+What else must be possible? — Prefer not to answer
+
+Representation
+How will people understand the response options and the values between them?
+How will they set the ratings? — Separate sliders
+Which response range? — 1 to 5
+What does the initial position mean? — Unset
+What helps interpret the response? — Written anchors
+
+Interaction
+Which action enters a response? What else can they do while responding?
+Which input will be available? — Touch
+Which actions do you need? — Move a point or slider
+Where is the control? — On a separate screen
+How do the sliders run? — Horizontal
+What order should the questions follow? — Ratings first
+How is this item presented? — One exposure
+
+Feedback and revision
+How do they know what will be saved? When may they correct it?
+What can people see before submitting? — Review the response
+What can change after submission? — Lock the submitted answer
+
+Recorded data
+What information should be recorded?
+Which ratings should the record keep? — Initial ratings and any revisions
+What should accompany the response? — Original response and referent
+Who should be able to access the response? — Study team
+What should remain private? — Keep the rehearsal free of identifying details.
+
+Ask what the interface helped people notice and what they could not express. Inspect original responses before interpreting derived labels.

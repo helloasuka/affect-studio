@@ -1,0 +1,284 @@
+{
+  "application": "Affect Studio",
+  "version": 2,
+  "study": {
+    "title": "One track, three reports",
+    "tasks": [
+      {
+        "name": "",
+        "desc": "Compare the listener’s own valence and arousal during the opening and ending of one track. Let the track play uninterrupted. Afterwards, ask about each part and then about the track as a whole. Treat the overall ratings as a separate report.",
+        "ctx": "audio",
+        "person": "Listeners",
+        "perspective": "self",
+        "material": [],
+        "exposure": "memory",
+        "other": "",
+        "goal": [
+          "v",
+          "a"
+        ],
+        "prompt": "How did you feel while listening?",
+        "qualities": "Tiredness, Satisfaction",
+        "measure": "direct",
+        "criterion": "calm",
+        "tie": "force",
+        "time": "after",
+        "replayTarget": "past",
+        "unit": "parts",
+        "parts": "Opening, Ending, Overall",
+        "trigger": "participant",
+        "duration": "20",
+        "repeat": "once",
+        "rate": "changes",
+        "hz": "10",
+        "anchor": "elapsed",
+        "source": "",
+        "cue": "pause",
+        "cueText": "Take a moment to recall the music.",
+        "expression": [
+          "skip"
+        ],
+        "mode": "single",
+        "intensity": "no",
+        "lexicon": "Calm, Happy, Sad, Angry, Anxious, Excited",
+        "account": "text",
+        "referent": "feeling",
+        "must": "yes",
+        "requireNote": "optional",
+        "representation": "sliders",
+        "anchorStyle": "text",
+        "labelStyle": "tags",
+        "scale": "five",
+        "anchors": "",
+        "initial": "unset",
+        "help": "",
+        "intScale": "0-5",
+        "origin": "absent",
+        "left": "Item A",
+        "right": "Item B",
+        "device": "touch",
+        "moves": [
+          "drag"
+        ],
+        "playback": [],
+        "layout": "separate",
+        "order": "fixed",
+        "present": "once",
+        "orientation": "horizontal",
+        "feedback": "review",
+        "revision": "before",
+        "overwrite": "retain",
+        "ratingHistory": "reviewed",
+        "retention": "raw",
+        "transform": [],
+        "rule": "",
+        "access": "research",
+        "privacy": "Keep the rehearsal free of identifying details.",
+        "placement": "",
+        "gridHint": "",
+        "alternatives": "",
+        "labelHelp": "",
+        "basis": "",
+        "aim": "",
+        "markScope": "all",
+        "rotation": "",
+        "unlimited": "",
+        "replayLimit": "",
+        "visuals": [],
+        "lightAxis": "",
+        "saturationAxis": "",
+        "lineAxis": "",
+        "lightOrder": "forward",
+        "saturationOrder": "forward",
+        "lineOrder": "forward",
+        "visualRole": "both"
+      }
+    ],
+    "ref": "",
+    "blind": false,
+    "reach": [
+      10
+    ]
+  },
+  "brief": [
+    {
+      "task": "Music or sound · After the event · Parts and overall",
+      "perspective": "self",
+      "prompt": "How did you feel while listening?",
+      "decisions": [
+        {
+          "decision": "Context and perspective",
+          "question": "What are participants responding to?",
+          "answers": [
+            [
+              "Stimulus or context",
+              "Music or sound"
+            ],
+            [
+              "What are they rating?",
+              "Their own feelings"
+            ]
+          ]
+        },
+        {
+          "decision": "Reporting goal",
+          "question": "What should the self-report capture?",
+          "answers": [
+            [
+              "Report content",
+              "Valence, Arousal"
+            ],
+            [
+              "How will you obtain valence and arousal?",
+              "Ask for both ratings"
+            ]
+          ]
+        },
+        {
+          "decision": "Timing",
+          "question": "When should participants report their feelings?",
+          "answers": [
+            [
+              "Response timing",
+              "After the event"
+            ],
+            [
+              "What is available afterwards?",
+              "Recall without replay"
+            ]
+          ]
+        },
+        {
+          "decision": "Unit and frequency",
+          "question": "What does one answer cover? Who selects the moments, and how often?",
+          "answers": [
+            [
+              "What does one response describe?",
+              "Parts and overall"
+            ],
+            [
+              "Which parts should people rate?",
+              "Opening, Ending, Overall"
+            ]
+          ]
+        },
+        {
+          "decision": "Introspection support",
+          "question": "What could help the person notice or recall what they felt without steering them?",
+          "answers": [
+            [
+              "Who are the participants?",
+              "Listeners"
+            ],
+            [
+              "Which support will you offer?",
+              "A pause to reflect"
+            ],
+            [
+              "How would you phrase the cue?",
+              "Take a moment to recall the music."
+            ]
+          ]
+        },
+        {
+          "decision": "Expression support",
+          "question": "What can people combine, qualify or leave unanswered?",
+          "answers": [
+            [
+              "What else must be possible?",
+              "Prefer not to answer"
+            ]
+          ]
+        },
+        {
+          "decision": "Representation",
+          "question": "How will people understand the response options and the values between them?",
+          "answers": [
+            [
+              "How will they set the ratings?",
+              "Separate sliders"
+            ],
+            [
+              "Which response range?",
+              "1 to 5"
+            ],
+            [
+              "What does the initial position mean?",
+              "Unset"
+            ],
+            [
+              "What helps interpret the response?",
+              "Written anchors"
+            ]
+          ]
+        },
+        {
+          "decision": "Interaction",
+          "question": "Which action enters a response? What else can they do while responding?",
+          "answers": [
+            [
+              "Which input will be available?",
+              "Touch"
+            ],
+            [
+              "Which actions do you need?",
+              "Move a point or slider"
+            ],
+            [
+              "Where is the control?",
+              "On a separate screen"
+            ],
+            [
+              "How do the sliders run?",
+              "Horizontal"
+            ],
+            [
+              "What order should the questions follow?",
+              "Ratings first"
+            ],
+            [
+              "How is this item presented?",
+              "One exposure"
+            ]
+          ]
+        },
+        {
+          "decision": "Feedback and revision",
+          "question": "How do they know what will be saved? When may they correct it?",
+          "answers": [
+            [
+              "What can people see before submitting?",
+              "Review the response"
+            ],
+            [
+              "What can change after submission?",
+              "Lock the submitted answer"
+            ]
+          ]
+        },
+        {
+          "decision": "Recorded data",
+          "question": "What information should be recorded?",
+          "answers": [
+            [
+              "Which ratings should the record keep?",
+              "Initial ratings and any revisions"
+            ],
+            [
+              "What should accompany the response?",
+              "Original response and referent"
+            ],
+            [
+              "Who should be able to access the response?",
+              "Study team"
+            ],
+            [
+              "What should remain private?",
+              "Keep the rehearsal free of identifying details."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

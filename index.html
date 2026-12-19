@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f5fb"><title>Affect Studio · Supporting Design Decisions</title>
+<style>*{box-sizing:border-box}
+:root{--violet:#6345d7;--lav:#f0ecff;--ink:#1f1d36;--muted:#656478;--line:#e4e3eb;--sub:#f8f8fc;--green:#117163;--teal:#e3f6f0;font:100%/1.48 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;font-synthesis:none}
+body{margin:0}button,input,textarea,select{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;padding:0;display:inline-flex;gap:9px;justify-content:center;align-items:center;font-size:.94rem;font-weight:550;min-height:42px;border-radius:11px;transition:background .15s,box-shadow .15s,border-color .15s}button:disabled{cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #8456ed;outline-offset:3px}a{color:var(--violet)}.skip{position:fixed;top:-100px;left:8px;z-index:3;background:white;padding:10px}.skip:focus{top:0}
+header{border-bottom:1px solid var(--line);background:white}.top{max-width:1392px;padding:0 clamp(22px,4vw,70px);height:82px;margin:auto;display:flex;align-items:center}.brand,nav,.slug{display:flex;align-items:center}.brand{gap:10px;font-weight:720;letter-spacing:-.055em;font-size:1.55rem;white-space:nowrap}.slug{border-left:1px solid #dcdbe6;padding-left:22px;margin-left:24px;color:var(--muted);font-size:.95rem}nav{gap:23px;margin-left:auto}nav button{color:#47445d}nav button:hover,.text:hover{color:var(--violet)}svg{vertical-align:middle;flex-shrink:0}i[data-icon]{display:inline-flex}.outline{border:1px solid #d9d7e5;padding:0 16px;background:white;color:#3c3855}.outline:hover{background:#f9f8fe;border-color:#aaa1cf}.outline svg{color:var(--violet)}
+#session{max-width:1392px;display:grid;grid-template-columns:clamp(240px,23vw,314px) minmax(0,1fr);margin:auto;min-height:calc(100vh - 83px)}
+aside{padding:42px clamp(20px,2.4vw,40px) 25px clamp(22px,4vw,70px);background:#f7f7fc;position:relative;border-right:1px solid var(--line)}
+aside:before{content:"";position:absolute;right:100%;top:0;height:100%;width:50vw;background:inherit}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}.wrap{flex-wrap:wrap}
+.progress{font-weight:620;font-size:1rem;letter-spacing:-.015em}.progress small{font-size:.875rem;font-weight:550;color:var(--violet)}.track{display:flex;gap:4px;margin:14px 0 31px}.track span{height:5px;border-radius:6px;flex:1;background:#e1e0ee}.track .filled{background:var(--violet)}
+.phase,.kicker{font-size:.79rem;letter-spacing:.095em;text-transform:uppercase;font-weight:650;color:#747489}.phase{margin:23px 0 7px}.kicker{color:var(--violet);margin:0 0 10px}
+.navitem{display:flex;justify-content:flex-start;gap:12px;min-height:43px;line-height:1.18;margin:1px -11px;width:calc(100% + 22px);padding:7px 10px;color:#434059;font-size:.93rem;text-align:left;font-weight:500}.navitem:enabled:hover{background:#eeedf6}.navitem:disabled{color:#707080}.num{width:24px;height:24px;border:1px solid #d5d4e3;font-size:.8rem;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:#fff}.navitem.done .num{background:#e3defc;color:#5436cd;border-color:transparent}.navitem.active,.navitem.active:hover{color:#5235bf;font-weight:650;background:#eae6fc}.active .num{background:var(--violet);color:#fff;border-color:transparent}.reset{font-size:.9rem;color:var(--muted);margin:24px 0 0}.mobileOnly{display:none}
+main{width:100%;max-width:970px;padding:clamp(38px,3.8vw,60px) clamp(36px,6.1vw,94px) 46px;outline:none}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,2.65vw,2.6rem);font-weight:660;letter-spacing:-.045em;line-height:1.15;text-wrap:balance}h2{font-size:1.65rem;letter-spacing:-.035em;line-height:1.22}h3{font-size:1.13rem;letter-spacing:-.017em;margin:19px 0 7px}.lead{color:var(--muted);margin:11px 0 27px;font-size:1.05rem;line-height:1.5;max-width:75ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.choice{position:relative;display:flex;text-align:left;border:1.3px solid #dfdee9;border-radius:17px;background:#fff;box-shadow:0 2px 3px #37305905;line-height:1.35;min-width:0}.card{flex-direction:column;padding:17px 9px 16px;gap:7px;font-size:1.02rem;letter-spacing:-.015em;font-weight:600;min-height:clamp(142px,16.9vh,171px)}.card svg.art{width:112px;height:82px}.pick{height:19px;width:19px;flex-shrink:0;border-radius:100%;border:1.5px solid #ceccdc;background:white;display:grid;place-items:center}.card .pick{position:absolute;top:15px;right:15px}.card:enabled:hover,.choice:enabled:hover{border-color:#9c85ef;box-shadow:0 3px 12px #3425500b}.card.chosen,.choice.chosen,.pill.chosen{border-color:var(--violet);box-shadow:0 0 0 .6px var(--violet);background:#f8f6ff}.chosen .pick{border-color:var(--violet);background:var(--violet)}.chosen .pick:after{content:"";width:7px;height:7px;background:white;border-radius:50%}.multi .pick{border-radius:5px}.multi .chosen .pick:after{width:8px;height:4px;border-bottom:2px solid white;border-left:2px solid white;background:none;border-radius:0;transform:translateY(-1px) rotate(-45deg)}
+label,.label{display:block;font-weight:590;font-size:.98rem;margin-bottom:8px}.optional,small,.note{font-weight:400;font-size:.89rem;color:var(--muted)}.inputblock{margin-top:24px}.inputblock p{margin:7px 0 0}.optional{margin-left:5px}
+textarea,input[type=text]{font-weight:400;font-size:1rem;border:1.3px solid #dad9e5;background:white;width:100%;border-radius:12px;line-height:1.45;padding:13px 15px;display:block}textarea{min-height:81px;resize:vertical}textarea::placeholder,input::placeholder{color:#78768b}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:15px;margin-top:27px;border-top:1px solid var(--line);padding-top:22px}.primary{background:var(--violet);color:white;min-height:48px;min-width:145px;border-radius:12px;padding:0 23px;font-size:1rem}.primary:enabled:hover{background:#5233c5}.primary:disabled{background:#e1def2;color:#696581}.actions .primary{margin-left:auto}.text{color:var(--muted);padding:0 4px}.hint{display:flex;align-items:center;gap:8px;color:#706e80;font-size:.875rem}.hint svg{color:var(--violet)}
+.options{display:grid;gap:11px}.choice{align-items:flex-start;justify-content:flex-start;padding:17px 18px;gap:14px;width:100%;border-radius:13px}.choice .pick{margin-top:2px}.choice b{display:block;font-weight:610;font-size:1.03rem;letter-spacing:-.012em}.explain{display:block;font-weight:400;font-size:.96rem;line-height:1.4;color:#646276;margin-top:4px}.choice:disabled{background:#f6f6f9;color:#747286}.choice .tag{font-size:.76rem;letter-spacing:0;border-radius:6px;display:inline-block;color:#0b6958;background:var(--teal);font-weight:550;margin-left:7px;padding:3px 7px;vertical-align:middle}.callout{border-radius:13px;background:#f4f2ff;color:#4f4776;padding:16px 18px;margin:18px 0 0;font-size:.965rem}.callout .text{min-height:30px;color:#5333c3;text-decoration:underline;padding:0}.callout strong{font-weight:620;color:#5139a1}.fields{display:flex;gap:13px;margin-top:18px}.fields>div{flex:1;min-width:0}.fields label{font-size:.92rem}.error{color:#a1273d;font-size:.94rem;margin-top:10px}.error:empty{display:none}dialog{border:none;border-radius:22px;padding:30px;width:min(560px,93vw);max-height:88dvh;box-shadow:0 25px 100px #25203b28;color:inherit}dialog::backdrop{background:#24203850;backdrop-filter:blur(3px)}dialog p{margin:12px 0;color:#57566b}dialog .choice{margin:12px 0}dialog h3{margin-top:22px}dialog .close{min-width:38px;min-height:38px;color:#52516a;background:var(--sub)}body:has(dialog[open]){overflow:hidden}
+@media(min-width:1450px){main{margin:0 auto}}
+@media(max-width:1060px){main{padding:37px 36px}.slug{display:none}.card{min-height:142px}.cards{gap:12px}.card svg.art{width:98px;height:75px}aside{padding-left:26px}.card{font-size:.97rem}.hint{max-width:67%}}
+@media(max-width:850px){#session{display:block}aside{border-right:none;border-bottom:1px solid var(--line);padding:14px 5%;}.mobileOnly{display:inline-flex}.desktopOnly{display:none}.track{margin:10px 0 0}.progress{font-size:.93rem}.progress button{min-height:24px;font-size:.92rem;color:var(--violet)}.top{height:70px;padding:0 5%}main{padding:30px 5% 40px}.brand{font-size:1.38rem;gap:6px}.brand img{width:35px;height:35px}nav{gap:17px}.mobile-rail{padding:12px 11px}.mobile-rail .phase{margin-top:13px}}
+@media(max-width:595px){.top{height:64px}.brand{font-size:1.21rem}.brand img{width:31px;height:31px}nav{gap:9px}nav button span{display:none}nav button{min-width:32px}nav .outline{font-size:.86rem;padding:0 10px;min-height:37px;gap:5px}nav .outline svg{display:none}.cards{grid-template-columns:1fr 1fr;gap:10px}.card{min-height:115px;padding:12px 4px;gap:5px;font-size:.94rem;border-radius:14px}.card svg.art{width:78px;height:60px}.card .pick{width:16px;height:16px;right:9px;top:9px}.lead{font-size:1rem;margin:10px 0 18px}.kicker{font-size:.76rem}h1{font-size:1.85rem}.choice{padding:14px 12px;gap:10px}.explain{font-size:.93rem}.actions{margin-top:20px;padding-top:16px}.actions .primary{min-width:112px;padding:0 16px}.actions .hint{font-size:.8rem}.hint svg{display:none}.inputblock{margin-top:18px}.actions{gap:9px}.fields{flex-wrap:wrap}.fields>div{min-width:100%}dialog{padding:22px}.note{font-size:.87rem}.optional{font-size:.82rem}}
+@media(max-width:365px){nav .outline{padding:0 6px;font-size:.8rem}nav{gap:1px}.brand{font-size:1.07rem}.card{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.result{padding:24px;border-radius:20px;background:#f8f7fd;border:1px solid #e6e3f6}.result h2{margin-bottom:12px;overflow-wrap:anywhere}.result .row{margin-top:22px}.result .outline{min-height:48px}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 18px}.summary>div{border:1px solid var(--line);border-radius:12px;padding:14px;overflow-wrap:anywhere}.summary small{display:block;color:#575373;margin:3px 0 6px}.summary button{min-height:28px;float:right;color:var(--violet);font-size:.89rem}.summary button:hover{text-decoration:underline}.summary .explain{font-size:.9rem}.lead,.result,.choice,.callout,.record{overflow-wrap:anywhere}
+dialog h2{font-size:1.38rem}dialog .primary{min-width:100px}.prompt{margin:18px 0 14px;line-height:1.35;font-size:1.29rem;overflow-wrap:anywhere}.pv{padding-top:8px}.pv label,.pv b{overflow-wrap:anywhere}.pv .label{margin-top:18px}.pv .note{font-size:.88rem;margin:5px 0 10px}.pv .outline{min-height:40px;padding:6px 12px}.pv input[type=range]{width:100%;accent-color:var(--violet);margin:7px 0;cursor:pointer;height:25px}.pv input[type=range].untouched{opacity:.55}.pv small{font-size:.84rem;max-width:48%}.pv small+small{text-align:right}.pv output{white-space:nowrap;color:var(--violet);font-size:.92rem}.pill,.five button,.matrix button{border:1px solid #dcd9ea;padding:7px 13px;font-size:.95rem;overflow-wrap:anywhere}.pill:hover,.five button:hover{border-color:var(--violet)}.pv .row{gap:8px}.pv .chosen,.five button.chosen,.matrix button.chosen{color:white;background:var(--violet);border-color:var(--violet)}.wordlist{display:grid;gap:6px}.wordlist .pill{justify-content:flex-start}.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}.matrix,.plane{width:min(265px,100%);aspect-ratio:1;margin:7px auto;position:relative}.matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.matrix button{padding:0;min-height:0;background:#f0ecff;border-radius:5px;font-size:.82rem;color:#524282}.matrix button:hover{border-color:var(--violet)}
+.plane{border-radius:9px;touch-action:none;cursor:crosshair;background-color:#f5f2ff;background-image:linear-gradient(to right,#dbd7ed 1px,transparent 1px),linear-gradient(to bottom,#dbd7ed 1px,transparent 1px);background-size:10% 10%;border:1px solid #d8d1ee}.plane:before,.plane:after{content:"";position:absolute;background:#ada4cf;pointer-events:none}.plane:before{top:0;bottom:0;left:50%;width:1px}.plane:after{left:0;right:0;top:50%;height:1px}.dot{position:absolute;background:var(--violet);border-radius:50%;height:18px;width:18px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 1px 5px #312d7170;z-index:1;pointer-events:none}.axis{text-align:center;font-size:.9rem;margin:4px 0;color:#49416c;overflow-wrap:anywhere}.pv .value{text-align:center;display:block;margin:10px 0;white-space:normal;overflow-wrap:anywhere}.pv .callout{margin:10px 0 16px}.record{white-space:pre-wrap;border-radius:12px;padding:16px;background:#f6f5fb;font-size:.98rem;line-height:1.6;margin:14px 0;max-height:42vh;overflow:auto}.record img{width:100%;background:#fff;border-radius:8px}.pv canvas{width:100%;height:auto;border-radius:14px;border:1px solid #c7c1df;touch-action:none;cursor:crosshair}.pv .actions{margin-top:16px;padding-top:16px;flex-wrap:wrap}.pv .text{color:#58459b}.pv .hint{display:block;margin:10px 0;color:#595170}.pv details{margin-bottom:10px}.pv summary{color:#5633c9;cursor:pointer}.pv details p{margin:6px 0;font-size:.94rem}.pv .badge{color:var(--green);font-size:.86rem;background:var(--teal);border-radius:6px;padding:4px 9px}.livebar{background:var(--sub);padding:10px;border-radius:12px;margin-bottom:12px}.pv .livebar .primary{min-height:38px;padding:0 12px;font-size:.91rem}.pv .livebar .note{margin:0}.pv .actionMore{margin-top:18px}.pv .error{color:#922736}.radioMark{width:16px;height:16px;border:1px solid currentColor;border-radius:4px;display:grid;place-items:center}.chosen .radioMark{background:white;color:var(--violet)}
+@media(max-width:600px){.summary{grid-template-columns:1fr}.result{padding:17px}.result h2{font-size:1.36rem}.pv .actions .primary{min-width:86px}.pv .actions{gap:5px}.actions .text{font-size:.88rem}.actions button.outline{padding:0 11px}.actions .primary{font-size:.93rem}.pv .pill{font-size:.93rem}}
+
+.impact{margin-top:16px}.impact h3{margin:0 0 6px;font-size:1rem;color:#176857}.impact p{font-size:.96rem;line-height:1.55}.impact>div{border:1px solid #d5ebe1;background:#f7fcfa;padding:16px}
+
+[hidden]{display:none!important}.questions .field{margin:0;padding:22px 0;border-bottom:1px solid #eeedf5}.questions .first{padding-top:0}.questions .field:last-child{border:0}.field .note{margin:0 0 11px;line-height:1.55}.field input+.note,.field textarea+.note{margin:5px 0 0}.field .label{font-size:1.045rem;color:#282540;line-height:1.43}.pickSet{display:flex;flex-wrap:wrap;gap:9px}.opt{padding:10px 14px;border:1px solid #dcdaea;background:#fff;line-height:1.32;text-align:left;justify-content:flex-start;font-weight:500;min-height:44px;font-size:.98rem}.opt .pick{width:17px;height:17px}.opt.chosen{color:#5333bf;background:#f6f3ff;border-color:#785de2;box-shadow:0 0 0 .4px #785de2}.opt:hover{border-color:#9f8eed}.filters{margin:15px 0 0;gap:6px}.filters .opt{padding:7px 12px;font-size:.9rem;min-height:37px}.wide{width:min(780px,94vw)}#caseList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#caseList .choice{margin:0;padding:17px}#caseList b{margin:6px 0}#caseList small{color:#6746c5}.taskSwitch{width:100%;margin-bottom:20px;justify-content:space-between;border:1px solid #dedbea;background:#fff;color:#5639b8;padding:0 13px}.progress{font-size:.98rem}.phase{margin-top:19px}.track{margin-bottom:25px}.reset{margin:13px 15px 0 0;display:flex}.navitem[data-act=brief]{padding-left:12px;gap:15px}.questions .cards{gap:14px}.promptSample,.ref{background:#f0f8f6;padding:15px 18px;border:1px solid #dbefea;border-radius:13px;margin:12px 0 22px;overflow-wrap:anywhere}.ref small,.promptSample small{font-weight:600;color:#145f51}.ref .text,.promptSample .text{font-size:.88rem;color:#4e35bc;min-height:25px}.ref p,.promptSample p{color:#24564e;margin-top:4px}.taskline,.checkrow{padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.taskline h3{margin:4px 0;font-size:1.05rem}.taskline .row{justify-content:flex-end}.actionMore{margin-top:20px}.checkrow small{display:block}.good,.diff{font-size:.89rem;white-space:nowrap;background:#e6f4f0;border-radius:8px;color:#0d6758;padding:4px 9px}.diff{background:#fff0d6;color:#894506}.briefBtns{margin-bottom:24px}.briefBtns .outline{min-height:48px}.result{margin-bottom:16px}.result .subline,.quoted{color:#58546f;line-height:1.5}.result .quoted{margin:14px 0;color:#3e356e;font-size:1.08rem;font-style:italic}.result summary{margin-top:18px;border-top:1px solid #dfdbea;padding-top:16px;color:#5036b0;cursor:pointer;font-size:.96rem;font-weight:580}.decision h3{margin:0;font-size:1rem}.decision{padding:12px 0;border-bottom:1px solid var(--line)}.summaryLine{display:grid;grid-template-columns:42% 1fr;gap:15px;margin-top:7px;line-height:1.4;font-size:.93rem}.summaryLine small{font-size:.9rem}.result button.text{color:#533da6}.pv .label{margin-top:16px}.pv .times{display:flex;flex-wrap:wrap;gap:8px}.times label{flex:1;min-width:106px}.pv input[type=number]{display:block;border:1px solid #cecadd;border-radius:9px;padding:10px;width:100%;font-size:1rem;font-weight:400}.stepscale{display:flex;gap:5px;flex-wrap:wrap}.stepscale button{flex:1;padding:5px;min-width:31px}.pv .media{border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.94rem}.media input{display:block;max-width:100%;padding:5px 0;font-size:.9rem}.media video,.media img,.media audio{width:100%;max-height:210px;object-fit:contain}.plane.disc{border-radius:50%}.pv .record,.record{font-size:.94rem;line-height:1.65}.record b{font-weight:600;color:#5943ae;text-transform:capitalize}.pv .actions .text{font-size:.9rem}#tick{color:#5a517e;font-size:.92rem}details summary{cursor:pointer}.modalHead{margin-bottom:16px}#modal .modalHead>h2{overflow-wrap:anywhere}.pv .prompt{margin-top:9px}.modalHead .close{flex-shrink:0}header nav{gap:15px}#session main{padding-top:42px;padding-bottom:58px}.top .slug{font-size:.9rem}.actions{margin-top:19px}.lead{margin-bottom:23px}.hint{max-width:100%}.checkrow span{min-width:0}button[disabled]{opacity:.85}
+@media(min-width:851px){#session aside{padding-top:32px}.taskSwitch{margin-bottom:20px}.navitem{font-size:.92rem;min-height:39px}.navitem .num{width:22px;height:22px}.field.first .card{min-height:137px;padding:12px 5px}.field.first .card .art{height:74px}.questions .field:first-child{padding-bottom:18px}.questions .field:first-child+.field{padding-top:16px}#session main h1{font-size:clamp(2rem,2.38vw,2.4rem)}}
+@media(max-width:850px){.taskSwitch{width:auto;margin:0 0 7px;padding:1px 9px;min-height:28px;font-size:.86rem}#session aside{padding-top:11px;padding-bottom:11px}#session main{padding-top:26px}.navitem{min-height:36px}.taskSwitch svg{width:15px}}
+@media(max-width:600px){.top{padding:0 4%}.top nav{gap:6px}.top nav .outline:last-child svg{display:block}.top nav .outline:last-child{padding:0 7px}.top nav .outline{padding:0 9px}.brand{font-size:1.18rem}#session main h1{font-size:1.7rem}.field .label{font-size:1rem}.pickSet{gap:7px}.opt{padding:9px 11px;font-size:.92rem}.questions .field{padding:17px 0}.questions .field.first{padding-top:0}.questions .cards{gap:10px}.field .note{font-size:.91rem}#caseList{grid-template-columns:1fr}.filters .opt{font-size:.85rem;padding:6px 10px}.summaryLine{grid-template-columns:1fr;gap:2px}.taskline{align-items:flex-start;flex-direction:column}.taskline .row{gap:8px}.actions .text{font-size:.87rem}.ref .flex,.briefBtns{flex-wrap:wrap}.result .row{gap:8px}.ref{padding:11px 13px}.ref .flex{gap:2px}.pv .actions .primary{max-width:100%}.briefBtns .primary{width:100%}.pv .times{display:grid;grid-template-columns:1fr 1fr}.pv .times label{min-width:0}}
+@media(max-width:360px){.top nav{gap:2px}.top .brand{font-size:1.03rem}.top nav .outline{font-size:.8rem}#session main h1{font-size:1.56rem}.questions .cards{gap:7px}.opt{font-size:.9rem}.primary{padding:0 13px}}
+
+.tipOption{display:inline-flex;position:relative;max-width:100%;min-width:0}
+.pickSet .tipOption>.opt{width:100%;padding-right:2.55rem}
+.tipButton{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:2.25rem;min-height:0;height:calc(100% - 5px);color:#706988;border-radius:8px;cursor:help;touch-action:manipulation}
+.tipButton:hover,.tipButton:focus-visible,.tipButton[aria-expanded=true]{background:#eae5ff;color:#4f34b4}
+.tipOption .opt.chosen+.tipButton{color:#5a3ec4}
+.optionHelp{position:fixed;z-index:90;top:0;left:0;width:max-content;max-width:min(18rem,calc(100vw - 20px));padding:11px 14px;border:1px solid #423961;border-radius:12px;background:#28213f;color:#fff;font-size:.92rem;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;overflow-wrap:anywhere;box-shadow:0 6px 20px #21114320;pointer-events:auto}
+.optionHelp::before{content:"";position:absolute;left:var(--pin);width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:#28213f}
+.optionHelp[data-side=above]::before{bottom:-5px}
+.optionHelp[data-side=below]::before{top:-5px}
+@media (max-height:300px){.optionHelp{max-height:45vh;overflow-y:auto}}
+@media (pointer:coarse){.tipButton{cursor:pointer;width:2.5rem}.pickSet .tipOption>.opt{padding-right:2.85rem}}
+.tipBar{gap:8px;margin-top:3px}.designTip>.tipButton{position:static;transform:none;width:auto;height:auto;min-height:37px;padding:6px 11px;background:#f3f0ff;color:#5239a9;font-size:.91rem;gap:6px;border-radius:10px}
+.designTip>.tipButton:hover,.designTip>.tipButton[aria-expanded=true]{background:#e8e2ff}
+.guideLabel{display:flex;align-items:center;gap:6px;font-size:.88rem;color:#5033ad;font-weight:600;margin-bottom:5px}
+.wordingCard{padding:10px 15px 15px;background:#fff;border:1px solid #e2dff2;border-radius:14px;margin:17px 0 12px}
+.wordingCard small{color:#4d446d;font-size:.9rem;font-weight:600}.result .wordingCard .quoted{margin:4px 0 0;color:#282140;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.wordingCard .text{min-height:36px;font-size:.92rem;white-space:nowrap}
+.wordingActions{display:flex;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap;gap:12px}.wordingActions .primary{min-width:0;padding:0 15px;min-height:42px}
+.analysisNote{margin:8px 0 14px;font-size:.92rem;color:#575169}
+#wordingText{font-size:1.05rem;line-height:1.55}.pv h3.prompt{white-space:pre-wrap}
+.stepIntro{margin-bottom:clamp(1.25rem,2.1vw,1.75rem)}
+#session main .stepIntro .stepTopic{font-size:clamp(2rem,1.52rem + 1.65vw,3rem);line-height:1.1;letter-spacing:-.04em;font-weight:720;color:#5336bf;text-wrap:balance;overflow-wrap:anywhere}
+.stepIntro .stepQuestion{margin-top:.7rem;font-size:clamp(1.16rem,1rem + .48vw,1.42rem);line-height:1.32;font-weight:560;color:var(--ink);letter-spacing:-.018em;text-wrap:pretty;overflow-wrap:anywhere}
+.stepIntro .lead{margin:.45rem 0 0;font-size:1rem;line-height:1.5}
+@media(max-width:600px){.stepIntro .stepQuestion{margin-top:.55rem}.stepIntro .lead{margin-top:.38rem}}
+.participantField .selectWrap{position:relative;max-width:31rem}
+.participantField select{appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:48px;padding:.7rem 2.8rem .7rem .95rem;border-radius:12px;border:1.3px solid #dad9e5;background:#fff;color:var(--ink);font-size:1rem;cursor:pointer;text-overflow:ellipsis}
+.participantField select:hover{border-color:#9f8eed}
+.participantField select:focus-visible{outline:3px solid #8456ed;outline-offset:3px}
+.participantField .selectWrap svg{pointer-events:none;position:absolute;top:50%;right:.95rem;transform:translateY(-50%);width:20px;height:20px;color:#5a478e}
+#customGroup{margin-top:15px;max-width:31rem}
+
+/* Optional scale cues and a separate, unrecorded design preview */
+.visualPick.pickSet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.6rem),1fr));gap:10px}
+.visualPick .opt{flex:1;align-items:flex-start;min-width:0}
+.visualPick .pick{flex:none;margin-top:2px}
+.visualName{flex:1;min-width:0;overflow-wrap:anywhere}
+.visualArt,.visualLive,.visualRamp{display:block;width:100%;border-radius:8px;overflow:hidden;pointer-events:none}
+.visualArt{height:100%;box-shadow:inset 0 0 0 1px #2613540b}
+.visualArt svg{display:block;width:100%;height:100%}
+.visualRamp{display:flex;gap:3px;height:29px;margin:6px 0}
+.visualRamp .visualArt{flex:1;min-width:0;border-radius:4px}
+.visualName .visualRamp{height:19px;margin:8px 0 0}
+.visualName .visualRamp .visualArt{border-radius:3px}
+.visualLive{height:55px;margin:6px 0;background:#fafafd}
+.visualLive:empty{border:1px dashed #d2cfdf}
+.visualLive svg{max-width:18rem;margin:auto}
+.visualSetup{margin:18px 0;display:grid;gap:11px}
+.mappingRow{display:grid;align-items:center;gap:10px;grid-template-columns:1fr 1fr 1fr;font-weight:550;font-size:.93rem}
+.mappingRow select{width:100%;min-width:0;border:1px solid #d6d3e6;background:white;padding:8px 10px;border-radius:9px;font-weight:450;min-height:44px}
+.mappingRow select:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.mappingOnly{font-weight:450;overflow-wrap:anywhere}
+.visualTrial{border-radius:15px;border:1px solid #e6e2f5;padding:16px;background:#faf9ff;margin-top:16px}
+.trialTitle{display:flex;align-items:center;gap:7px;color:#5032b1;font-weight:600;font-size:.92rem;margin-bottom:12px}
+.trialCards{display:grid;gap:19px;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.visualDemo{min-width:0}
+.visualDemo label{margin:0;overflow-wrap:anywhere}
+.visualDemo output{font-variant-numeric:tabular-nums;color:#5133b1;font-weight:600}
+.visualDemo input[type=range]{width:100%;margin:1px 0;height:26px;accent-color:var(--violet);cursor:pointer}
+.visualEnds{display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+.visualEnds small:last-child{text-align:right}
+.field .note.visualSource{margin:9px 0 0}
+.stepscale .visualPoint{display:flex;flex-direction:column;gap:3px;border-radius:9px;padding:4px;min-width:3rem}
+.visualPoint .visualArt{height:22px;border-radius:5px}
+.visualKey{margin:10px 0}
+.visualKey>span:first-child{font-size:.92rem;font-weight:550}
+@media(max-width:680px){
+ .mappingRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .mappingRow>span:first-child{grid-column:1/-1}
+ .mappingRow select{padding:7px 4px;font-size:1rem}
+ .visualTrial{padding:12px}
+ .visualPick.pickSet{grid-template-columns:1fr}
+ .visualName{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .visualName>span{width:33%;flex-shrink:0}
+ .visualName .visualRamp{margin:0}
+}
+#suggestionNotice{min-height:56px;overflow-wrap:anywhere}
+#suggestionNotice:empty{background:transparent}
+#labelCheck{overflow-wrap:anywhere}
+#labelCheck .pill[aria-pressed=true]{color:white;background:var(--violet)}
+#labelCheck .row{margin:18px 0}
+#labelCheck .label{display:block;margin-bottom:8px}
+.labelComparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow-wrap:anywhere}
+.labelComparison>div{background:var(--lav);border-radius:11px;padding:13px}
+.labelComparison>div+div{background:var(--teal)}
+.labelComparison small,.labelComparison strong{display:block}
+.labelComparison strong{font-size:1.13rem;margin-top:3px}
+</style></head>
+<body><a class="skip" href="#work">Skip to question</a>
+<header><div class="top">
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc0NmRjIiBzdHJva2Utd2lkdGg9IjIuMSI+PGVsbGlwc2UgY3g9IjI2IiBjeT0iMjYiIHJ4PSIxMSIgcnk9IjI0IiB0cmFuc2Zvcm09InJvdGF0ZSgwIDI2IDI2KSIvPjxlbGxpcHNlIGN4PSIyNiIgY3k9IjI2IiByeD0iMTEiIHJ5PSIyNCIgdHJhbnNmb3JtPSJyb3RhdGUoMTggMjYgMjYpIi8+PGVsbGlwc2UgY3g9IjI2IiBjeT0iMjYiIHJ4PSIxMSIgcnk9IjI0IiB0cmFuc2Zvcm09InJvdGF0ZSgzNiAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDU0IDI2IDI2KSIvPjxlbGxpcHNlIGN4PSIyNiIgY3k9IjI2IiByeD0iMTEiIHJ5PSIyNCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIgMjYgMjYpIi8+PGVsbGlwc2UgY3g9IjI2IiBjeT0iMjYiIHJ4PSIxMSIgcnk9IjI0IiB0cmFuc2Zvcm09InJvdGF0ZSg5MCAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDEwOCAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDEyNiAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDE0NCAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDE2MiAyNiAyNikiLz48L3N2Zz4K" height="43" width="43" alt="">Affect Studio</div>
+<span class="slug">Supporting Design Decisions</span>
+<nav><button data-act="about" aria-label="Framework"><i data-icon="book"></i><span>Framework</span></button><button data-act="library" class="outline"><i data-icon="stack"></i>24 cases</button><button data-act="files" class="outline" aria-label="Save or open a study"><i data-icon="save"></i><span>Study</span></button></nav>
+</div></header>
+<div id="session"><aside id="rail" aria-label="Design progress"></aside><main id="work" tabindex="-1"></main></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<input id="import" type="file" accept=".json,application/json" hidden>
+<template id="intro"><p>This tool helps researchers plan how participants will report their own feelings. It does not rate someone else’s emotion or infer a feeling from behaviour.</p><h3>Decisions about the study</h3><p>Define the event, the person and the reporting goal. Separate the original experience from any replay. Add a linked task when the participant responds at a different phase or about a different unit.</p><h3>Support for the person</h3><p><strong>Introspection</strong> concerns what the person can notice and make sense of. <strong>Expression</strong> concerns what they can communicate. Early suggestions may help people find words but also steer how they interpret a feeling. In step 9, try delaying a label until after the first response. Compare the initial report, the suggestion and the participant’s decision in the example records.</p><h3>From an interaction to a record</h3><p>Choose a representation, input, feedback and record. Test two different intentions in the preview. If they produce identical records, decide whether the distinction matters to your study.</p><p class="note">This is an exploratory prototype. Options depend on earlier choices. All example prompts are illustrative. They have not been empirically validated. This page sends no answers to a server. Save a study file to continue later. Reloading clears the current session.</p><h3>Testing a design</h3><p>Use the 24 cases to try a blank reconstruction or inspect an editable example. Case examples reflect the documented task. Unreported settings are illustrative. Only the person’s own experience belongs in this flow.</p><h3>Research informing the guide</h3>
+<p><a href="https://doi.org/10.1007/978-3-031-42280-5_18" target="_blank" rel="noopener">Nave et al. (2023), INTERACT</a><br>Design ideas from five workshops on how people report their emotions.</p>
+<p><a href="https://ir.cwi.nl/pub/34599/34599D.pdf" target="_blank" rel="noopener">Bota (2024), doctoral thesis, §2.2.1</a><br>Understanding a feeling and fitting it to a questionnaire.</p>
+<p><a href="https://doi.org/10.3390/mti10110110" target="_blank" rel="noopener">Ren et al. (2026), Feeling Tracker</a><br>Using an interface and making sense of its options.</p></template>
+<script>const icons={book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',stack:'<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>',check:'<path d="m5 12 4 4L19 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',bulb:'<path d="M9 18h6M10 21h4M9 15c0-3-4-3-4-7a7 7 0 0 1 14 0c0 4-4 4-4 7z"/>',eye:'<path d="M2 12q10-16 20 0-10 16-20 0z"/><circle cx="12" cy="12" r="3"/>',save:'<path d="M5 3h12l3 3v15H4V3zM8 3v6h8V3M8 21v-8h8v8"/>'}
+function icon(n,w=19){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'}
+const drawings={
+photo:['#eee8ff','#493477','<g transform="rotate(10 57 42)"><rect x="26" y="13" width="70" height="56" rx="6" fill="#c6a9ff"/></g><g transform="rotate(-8 52 48)"><rect x="14" y="20" width="72" height="55" rx="6" fill="white"/><rect x="20" y="26" width="60" height="43" rx="3" fill="#e1d4ff"/><circle cx="62" cy="38" r="6.5" fill="#ffcc72"/><path d="M20 57 37 40Q39 38 41 41L67 69H23Q20 69 20 66Z" fill="#ad86ef"/><path d="m44 69 18-18q2-2 4 0l14 12v3q0 3-3 3z" fill="#8060d6"/></g><path d="m14 13 3 3M23 7v5M9 23l4 1"/>'],
+video:['#ffebe6','#743a43','<g transform="rotate(-4 54 45)"><rect x="21" y="30" width="72" height="44" rx="7" fill="#ff998c"/><path d="M21 43V31h72v12z" fill="#ffe5e1"/><path d="m27 43 9-12h11l-9 12zm24 0 9-12h11l-9 12zm24 0 9-12h9l-9 12z" fill="#e7686e"/><g transform="rotate(-11 21 29)"><rect x="21" y="17" width="72" height="12" rx="3" fill="#fff3ef"/><path d="m25 17 9 12h11l-9-12zm24 0 9 12h11l-9-12zm24 0 9 12h10l-9-12z" fill="#e7686e"/></g><path d="m51 50 15 9-15 8z" fill="white"/></g><path d="m96 18 4-4M98 24h6M90 13V9"/>'],
+talk:['#def6ef','#1c564e','<path d="M13 34c0-13 12-22 31-22s32 9 32 22c0 14-13 23-32 23l-6-1-15 8 3-12C18 49 13 43 13 34Z" fill="#83d8c0"/><path d="M44 52c0-11 13-20 29-20s28 9 28 20c0 7-5 13-13 16l3 10-14-6H67C54 70 44 62 44 52Z" fill="#f3fffb"/><path d="M29 27h26M29 35h9"/><g fill="#217567"><circle cx="61" cy="52" r="2"/><circle cx="72" cy="52" r="2"/><circle cx="83" cy="52" r="2"/></g>'],
+audio:['#e4f0ff','#284e84','<path d="M24 50C18 4 89-9 90 47l-7 1C80 3 28 16 31 51Z" fill="#a9d2fa"/><g transform="rotate(-14 32 56)"><rect x="19" y="41" width="20" height="32" rx="10" fill="#7eaef7"/><rect x="32" y="38" width="10" height="38" rx="5" fill="#d9eaff"/></g><g transform="rotate(14 81 56)"><rect x="75" y="41" width="20" height="32" rx="10" fill="#7eaef7"/><rect x="72" y="38" width="10" height="38" rx="5" fill="#d9eaff"/></g><path d="M49 50v7M55 41v23M61 46v14M67 50v7" stroke-width="3"/><path d="M97 30V17l7-1"/><ellipse cx="93" cy="30" rx="4" ry="3" fill="#7eaef7"/>'],
+daily:['#fff1d2','#754615','<circle cx="42" cy="33" r="13" fill="#ffc853"/><path d="M42 8v6M20 33h4m-1-15 5 4M59 16l-4 5m5 11h6"/><path d="M13 65Q30 47 51 51T96 64" fill="#ffe7a7"/><path d="M14 65q33-12 45-18 17-11 37-3l8 20q-36 11-90 1Z" fill="#ffdc84"/><path d="M57 48q-7 6 4 9t4 13H43q22-7 8-10t6-12Z" stroke-width="1.5" fill="#fff8e4"/><path d="M78 52c-23-1-6-35 0-35 7 0 23 34 0 35Z" fill="#e7a14b"/><path d="M78 60V33m0 12 7-7m-7 3-5-5"/>'],
+other:['#fae6f4','#743d63','<path d="M15 56c16-34 34-21 17-8S14 67 34 64m11 7c15-12 57 1 52-13-3-9-17 1-3 6" fill="none"/><g transform="rotate(40 65 40)"><path d="M55 13q0-5 5-5h10q5 0 5 5v45l-10 18-10-18Z" fill="#ee97c9"/><path d="M55 58h20L65 76Z" fill="#fff2db"/><path d="M61 69h8l-4 7z" fill="#743d63"/><path d="M55 19h20v7H55Z" fill="#fff"/><path d="M62 26v32"/></g><path d="M27 8v13M20 15h14m13 7v8m-4-4h8"/>']}
+function art(k){let [bg,ink,s]=drawings[k];return '<svg class="art" viewBox="0 0 114 86" fill="none" stroke="'+ink+'" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="'+bg+'" stroke="none" d="M8 48C-2 17 43-2 74 9s47 43 22 61S19 81 8 48Z"/>'+s+'</svg>'}
+
+;
+"use strict";
+const steps=["Context and perspective","Reporting goal","Timing","Unit and frequency","Introspection support","Expression support","Representation","Interaction","Feedback and revision","Recorded data"], questions=["What are participants responding to?","What should the self-report capture?","When should participants report their feelings?","What does one answer cover? Who selects the moments, and how often?","What could help the person notice or recall what they felt without steering them?","What can people combine, qualify or leave unanswered?","How will people understand the response options and the values between them?","Which action enters a response? What else can they do while responding?","How do they know what will be saved? When may they correct it?","What information should be recorded?"];
+const phases=['Study setup','Participant support','Interface design'], phase=i=>i<4?0:i<6?1:2;
+const stimuli={photo:'Photograph',video:'Video',talk:'Conversation',audio:'Music or sound',daily:'Daily life',other:'Other context'};
+const contexts={photo:'the photograph',video:'the video',talk:'the conversation',audio:'the sound',daily:'this experience',other:'the experience'};
+const timing={before:'Before exposure',during:'During the event',after:'After the event',replay:'During a later replay',spontaneous:'Self-initiated entry'};
+const units={one:'One overall response',moment:'One moment',parts:'Parts and overall',segment:'Bounded intervals',window:'Selected windows',trace:'Continuous trace',frame:'A selected frame',round:'A conversation or round',post:'A personal post',pair:'A pair of items',events:'Marked events',linked:'Previously marked events'};
+const goalNames={v:'Valence',a:'Arousal',d:'Dominance',custom:'Custom dimensions',labels:'Emotion labels',profile:'Intensity of each emotion',account:'Personal account',compare:'Compare two experiences',mark:'Mark an event'};
+const defaults={name:'',desc:'',ctx:'',person:'',perspective:'self',material:[],exposure:'',other:'',goal:[],prompt:'',qualities:'Tiredness, Satisfaction',measure:'direct',criterion:'calm',tie:'force',time:'',replayTarget:'past',unit:'',parts:'Beginning, Middle, End, Overall',trigger:'participant',duration:'20',repeat:'once',rate:'changes',hz:'10',anchor:'elapsed',source:'',cue:'',cueText:'',expression:[],mode:'single',intensity:'no',lexicon:'Calm, Happy, Sad, Angry, Anxious, Excited',account:'text',referent:'feeling',must:'yes',requireNote:'optional',representation:'',anchorStyle:'text',labelStyle:'tags',scale:'five',anchors:'',initial:'unset',help:'',intScale:'0-5',origin:'absent',left:'Item A',right:'Item B',device:'',moves:[],playback:[],layout:'adjacent',order:'fixed',present:'once',orientation:'horizontal',feedback:'',labelTiming:'off',labelSuggestion:'',revision:'before',overwrite:'retain',ratingHistory:'final',retention:'raw',transform:[],rule:'',access:'research',privacy:'',placement:'',gridHint:'',alternatives:'',labelHelp:'',basis:'',aim:'',markScope:'all',rotation:'',unlimited:'',replayLimit:'',visuals:[],lightAxis:'',saturationAxis:'',lineAxis:'',lightOrder:'forward',saturationOrder:'forward',lineOrder:'forward',visualRole:'both'};
+const task=patch=>Object.assign(JSON.parse(JSON.stringify(defaults)),patch||{});
+const list=v=>[...new Set(String(v||'').split(',').map(x=>x.trim()).filter(Boolean))];
+const has=(t,v)=>t.goal.includes(v),va=t=>has(t,'v')&&has(t,'a'),isTrace=t=>t.unit==='trace',numeric=t=>t.goal.some(k=>['v','a','d','custom'].includes(k)),isPair=t=>has(t,'compare'),isMark=t=>has(t,'mark'),isLive=t=>['during','replay'].includes(t.time),customLabel=t=>has(t,'labels'),express=t=>has(t,'labels')||has(t,'profile'),isGrid=t=>['grid','circle','matrix'].includes(t.representation);
+function dimensions(t){return [...(has(t,'v')?['Valence']:[]),...(has(t,'a')?['Arousal']:[]),...(has(t,'d')?['Dominance']:[]),...(has(t,'custom')?list(t.qualities):[])]}
+const uniq=x=>[...new Set(x)],ends={Valence:['Unpleasant','Pleasant'],Arousal:['Low activation','High activation'],Dominance:['Little control','Full control']};
+const ax=t=>dimensions(t).map((name,i)=>{let l=t.anchors.split(';')[i]?.split('|').map(v=>v.trim());return [name,...(l?.length===2&&l.every(Boolean)?l:(ends[name]||['Not at all','Extremely']))]});
+const nameOf=t=>t.name.trim()||[t.ctx==='other'&&t.other.trim()?t.other.trim():stimuli[t.ctx],timing[t.time],units[t.unit]].filter(Boolean).join(' · ')||'New task';
+function promptFor(t){return t.prompt.trim()||suggestedPrompt(t)}
+function suggestedPrompt(t){
+ const recalled=t.time==='replay'&&t.replayTarget==='past', after=t.time==='after'
+ const moment={frame:'at this moment',segment:'during this part',window:'during this interval',moment:'at that moment',linked:'at the marked moment',round:t.ctx==='talk'?'during this conversation':'during this round',post:'when you wrote this post'}[t.unit]
+ const context={video:'while watching the video',photo:'when you saw the photograph',talk:'during the conversation',audio:'while listening',daily:'at the time',other:'during the activity'}[t.ctx]||'during the experience'
+ if(isPair(t))return 'Which item made you feel '+({calm:'calmer',pleasant:'more pleasant',active:'more activated',strong:'the stronger emotion'}[t.criterion])+'?'
+ if(isMark(t))return recalled?'Mark each moment when you remember a change in how you felt.':'Mark each moment when you notice a change in how you feel.'
+ if(t.mode==='second')return 'Is there a second feeling you would like to name?'
+ if(isTrace(t)){
+  if(recalled)return 'As you follow the replay, trace how you remember feeling during the original event.'
+  if(t.time==='replay')return 'Trace how you feel now as you follow the replay.'
+  return 'Show how you feel as the experience unfolds.'
+ }
+ if(t.unit==='parts'){
+  if(t.time==='replay'&&!recalled)return 'How do you feel as you revisit each part?'
+  if(recalled)return 'Think back to the original experience. How did you feel during each of the parts shown below?'
+  return 'How did you feel during each part'+(list(t.parts).some(p=>/^overall$/i.test(p))?' and overall':'')+'?'
+ }
+ const past=after||recalled
+ const when=recalled?(moment||'during the original experience'):after?(moment||context):t.time==='before'?'before the activity begins':t.time==='replay'?'as you follow the replay':'right now'
+ const lead=recalled&&moment?'Think back to the original experience. ':''
+ const wording=past?'did you feel':'do you feel'
+ if(has(t,'profile')&&t.goal.length===1)return lead+'How strongly '+wording+' each emotion '+when+'?'
+ if(customLabel(t)&&t.goal.length===1){
+  if(t.mode==='dominant')return lead+'Which feeling '+(past?'was':'is')+' strongest '+when+'?'
+  return lead+(t.mode==='several'?'Which words best describe':'Which word best describes')+' how you '+(past?'felt':'feel')+' '+when+'?'
+ }
+ if(t.goal.length===1&&has(t,'v'))return lead+'How pleasant or unpleasant '+(past?'was':'is')+' your experience '+when+'?'
+ if(t.goal.length===1&&has(t,'a'))return lead+'How calm or activated '+wording+' '+when+'?'
+ if(t.goal.length===1&&has(t,'d'))return lead+'How much control '+(past?'did you have':'do you have')+' '+when+'?'
+ return lead+'How '+wording+' '+when+'?'
+}
+function availableUnits(t,prev){
+if(isPair(t))return {pair:units.pair}
+if(isMark(t))return {events:units.events}
+let opts={one:units.one,moment:units.moment}
+if(isLive(t)&&numeric(t))opts.trace=units.trace
+if(!['before','spontaneous'].includes(t.time))Object.assign(opts,{parts:units.parts,segment:units.segment,window:units.window,frame:units.frame})
+Object.assign(opts,{round:units.round,post:units.post})
+if(prev.some(isMark)&&['after','replay'].includes(t.time))opts.linked=units.linked
+return opts}
+function reps(t){if(!numeric(t))return {};let obj={sliders:'Separate sliders',buttons:'Discrete points'};if(dimensions(t).length===2)Object.assign(obj,{grid:'2D plane',circle:'Circular affect map',matrix:'5 × 5 grid'});return obj}
+// A rating stays independent of the visual treatment used to present it.
+const visualChannels={
+ light:{name:'Background lightness',directions:['Light to dark','Dark to light'],tip:'The background of the response changes from pale to dark. The stimulus stays the same.'},
+ saturation:{name:'Colour saturation',directions:['Muted to vivid','Vivid to muted'],tip:'The same hue can look grey or vivid. Check whether people see the difference on their own display.'},
+ line:{name:'Line shape',directions:['Smooth to spiky','Spiky to smooth'],tip:'A rounded wave gradually develops sharp points. Ask what the shape means to the participant.'}
+}
+const visualNames=Object.fromEntries(Object.entries(visualChannels).map(([k,c])=>[k,c.name]))
+function visualAxes(t){
+ const keys=['v','a','d'].filter(k=>has(t,k))
+ const axes=ax(t).map(([name,low,high],j)=>({id:keys[j]||'quality:'+name,key:'d'+j,name,low,high}))
+ const strength={low:{absent:'Not at all',weak:'Mild',unknown:'Low'}[t.origin],high:'Very strong',intensity:true}
+ if(customLabel(t)&&t.intensity==='yes')axes.push({...strength,id:'strength',key:'strength',name:'Label intensity'})
+ if(has(t,'profile'))axes.push({...strength,id:'profile',key:'p0',name:'Each emotion’s intensity'})
+ return axes
+}
+function visualChoices(t){
+ return (t.visuals||[]).filter(k=>Object.hasOwn(visualChannels,k))
+}
+function visualMapping(t,id){
+ const map={}
+ for(const k of visualChoices(t))if(t[k+'Axis']===id)map[k]=t[k+'Order']==='reverse'?-1:1
+ return Object.keys(map).length?map:null
+}
+function visualFields(t,add){
+ const axes=visualAxes(t)
+ if(!axes.length)return
+ add('visuals','Which visual cues should the scale use?',visualNames,'multi','Optional. Choose one or combine several.')
+ const opts=Object.fromEntries(axes.map(a=>[a.id,a.name]))
+ for(const k of visualChoices(t)){
+  const c=visualChannels[k]
+  add(k+'Axis',c.name+' represents',opts,'mapping','',true)
+  add(k+'Order',c.name+' from low to high',{forward:c.directions[0],reverse:c.directions[1]},'mapping')
+ }
+}
+
+const labelTimings={off:'No suggestion',before:'Before the first response',during:'During the first response',after:'After the first response'}
+const supportsSuggestion=t=>!isTrace(t)&&!isMark(t)&&!isPair(t)&&(numeric(t)||express(t)||has(t,'account'))
+const suggests=t=>supportsSuggestion(t)&&['before','during','after'].includes(t.labelTiming)
+const labelTips={
+ off:'The interface offers no additional label. Check whether the question, scales or lists already suggest words.',
+ before:'An early word may help someone name a feeling. It may also steer how they interpret it before they make a choice.',
+ during:'The word appears as soon as the person starts answering. It may guide a revision, so the first completed response may already reflect the suggestion.',
+ after:'The person confirms a first response before seeing the word. This may leave more room for introspection. The suggestion can still influence their later choice.'
+}
+const comparisonTip='The preview keeps the initial response, suggested word, timing, decision and final label in separate fields in the same record. Compare the words to see what the participant accepted or changed. Agreement alone cannot establish influence.'
+function timingTip(t){
+ const note=labelTips[t.labelTiming]||labelTips.off
+ if(t.labelTiming!=='after')return note
+ const options=has(t,'profile')||(customLabel(t)&&t.mode!=='free')||t.cue==='vocab'||t.anchorStyle==='examples'
+ const repeated=['parts','linked','segment','window','frame'].includes(t.unit)||t.repeat!=='once'||['edit','delete'].includes(t.revision)
+ const word=t.labelSuggestion.trim().toLowerCase()
+ const inPrompt=word&&[promptFor(t),t.help,t.anchors,t.cueText].some(v=>v.toLowerCase().includes(word))
+ return note+(options||inPrompt?' Check the question, scales and word lists. Participants may see the word there first.':'')+(repeated?' A word shown in one report may influence later reports.':'')
+}
+const canReviewRatings=t=>numeric(t)&&!isTrace(t)&&t.feedback==='review'
+const keepsRatingHistory=t=>canReviewRatings(t)&&t.ratingHistory==='reviewed'
+function pages(t,prev=[]){
+const P=Array.from({length:10},()=>[]);let i=0;
+function add(key,title,options,kind='one',note='',required=false){P[i].push({key,title,options,kind,note,required})}
+const single=(k,l,o,n='',req=false)=>add(k,l,o,'one',n,req), multi=(k,l,o,n='',req=false)=>add(k,l,o,'multi',n,req), field=(k,l,h='',req=false,m=false)=>add(k,l,null,m?'long':'text',h,req);
+add('ctx','Stimulus or context',stimuli,'art','',true);
+if(t.ctx){
+if(t.ctx==='other')field('other','What is the event?','e.g. A collaborative game, a poem or a social media post',true)
+single('perspective','What are they rating?',{self:'Their own feelings',observer:'Another person’s feelings',content:'The emotion conveyed by the material'})
+}
+i=1;
+multi('goal','Report content',goalNames,'You can combine answers. Comparisons and event markers each need their own task.',true)
+if(has(t,'custom'))field('qualities','Which custom dimensions?','Separate names with commas.',true)
+if(isPair(t)){
+single('criterion','What are they comparing?',{calm:'Which felt calmer?',pleasant:'Which felt more pleasant?',active:'Which felt more activating?',strong:'Which felt stronger?'})
+single('tie','What if they feel the same?',{force:'Require a choice',tie:'Allow a tie',unsure:'Allow a tie or uncertainty'})
+field('left','First item','Item A',true);field('right','Second item','Item B',true)
+}
+if(va(t))single('measure','How will you obtain valence and arousal?',{direct:'Ask for both ratings',derive:'Derive them from emotion intensities'})
+if(has(t,'profile')&&!va(t))single('measure','Will you derive valence and arousal from these intensities?',{direct:'No',derive:'Yes, as computed values'})
+i=2;
+single('time','Response timing',timing,'',true)
+if(t.time==='replay')single('replayTarget','Which feeling should the person report?',{past:'What they remember feeling then',now:'What they feel during replay'})
+if(t.time==='after')single('exposure','What is available afterwards?',{memory:'Recall without replay',cue:'A still or brief cue',play:'Replay before rating',unknown:'To be decided'})
+if(isMark(t)&&!isLive(t))P[i][0].note='Event marking requires the original event or a replay. Use a second task for labelling the marks later.'
+i=3;
+single('unit','What does one response describe?',availableUnits(t,prev),isMark(t)?'Add a later linked task to label these marks.':'An overall judgement and a trace can refer to the same event. Keep them in separate tasks.',true)
+if(t.unit==='linked')single('source','Which earlier task supplies the marks?',Object.fromEntries(prev.flatMap((p,j)=>isMark(p)?[[String(j+1),'Task '+(j+1)+' · '+nameOf(p)]]:[])),'',true)
+if(t.unit==='parts')field('parts','Which parts should people rate?','Separate the names with commas. Only give exact times if the protocol supplies them.',true)
+if(['window','segment','frame','events','moment'].includes(t.unit))single('trigger','Who selects the moment or boundaries?',{participant:'Participant',researcher:'Researcher',signal:'Physiological signal',system:'System or timer'})
+if(t.unit==='window')field('duration','Window length in seconds','Use a positive number.',true)
+if(isTrace(t)){
+single('rate','How should a trace be sampled?',{changes:'On changes',fixed:'At a fixed rate',unspecified:'Rate not specified'})
+if(t.rate==='fixed')field('hz','Samples per second','For the study specification, e.g. 10',true)
+single('anchor','Which clock anchors the trace?',{elapsed:'Time from trace start',media:'Stimulus or replay timeline',shared:'Shared sensor clock'})
+}
+if(!isTrace(t)&&!['parts','linked','events'].includes(t.unit))single('repeat','How often?',{once:'Once',item:'For every item or round',changes:'As changes occur',timer:'At regular intervals'})
+if(t.repeat==='timer'&&P[i].some(x=>x.key==='repeat'))field('rotation','Interval between prompts','e.g. Every 30 seconds',true)
+i=4;
+field('person','Who are the participants?','e.g. Children recalling a game or adults describing a conversation')
+single('cue','Which support will you offer?',{pause:'A pause to reflect',recall:'A memory cue',vocab:'Words on request',mapping:'Help with the scale',practice:'Practice first',none:'No extra prompt'},'Choose when to give help. Showing examples before a first response can shape the wording.',true)
+if(t.cue&&t.cue!=='none')field('cueText','How would you phrase the cue?','Leave blank to try a neutral example.')
+if(t.cue==='vocab')field('labelHelp','Which words should be available on request?','e.g. relieved, restless, curious')
+i=5;
+if(has(t,'profile')||customLabel(t)&&t.mode!=='free')field('lexicon','Emotion words','Enter distinct words separated by commas.',true,true)
+if(customLabel(t)){
+single('mode','How many labels and in what order?',{single:'One label',dominant:'Dominant feeling',several:'Several together',second:'Optional second feeling',free:'Their own label'},'For a second exposure, create a linked task and choose “Optional second feeling” there.')
+single('intensity','Also rate the selected feeling’s intensity?',{no:'No',yes:'Yes'})
+}
+if(has(t,'account')){
+single('account','How can the person express it?',{text:'Free text',word:'One word',sketch:'Drawing with caption',speech:'Spoken account'})
+if(t.account==='speech')field('unlimited','Recording duration or uncertainty','e.g. 15 seconds, or duration unknown')
+single('referent','What is this account about?',{feeling:'Their feeling',reason:'Why they felt it',item:'What the item conveys',context:'External factors'})
+single('must','Is the account required?',{yes:'Required',no:'Optional alongside another answer'})
+}
+multi('expression','What else must be possible?',{...(customLabel(t)?{own:'Supply another label'}:{}),...(!has(t,'account')?{note:'Add a comment'}:{}),sure:'Give a confidence judgement',unsure:'Report uncertainty',...(t.time==='after'||t.time==='replay'?{recall:'Cannot recall'}:{}),skip:'Prefer not to answer',none:'No feeling'},'Leave these off for a basic response. Confidence is separate from emotion intensity.')
+i=6;
+if(numeric(t)){
+single('representation','How will they set the ratings?',reps(t),'A plane can carry two independently adjustable values.',true)
+if(t.representation!=='matrix')single('scale','Which response range?',{five:'1 to 5',nine:'1 to 9',eleven:'0 to 10',s11:'−5 to +5',ten:'1 to 10',signed:'−4 to +4',bipolar:'−1 to +1',hundred:'0 to 100',decimal:'0 to 1',mixed:'Valence −5 to +5, others 0 to 9'})
+single('initial','What does the initial position mean?',{unset:'Unset',middle:'Centred, unconfirmed',zero:'Zero, unconfirmed'},'An untouched control does not become an endorsed answer.')
+field('anchors','Custom endpoints for each dimension','Use Low | High, then a semicolon for the next pair.')
+}
+if(has(t,'profile')||t.intensity==='yes'&&customLabel(t)){
+single('intScale','Which intensity scale?',{'0-5':'0 to 5','0-9':'0 to 9','0-10':'0 to 10','1-3':'1 to 3','1-5':'1 to 5'})
+single('origin','What does the lowest point mean?',{absent:'Feeling absent',weak:'Weakest intensity',unknown:'Meaning unspecified'})
+}
+if(customLabel(t)&&t.mode!=='free')single('labelStyle','How should the labels appear?',{tags:'Word buttons',list:'Vertical list',radial:'Around the item'})
+single('anchorStyle','What helps interpret the response?',{text:'Written anchors',picture:'Pictorial anchors',personal:'Personal reference images',wheel:'Emotion wheel as a guide',examples:'Example words',none:'No added aid'})
+if(t.anchorStyle!=='none')field('help','Instructions or definitions','Optional explanation, distinct from the participant’s answer.')
+visualFields(t,add)
+i=7;
+single('device','Which input will be available?',{touch:'Touch',pointer:'Mouse',keys:'Keyboard',joystick:'Joystick',voice:'Voice',mixed:'Several inputs'},'Choose the intended device. The browser preview uses touch, a pointer or a keyboard.',true)
+multi('moves','Which actions do you need?',{tap:'Select',drag:'Move a point or slider',hold:'Hold to record',type:'Type',speak:'Speak',draw:'Draw',pin:'Mark a moment',region:'Select a region',double:'Double-click to save'})
+if(numeric(t))single('layout','Where is the control?',{adjacent:'Beside the stimulus',embedded:'Over the stimulus',separate:'On a separate screen'})
+if(numeric(t)&&t.representation==='sliders')single('orientation','How do the sliders run?',{horizontal:'Horizontal',vertical:'Vertical'})
+if(!['before','spontaneous'].includes(t.time))multi('playback','Which playback actions are allowed?',{pause:'Pause and resume',repeat:'Replay item',rewind:'Rewind',speed:'Change speed',sync:'Synchronise two recordings',passage:'Select a passage'})
+single('order','What order should the questions follow?',{fixed:'Ratings first',labels:'Labels first',words:'Free account first',random:'Shuffle rating order'})
+single('present','How is this item presented?',{once:'One exposure',again:'Repeat the same item',calibrate:'Practice before the task'})
+i=8;
+if(supportsSuggestion(t)){
+ single('labelTiming','When should the interface suggest an emotion label?',labelTimings,'Timing is relative to each self-report, not to the event.')
+ if(suggests(t))field('labelSuggestion','Which label should the preview suggest?','For example, calm',true)
+}
+single('feedback','What can people see before submitting?',{review:'Review the response',minimal:'Current selection only',numeric:'Selection and exact values'},'All versions allow correction before finishing.',true)
+if(visualAxes(t).length&&visualChoices(t).length)single('visualRole','When should the visual cues appear?',{scale:'On the scale',live:'As live feedback',both:'Both'},'Scale cues show the range in advance. Live feedback changes as the participant responds.')
+single('revision','What can change after submission?',{before:'Lock the submitted answer',edit:'Allow edits',delete:'Allow edits and deletion',unknown:'Policy undecided'})
+if(['edit','delete'].includes(t.revision)||isTrace(t)&&t.playback.includes('rewind'))single('overwrite','What happens to the earlier answer?',{retain:'Keep a revision history',replace:'Replace the earlier value'})
+i=9;
+if(canReviewRatings(t))single('ratingHistory','Which ratings should the record keep?',{final:'Final ratings only',reviewed:'Initial ratings and any revisions'},'The first set shown for review counts as the initial ratings. Each changed set reviewed before submission counts as a revision. Skipping a report discards its ratings.',true)
+single('retention','What should accompany the response?',{raw:'Original response and referent',time:'Also record submission time',detail:'Also record the question and interaction context'},'Keep the reported experience separate from the time of submission.',true)
+multi('transform','Will the analysis transform any answers?',{...(t.measure==='derive'&&(va(t)||has(t,'profile'))?{}:{va:'Derive valence and arousal'}),classes:'Group words into categories',bins:'Average values over time',propagate:'Assign an episode to smaller units',rank:'Rank items from comparisons',model:'Use as model labels'},'The original response stays distinct from a later label.')
+if(t.transform.length||t.measure==='derive')field('rule','Describe the rule and any unknowns','Example for word grouping: concentrated = neutral. Leave blank for an unresolved mapping.',false,true)
+single('access','Who should be able to access the response?',{research:'Study team',private:'Participant only',limited:'Approved researchers',public:'Public release planned'})
+if(t.access!=='private'||t.account==='speech')field('privacy','What should remain private?','Specify consent, who can listen and what should be removed.')
+return P}
+
+function liveFields(t,prev){return pages(t,prev).flat()}
+function clean(t,prev=[]){
+  let x=task({prompt:typeof t.prompt==='string'?t.prompt:'',aim:typeof t.aim==='string'?t.aim:'',desc:typeof t.desc==='string'?t.desc:'',name:typeof t.name==='string'?t.name:'',material:Array.isArray(t.material)?t.material.slice():[]}),schema=liveFields(t,prev)
+  for(const f of schema){let v=t[f.key]
+    if(f.kind==='multi')x[f.key]=uniq((Array.isArray(v)?v:[]).filter(z=>Object.hasOwn(f.options,z)))
+    else if(f.options)x[f.key]=Object.hasOwn(f.options,v)?v:(Object.hasOwn(f.options,defaults[f.key])?defaults[f.key]:'')
+    else x[f.key]=typeof v==='string'?v:''
+  }
+  // Dropping a dimension must never assign its cue to another scale.
+  x.visuals=x.visuals.filter(k=>{
+   if(x[k+'Axis'])return true
+   x[k+'Order']='forward'
+   return false
+  })
+  if(!x.visuals.length)x.visualRole='both'
+  if(isMark(x))x.unit='events'
+  if(isPair(x))x.unit='pair'
+  if(x.unit==='linked'&&!x.source){let candidates=prev.map((p,j)=>isMark(p)?String(j+1):null).filter(Boolean);if(candidates.length===1)x.source=candidates[0]}
+  if(x.measure==='derive'&&va(x)){x.goal=uniq([...x.goal.filter(v=>!['v','a'].includes(v)),'profile'])}
+  if(!numeric(x))x.representation=''
+  if(x.representation&&!Object.hasOwn(reps(x),x.representation))x.representation=''
+  return x
+}
+function validate(t,i,prev=[]){
+ const checked=pages(t,prev)[i]
+ for(const f of checked){let v=t[f.key]
+ if(f.required&&(!v||!v.length||typeof v==='string'&&!v.trim()||f.options&&f.kind!=='multi'&&!Object.hasOwn(f.options,v)))return 'Complete “'+f.title+'” to continue.'}
+ if(i===0&&t.perspective!=='self')return 'This guide covers self-report. To continue, select “Their own feelings”.'
+ if(i===1){
+ if(isPair(t)&&t.left.trim()===t.right.trim())return 'Give the two items different names.'
+ if((isPair(t)||isMark(t))&&t.goal.length!==1)return 'Create a separate task for comparison or event marking.'
+ if(uniq(dimensions(t).map(x=>x.toLowerCase())).length!==dimensions(t).length)return 'Use distinct dimension names.'
+ }
+ if(i===2&&isMark(t)&&!isLive(t))return 'Choose the original event or a replay to mark moments.'
+ if(i===3){
+ if(isTrace(t)&&(!numeric(t)||!isLive(t)))return 'A trace needs a numerical dimension and an event or replay timeline.'
+ if(t.unit==='parts'&&list(t.parts).length<2)return 'Name at least two distinct parts.'
+ if(t.unit==='window'&&!(Number(t.duration)>0&&Number(t.duration)<=86400))return 'Enter a positive duration of up to one day.'
+ if(isTrace(t)&&t.rate==='fixed'&&!(Number(t.hz)>0&&Number(t.hz)<=100000))return 'Enter a positive sample rate up to 100,000 Hz.'
+ }
+ if(i===5&&express(t)&&(has(t,'profile')||t.mode!=='free')&&list(t.lexicon).length<2)return 'Enter at least two different words.'
+ if(i===6&&numeric(t)&&t.initial==='zero'&&['five','nine','ten'].includes(t.scale)&&t.representation!=='matrix')return 'This scale does not include zero. Choose an unset or centred starting point.'
+ if(i===6&&numeric(t)&&t.anchors.trim()&&t.anchors.split(';').some(a=>a.split('|').length!==2||a.split('|').some(x=>!x.trim())))return 'Separate each pair of endpoints with | and different pairs with a semicolon.'
+ if(i===8&&suggests(t)&&t.labelSuggestion.trim().length>160)return 'Use a suggestion of up to 160 characters.'
+ return ''
+}
+function perspectiveTip(t){
+ const examples={
+ photo:['How did this photograph make you feel?', 'How does the person in the photograph seem to feel?', 'What emotion does the photograph convey?'],
+ video:['How did you feel while watching the video?', 'How did the person in the video seem to feel?', 'What emotion does the video convey?'],
+ talk:['How did you feel during the conversation?', 'How did the other person seem to feel?', 'What was the emotional tone of the conversation?'],
+ audio:['How did you feel while listening?', 'How did the speaker seem to feel?', 'What emotion does the sound convey?'],
+ daily:['How do you feel right now?', 'How does the other person seem to feel?', 'What is the mood of this scene?'],
+ other:['How did you feel during the experience?', 'How did the other person seem to feel?', 'What emotion does the material convey?']
+ }
+ const [own,observer,content]=examples[t.ctx]||examples.other
+ if(t.perspective==='self')return 'A self-report asks about the participant’s own experience. “'+own+'”'
+ if(t.perspective==='observer')return 'An observer judgement asks how someone else seems to feel. “'+observer+'”'
+ return 'This question asks about the emotion expressed by the material. “'+content+'”'
+}
+const timingHelp={
+ time:{
+  before:'Participants report how they feel before the experience begins. For example, they rate how calm they feel just before a film starts.',
+  during:'Participants respond while the original event is happening. For example, they move a slider as they watch a film for the first time.',
+  after:'Participants answer once the event has ended. For example, after a film ends, they rate how they felt during a scene.',
+  replay:'Participants answer while watching or listening to a recording again. For example, they move a slider as the scene plays back.',
+  spontaneous:'Participants choose when to start a report. For example, someone opens a diary app when they notice a change in how they feel.'
+ },
+ exposure:{
+  memory:'Participants rely on memory alone. For example, they recall a conversation without seeing or hearing a recording.',
+  cue:'A reminder helps participants identify the moment. For example, they see a still image from a scene before answering.',
+  play:'Participants finish watching or listening again before they answer. For example, they replay a scene, then rate it once it ends.',
+  unknown:'Choose this if you have yet to decide what participants can revisit before answering.'
+ },
+ replayTarget:{
+  past:'Ask about the original experience. “How do you remember feeling when this happened?”',
+  now:'Ask about the reaction to the recording. “How do you feel watching this moment again?”'
+ }
+}
+function optionTip(t,field,value){
+ if(field==='labelTiming')return labelTips[value]
+ if(field==='visuals')return visualChannels[value]?.tip||''
+ if(field==='visualRole')return ({scale:'Show the visual range before the person makes a choice.',live:'Show a visual only after the person sets a value. It follows their changes.',both:'Show the visual range and a live view of the current selection.'})[value]||''
+ if(Object.hasOwn(timingHelp,field))return timingHelp[field][value]||''
+ if(field==='perspective')return perspectiveTip({...t,perspective:value})
+ if(field!=='goal')return ''
+ return ({
+  v:'How pleasant or unpleasant the feeling is. A participant can also feel neutral.',
+  a:'How activated the person feels, from sleepy or relaxed to alert or excited. Fear and excitement can both involve high arousal.',
+  labels:'Words participants choose to name what they feel, such as joy, sadness or relief.'
+ })[value]||''
+}
+function recommendations(t,i){
+ if(i<2)return ''
+ if(i===2){
+  if(t.time==='replay')return 'Make clear whether the question refers to the original feeling or the reaction to seeing the recording again.'
+  if(t.time==='after')return 'You can ask for one overall impression or separate ratings for several moments. Choose the time periods in the next step.'
+  if(t.time==='during')return 'If answering would interrupt the activity, let participants mark moments now and describe them afterwards in a linked task.'
+  if(t.time==='spontaneous')return 'Let people start a report when they choose. An interval with no entry tells you nothing about what they felt.'
+  if(t.time==='before')return 'Keep the initial rating separate. Add a linked task if you also want a rating after the activity.'
+  return 'Choose one phase for this task. To collect responses at more than one time, add a linked task in the design brief.'
+ }
+ if(i===3)return t.time==='after'?'You can ask for parts and an overall judgement together. For a retrospective trace, choose “During a later replay”.':t.time==='replay'?'Replay can support a continuous trace or selected episodes. Preserve whether the report concerns the original feeling or the current reaction.':t.time==='during'?'To avoid interrupting an activity, mark events now and ask for details in a second task.':'Use separate tasks to preserve an initial state and a later response.'
+ if(i===4)return t.cue==='vocab'?'If spontaneous words matter, let people answer before offering suggestions. A displayed word is not an endorsement.':'Ask what the person noticed with this support and whether the prompt led them towards a particular answer.'
+ if(i===5)return t.mode==='several'?'Selecting several words communicates coexistence. Use an intensity profile if the strength of each feeling also matters.':'A neutral rating, uncertainty and choosing not to answer have different meanings. Preserve any distinctions your study needs.'
+ if(i===6&&t.visuals.length)return 'Before explaining the scale, ask what the two ends mean. Try reversing the cue. Does the same feeling still lead to the same rating?'
+ if(i===6)return isGrid(t)?'Try changing one axis while holding the other steady. Can the participant maintain both values?':'Check what the person thinks the midpoint and the endpoints mean. An initial position is not a response.'
+ if(i===7)return t.playback.includes('rewind')?'Rewinding the stimulus does not automatically grant permission to overwrite an answer. Decide this next.':'Consider the attention, movement, language and privacy available at the time of response.'
+ if(i===8&&suggests(t))return 'The preview uses your chosen word for each report. It does not infer a feeling from the ratings. Participants can accept, reject or replace the word.'
+ if(i===8)return 'Test what happens when someone notices a mistake after saving. Make clear whether edits remain possible.'
+ if(i===9&&suggests(t))return comparisonTip
+ return 'Read the saved response in ordinary language. What could two different people mean by the same recorded value?'
+}
+function describe(t,f){let v=t[f.key];if(!f.options)return v.trim();return Array.isArray(v)?v.map(k=>f.options[k]).filter(Boolean).join(', '):f.options[v]||''}
+function summary(t,prev){return pages(t,prev).map((page,i)=>{
+ const answers=page.filter(f=>f.key!=='labelTiming'||suggests(t)).map(f=>[f.title,describe(t,f)]).filter(x=>x[1])
+ if(suggests(t)&&i===8)answers.push(['What timing may change',timingTip(t)])
+ if(suggests(t)&&i===9)answers.push(['Comparing labels',comparisonTip])
+ return {decision:steps[i],question:questions[i],answers}
+})}
+const cueText=t=>t.cueText.trim()||({pause:'Take a moment to notice how you feel.',recall:'Think back to the original event. What did you feel then?',practice:'Try the control once before answering. Practice answers are discarded.',mapping:'Check the meaning of the control before responding.',vocab:'Would an example word help?',none:''})[t.cue]||''
+
+
+;
+const library={"R0002":{"id":"R0002","n":"CASE","obs":"A joystick controls one point on a two-dimensional plane embedded in the video. Both dimensions are reported during viewing.","rec":"Can the viewer change one dimension without unintentionally changing the other? Check that the input does not cover relevant content.","group":"Timing","url":"https://doi.org/10.1038/s41597-019-0209-0","limit":"Pointer and keyboard substitute for the physical joystick. The preview does not synchronise sensors.","tasks":[{"ctx":"video","time":"during","goal":["v","a"],"unit":"trace","representation":"grid","scale":"nine","rate":"fixed","anchor":"shared","device":"joystick","moves":["drag"],"name":"Embedded ratings","person":"Viewer","material":["stimulus"],"layout":"embedded","anchorStyle":"picture","hz":"20","cue":"practice","initial":"middle","help":"Move the point horizontally for valence and vertically for activation."}]},"R0027":{"id":"R0027","n":"COGNIMUSE","obs":"Volunteers track their own feelings. Experts use the same tool for intended emotion. Only the experienced-emotion task qualifies here.","rec":"State the perspective in the prompt. Attach the perspective to the record even when the controls look identical.","group":"Timing","url":"https://doi.org/10.1186/s13640-017-0194-1","limit":"Only the participant stream is modelled. The expert task is outside self-report.","tasks":[{"ctx":"video","time":"during","goal":["v","a"],"unit":"trace","representation":"grid","scale":"bipolar","rate":"unspecified","anchor":"media","device":"pointer","moves":["hold","drag"],"name":"Felt emotion during film","person":"Volunteer","material":["stimulus"],"anchorStyle":"examples","playback":["pause","rewind","passage"],"cue":"practice","help":"Report what you feel, independently of the film’s apparent intention."}]},"R0105":{"id":"R0105","n":"OMG-Empathy","obs":"Listeners watch a recording of an interaction and continuously rate its impact on their own state.","rec":"Let the designer choose continuous input during replay. Preserve the difference between the listener’s reaction and the storyteller’s emotion.","group":"Timing","url":"https://doi.org/10.1109/ACII.2019.8925530","limit":"The browser substitutes a slider for joystick input. The original acquisition rate is unspecified.","tasks":[{"ctx":"talk","time":"replay","goal":["v"],"unit":"trace","representation":"sliders","scale":"bipolar","rate":"unspecified","anchor":"media","device":"joystick","moves":["drag"],"name":"Remembered impact","person":"Listener","material":["self","voice"],"cue":"recall","prompt":"How did you feel as you listened to the story at this point?"}]},"R0128":{"id":"R0128","n":"CEAP-360VR","obs":"The participant uses a joystick during a video and gives a separate rating afterwards. Help with the mapping is available on request.","rec":"Add two tasks for one video. Keep the final rating separate from the average of the trace. Test whether the optional help helps people understand the control.","group":"Timing","url":"https://doi.org/10.1109/TMM.2021.3124080","limit":"The preview simulates a controller and shows verbal anchors. It does not implement headset input, gaze confirmation or calibrated sampling.","tasks":[{"ctx":"video","time":"during","goal":["v","a"],"unit":"trace","representation":"grid","scale":"nine","rate":"fixed","anchor":"media","device":"joystick","moves":["drag"],"name":"In VR","person":"VR viewer","hz":"10","cue":"mapping","cueText":"Move right for more pleasant, up for more activated.","anchorStyle":"examples","material":["stimulus"],"present":"calibrate"},{"ctx":"video","goal":["v","a"],"time":"after","unit":"one","exposure":"memory","device":"mixed","representation":"buttons","scale":"nine","moves":["tap"],"anchorStyle":"picture","repeat":"item","name":"After the video","person":"VR viewer","cue":"none","anchors":"Unhappy | Happy; Calm | Excited"}]},"R0140":{"id":"R0140","n":"DynAMoS","obs":"The valence slider begins at zero. The procedure samples positions at 30 Hz and averages them in one-second windows.","rec":"Define how an untouched start, an intentional neutral position and a maintained value will be treated. Separate sampling from averaging.","group":"Timing","url":"https://doi.org/10.1109/ACII59096.2023.10388135","limit":"30 Hz is a design setting. The preview records changes against a demo clock. It does not guarantee sample rate or compute one-second means.","tasks":[{"ctx":"video","time":"during","goal":["v"],"unit":"trace","representation":"sliders","scale":"signed","rate":"fixed","anchor":"media","device":"mixed","moves":["drag"],"name":"Momentary valence","person":"Viewer","orientation":"vertical","initial":"zero","hz":"30","transform":["bins"],"rule":"Compute the mean for each one-second window. Keep source samples.","anchorStyle":"text"}]},"R0216":{"id":"R0216","n":"PlayMancer","obs":"The person reviews their game, face and voice afterwards, tracing the remembered state with a mouse. The centre has a protocol-specific meaning.","rec":"Allow a retrospective trace. Explain what the centre means and distinguish rewinding the video from replacing recorded values.","group":"Timing","url":"https://doi.org/10.63317/3Y6D4XCTAVXK","limit":"The game, face and recorded voice are replay cues. The preview provides a single local media player and a circular control. Its numerical range is illustrative.","tasks":[{"ctx":"other","time":"replay","goal":["v","a"],"unit":"trace","representation":"circle","scale":"bipolar","rate":"unspecified","anchor":"media","device":"pointer","moves":["hold","drag"],"other":"Playing a serious game","name":"Replay of game","person":"Player","material":["game","self","voice"],"playback":["pause","rewind","passage","sync"],"cue":"recall","help":"The centre means no emotion in this task.","anchors":"Negative | Positive; Passive | Active","anchorStyle":"examples"}]},"R0007":{"id":"R0007","n":"Bota et al.","obs":"Physiological events select 20-second windows for retrospective reporting. Participants rate valence and arousal and answer a separate certainty question.","rec":"Show the original window and identify who selected it. Keep certainty separate from intensity. Do not assign ratings to the gaps.","group":"Episodes","url":"https://doi.org/10.1038/s41597-023-02905-6","limit":"The start of a window must be supplied. The preview does not detect physiological events.","tasks":[{"ctx":"video","goal":["v","a","account"],"time":"after","unit":"window","exposure":"play","device":"pointer","representation":"buttons","scale":"five","moves":["tap"],"anchorStyle":"picture","repeat":"item","name":"Selected movie window","person":"Viewer","duration":"20","trigger":"signal","cue":"recall","material":["excerpt"],"expression":["sure"],"account":"text","referent":"context","must":"no","anchors":"Unpleasant | Pleasant; Very calm | Very excited"}]},"R0113":{"id":"R0113","n":"Werewolf-XL","obs":"On replay, players mark remembered changes and give a category and intensity for each episode. Labels are later assigned to utterances.","rec":"Let people mark boundaries. Link each later utterance label to its source episode. Never count each as a new self-report.","group":"Episodes","url":"https://doi.org/10.1109/TAFFC.2021.3101563","limit":"You can test consecutive episodes. Propagation to utterance-level labels is specified, not computed.","tasks":[{"ctx":"other","other":"Group game","time":"replay","name":"Recalled changes","material":["self"],"unit":"segment","trigger":"participant","goal":["labels"],"mode":"single","intensity":"yes","intScale":"1-3","origin":"weak","lexicon":"Happy, Satisfied, Relaxed, Curious, Grateful, Admired, Neutral, Surprised, Confused, Angry, Dissatisfied, Sad, Anxious, Fearful, Regretful, Suspicious, Embarrassed, Tired","cue":"recall","device":"pointer","moves":["pin","tap"],"playback":["pause"],"transform":["propagate"],"rule":"Associate utterance timestamps with their source episode. Preserve the original boundaries."}]},"R0138":{"id":"R0138","n":"Learning Emotion Database","obs":"A student pauses synchronised stimulus and self-video, selects an image and rates an emotion. Saving and error deletion are separate actions.","rec":"Specify what is paused, what is saved and whether an error can be removed after saving. Keep the observer task separate.","group":"Episodes","url":"https://doi.org/10.1109/ICCCBDA.2016.7529534","limit":"The browser can capture a time and region. Paired, synchronised video and the full source taxonomy are not reproduced.","tasks":[{"goal":["labels"],"device":"pointer","moves":["tap","region","double"],"name":"Emotion while learning","ctx":"video","person":"Student","time":"replay","material":["stimulus","self"],"unit":"frame","trigger":"participant","intensity":"yes","expression":["unsure"],"playback":["pause","rewind","speed","sync"],"revision":"delete","cue":"recall","lexicon":"Happy, Curious, Perplexed, Tired, Absorbed, Absent-minded, Beaten","origin":"unknown"}]},"R0146":{"id":"R0146","n":"EMOEEG","obs":"The form includes beginning, middle, end and overall ratings for a video. Participants use personally sorted images as reference points.","rec":"Offer several levels of summary. Explain the anchors. Do not invent precise time boundaries for qualitative parts.","group":"Episodes","url":"https://doi.org/10.23919/EUSIPCO.2017.8081305","limit":"Four ratings per dimension can be tried. Personal calibration images and manikins are represented by written cues.","tasks":[{"ctx":"video","goal":["v","a"],"time":"after","unit":"parts","exposure":"memory","device":"pointer","representation":"buttons","scale":"nine","moves":["tap"],"anchorStyle":"personal","name":"Parts and whole film","person":"Viewer","parts":"Beginning, Middle, End, Overall","cue":"recall","present":"calibrate","help":"Refer to the personal images you sorted earlier. Use your own sense of where the parts begin and end.","anchors":"Extremely unpleasant | Extremely pleasant; Calm | Extremely activated"}]},"R0150":{"id":"R0150","n":"Emotional events","obs":"The pictured form covers whole-clip ratings. The procedure also includes clicks during a film and subsequent category entry for each click.","rec":"Link “mark now” to “describe later”. A click records a moment. It does not by itself identify an emotion.","group":"Episodes","url":"https://doi.org/10.48550/arXiv.2211.02637","limit":"The event marks flow into the later label task. The whole-clip example focuses on the illustrated valence and arousal panel.","tasks":[{"ctx":"video","name":"Mark moments","time":"during","goal":["mark"],"unit":"events","trigger":"participant","device":"pointer","moves":["pin"],"feedback":"minimal"},{"ctx":"video","goal":["v","a"],"time":"after","unit":"one","exposure":"memory","device":"mixed","representation":"buttons","scale":"nine","moves":["tap"],"anchorStyle":"picture","repeat":"item","name":"Whole film"},{"goal":["labels"],"device":"touch","moves":["tap","type"],"ctx":"video","name":"Name each moment","unit":"linked","source":"1","time":"after","exposure":"memory","cue":"recall","expression":["own"]}]},"R0181":{"id":"R0181","n":"EAV","obs":"Participants rate their own valence and arousal after a conversation round. The recording contains shorter speaking and listening files.","rec":"Identify the conversation round in the prompt and record. A shorter media file does not create an additional rating.","group":"Episodes","url":"https://doi.org/10.1038/s41597-024-03838-4","limit":"One answer refers to the entire conversation round. The browser does not deliver the conversation itself.","tasks":[{"ctx":"talk","goal":["v","a"],"time":"after","unit":"round","exposure":"memory","device":"pointer","representation":"buttons","scale":"s11","moves":["tap"],"anchorStyle":"text","repeat":"item","name":"Conversation round","person":"Conversation participant","cue":"practice","anchors":"Negative | Positive; Low | High","prompt":"How did you feel across this conversation round?"}]},"R0012":{"id":"R0012","n":"AMIGOS","obs":"Participants give dimensional ratings and can choose one or more emotion labels. The study also collects a baseline.","rec":"Support several response types in one task. Distinguish baseline, stimulus response and auxiliary judgements such as familiarity.","group":"Responses","url":"https://arxiv.org/abs/1702.02510v3","limit":"The example covers the emotion items and the separation between baseline and trial. Auxiliary items, paper forms and original pictograms are omitted.","tasks":[{"ctx":"video","goal":["v","a","d","labels"],"time":"before","unit":"moment","device":"pointer","representation":"sliders","scale":"nine","moves":["drag","tap"],"anchorStyle":"picture","repeat":"once","mode":"several","lexicon":"Neutral, Disgust, Happiness, Surprise, Anger, Fear, Sadness","name":"Initial self-report"},{"ctx":"video","goal":["v","a","d","labels"],"time":"after","unit":"one","exposure":"memory","device":"pointer","representation":"sliders","scale":"nine","moves":["drag","tap"],"anchorStyle":"picture","repeat":"item","mode":"several","lexicon":"Neutral, Disgust, Happiness, Surprise, Anger, Fear, Sadness","name":"After each video"}]},"R0022":{"id":"R0022","n":"BU-NEmo","obs":"The combined headline and photograph prompt asks for a dominant feeling, its intensity and a written explanation.","rec":"Keep the three linked answers together. Decide what happens if none of the labels fits or two emotions are equally strong.","group":"Responses","url":"https://aclanthology.org/2022.lrec-1.267/","limit":"Three required responses are combined. The current preview uses a sample item reference. Supply your own headline and image for a real study.","tasks":[{"ctx":"photo","name":"Headline and image","material":["headline","image"],"goal":["labels","account"],"account":"text","mode":"dominant","intensity":"yes","origin":"weak","intScale":"1-5","referent":"reason","time":"during","unit":"one","must":"yes","lexicon":"Amusement, Awe, Contentment, Excitement, Fear, Sadness, Anger, Disgust","device":"mixed","moves":["tap","drag","type"],"order":"labels","prompt":"Which feeling is strongest as you see this headline and photograph?"}]},"R0070":{"id":"R0070","n":"LIRIS-ACCEDE","obs":"The illustrated arousal task compares two excerpts. The manikins explain arousal. The response is a choice between clips.","rec":"Offer comparison as a distinct task. Decide whether to permit ties. Preserve the chosen pair before deriving a ranking.","group":"Responses","url":"https://doi.org/10.1109/TAFFC.2015.2396531","limit":"The illustrated arousal comparison is included. Answer timing is illustrative. The prototype preserves the pair and choice without ranking an entire collection.","tasks":[{"ctx":"video","name":"Compare felt arousal","goal":["compare"],"criterion":"calm","tie":"force","left":"Clip 1","right":"Clip 2","time":"after","exposure":"play","unit":"pair","material":["stimulus"],"device":"pointer","moves":["tap"],"playback":["repeat"],"anchorStyle":"picture","help":"Compare how calm you felt, not how calm the characters appeared.","transform":["rank"],"rule":"Derive a relative ordering from pairwise choices. Do not treat ranks as absolute ratings."}]},"R0127":{"id":"R0127","n":"CAP-D","obs":"A picture appears twice. A dominant or first feeling is selected on one presentation. A second emotion is optional on the next.","rec":"Choose between simultaneous selection and successive answers. A second exposure changes the conditions of the response.","group":"Responses","url":"https://doi.org/10.5334/joc.47","limit":"Try two successive presentations and skip the second answer. The preview does not enforce four-second exposure or fixed label geometry.","tasks":[{"goal":["labels"],"device":"pointer","moves":["tap"],"ctx":"photo","time":"during","unit":"one","labelStyle":"radial","material":["image"],"lexicon":"Fear, Sadness, Disgust, Anger, Compassion, Happiness, Love, Surprise, Pride, Peacefulness","name":"First feeling","mode":"dominant","prompt":"Which feeling did you notice first?"},{"goal":["labels"],"device":"pointer","moves":["tap"],"ctx":"photo","time":"during","unit":"one","labelStyle":"radial","material":["image"],"lexicon":"Fear, Sadness, Disgust, Anger, Compassion, Happiness, Love, Surprise, Pride, Peacefulness","name":"Second exposure","present":"again","mode":"second","prompt":"Is there another feeling you would like to name?"}]},"R0174":{"id":"R0174","n":"Persian film set","obs":"Viewers rate six emotion intensities and give separate valence and arousal ratings. Zero can mean no intensity or neutral valence.","rec":"Allow coexisting intensities. Define zero for each field. Distinguish a meaningful zero from an unanswered item.","group":"Responses","url":"https://doi.org/10.1016/j.bspc.2021.103290","limit":"The six intensity ratings and two distinct dimensional ranges are modelled. The preview uses equivalent numeric controls.","tasks":[{"ctx":"video","goal":["v","a","profile"],"time":"after","unit":"one","exposure":"memory","device":"pointer","representation":"buttons","scale":"mixed","moves":["tap"],"anchorStyle":"text","repeat":"item","name":"Emotion profile","lexicon":"Happiness, Sadness, Fear, Disgust, Surprise, Anger","intScale":"0-9","origin":"absent","order":"labels","anchors":"Unhappy | Happy; Relaxed | Excited"}]},"R0175":{"id":"R0175","n":"PhyMER","obs":"A category is combined with two nine-position ratings. The procedure clarifies the single-category rule.","rec":"Ask whether one label is enough. An image showing one selected button cannot establish the selection rule by itself.","group":"Responses","url":"https://doi.org/10.1109/ACCESS.2023.3320053","limit":"The preview preserves the single choice and two nine-point scales. The pictorial anchors are represented in words.","tasks":[{"ctx":"video","goal":["v","a","labels"],"time":"after","unit":"one","exposure":"memory","device":"pointer","representation":"buttons","scale":"nine","moves":["tap"],"anchorStyle":"picture","repeat":"item","name":"Laboratory ratings","mode":"single","order":"labels","cue":"practice","lexicon":"Happy, Sad, Angry, Surprise, Fear, Neutral, Disgust"}]},"R0069":{"id":"R0069","n":"POCA","obs":"Listeners rate 20 emotion intensities. Valence and arousal are derived. The form shows 0–10 and the article describes retained 0–5 scores.","rec":"Distinguish elicited and computed values. Document any conversion. The exact mapping between these two ranges remains unresolved.","group":"Meaning","url":"https://doi.org/10.1109/ACII52823.2021.9597451","limit":"The study’s 0–10 display and 0–5 retained range are inconsistent. No conversion or derived score is invented.","tasks":[{"ctx":"audio","name":"Felt response to a poem","goal":["profile"],"measure":"derive","lexicon":"Interest, Amusement, Pride, Joy, Pleasure, Contentment, Love, Admiration, Relief, Compassion, Sadness, Guilt, Regret, Shame, Disappointment, Fear, Disgust, Contempt, Hate, Anger","intScale":"0-10","time":"after","exposure":"play","unit":"one","repeat":"item","device":"pointer","moves":["drag"],"playback":["repeat"],"anchorStyle":"wheel","rule":"Valence and arousal derived from intensity ratings. Display 0–10, retained range 0–5. Exact conversion unknown.","help":"Use zero if you did not feel that emotion."}]},"R0119":{"id":"R0119","n":"Vent","obs":"Authors label their own state as they compose a post. The available vocabulary also includes moods and other states.","rec":"Allow a self-initiated entry without an external stimulus. Explain the audience for the entry and which labels serve the study.","group":"Meaning","url":"https://doi.org/10.48550/arXiv.1901.04856","limit":"This is a small example vocabulary. It does not replicate the full app, feed, or external sharing.","tasks":[{"goal":["labels"],"device":"touch","moves":["tap"],"name":"Feeling when posting","ctx":"daily","person":"Post author","time":"spontaneous","unit":"post","mode":"single","labelStyle":"list","prompt":"How are you feeling?","access":"private"}]},"R0141":{"id":"R0141","n":"e-NatPOEM","obs":"Two ratings concern the person’s state. The adjacent word can describe what a photograph conveys, including non-emotional content.","rec":"Write the intended referent for each field. Do not assume a word describing the image names the participant’s emotion.","group":"Meaning","url":"https://doi.org/10.1038/s41598-021-91013-9","limit":"Two ratings and one word have distinct referents. The study language and face anchors are simplified.","tasks":[{"ctx":"photo","goal":["v","a","account"],"time":"after","unit":"one","exposure":"memory","device":"pointer","representation":"sliders","scale":"nine","moves":["drag","type"],"anchorStyle":"picture","repeat":"item","name":"Nature photograph","account":"word","referent":"item","initial":"middle","material":["image"],"prompt":"How did the photograph make you feel?"}]},"R0163":{"id":"R0163","n":"MEMOS","obs":"Players label intervals in their own words. Thirteen terms are later grouped into six classes. “Concentrated” is grouped with “neutral”.","rec":"Retain the original term and interval when permitted. Identify the grouping as a research decision. A participant who chose one word did not choose the other.","group":"Meaning","url":"https://doi.org/10.1145/3395035.3425358","limit":"One documented grouping can be inspected. Other terms remain unclassified unless you supply additional mappings.","tasks":[{"ctx":"other","other":"Playing a game","name":"Self-defined segments","material":["self"],"goal":["labels"],"mode":"free","time":"replay","unit":"segment","trigger":"participant","device":"mixed","moves":["type","pin"],"playback":["rewind","pause"],"cue":"recall","transform":["classes"],"rule":"concentrated = neutral","revision":"delete"}]},"R0185":{"id":"R0185","n":"AAD","obs":"Listeners can replay sounds and rate their own feelings. Slider order varies and participants have a practice task.","rec":"Specify replay, practice, order and scale resolution separately. A picture showing two sliders cannot establish their order across trials.","group":"Meaning","url":"https://doi.org/10.1109/TAFFC.2024.3437153","limit":"Use a local sound or rehearse without media. Practice and shuffled scale order are illustrative browser equivalents.","tasks":[{"ctx":"audio","goal":["v","a"],"time":"after","unit":"one","exposure":"play","device":"pointer","representation":"sliders","scale":"decimal","moves":["drag"],"anchorStyle":"picture","repeat":"item","name":"Sound clip","playback":["repeat"],"present":"calibrate","order":"random","anchors":"Unpleasant | Pleasant; Low activation | High activation","prompt":"How does listening to this sound make you feel?"}]},"R0209":{"id":"R0209","n":"uulmMAC","obs":"Participants describe how they felt aloud before answering structured items. The displayed and described time limits differ.","rec":"Design for privacy and speech access. Specify time limits and the order of free and prompted responses. Verify the configured limit.","group":"Meaning","url":"https://doi.org/10.3390/s20082308","limit":"Speech uses a transcript stand-in. The source gives inconsistent time limits. No microphone or recorded audio is used.","tasks":[{"ctx":"other","other":"A block of games","name":"Speak first","goal":["account"],"time":"after","unit":"round","device":"voice","account":"speech","unlimited":"12 seconds in the method, 15 on screen. Unresolved.","moves":["speak"],"order":"words","prompt":"How did you feel during the block of games?"},{"ctx":"other","goal":["v","a","d"],"time":"after","unit":"round","exposure":"memory","device":"pointer","representation":"buttons","scale":"nine","moves":["tap"],"anchorStyle":"picture","repeat":"item","other":"A block of games","name":"Structured ratings"},{"ctx":"other","goal":["custom"],"time":"after","unit":"round","exposure":"memory","device":"pointer","representation":"buttons","scale":"ten","moves":["tap"],"anchorStyle":"text","repeat":"item","other":"A block of games","name":"Stress rating","qualities":"Stress","anchors":"Relaxed and satisfied | Stressed and frustrated"}]}};
+const studies=[
+{n:'When to suggest a word',obs:'Rate a feeling first, then consider a suggested word. Change step 9 to see how earlier feedback could shape the first response.',tasks:[{ctx:'video',goal:['v','a'],time:'after',unit:'one',cue:'pause',expression:['skip'],representation:'sliders',device:'touch',moves:['drag'],labelTiming:'after',labelSuggestion:'calm'}]},
+{n:'A short film',obs:'A viewer reports valence and arousal after watching a 60-second film.',tasks:[{ctx:'video',goal:['v','a'],time:'after',unit:'one',cue:'pause',expression:['note','unsure','skip'],representation:'sliders',device:'touch',moves:['drag']}]},
+{n:'A private conversation',obs:'A listener recalls turning points in a conversation that must not be interrupted.',tasks:[{ctx:'talk',goal:['labels'],time:'after',unit:'segment',cue:'recall',mode:'several',expression:['note','skip','unsure'],device:'touch'}]},
+{n:'Tired and satisfied',obs:'An evening check-in needs to distinguish tiredness from satisfaction. A participant may feel both.',tasks:[{ctx:'daily',goal:['custom'],time:'spontaneous',unit:'moment',cue:'pause',expression:['note','unsure','skip'],representation:'buttons',device:'touch'}]},
+{n:'Changes during a video',obs:'A viewer tracks changes in valence and arousal while watching a video.',tasks:[{ctx:'video',goal:['v','a'],time:'during',unit:'trace',cue:'practice',expression:['note','skip'],representation:'grid',device:'touch',feedback:'minimal'}]},
+{n:'Colour and line shape',obs:'Try two independent cues after a film. Move valence to change the background and arousal to change the line. Edit the mappings in step 7.',tasks:[{ctx:'video',goal:['v','a'],time:'after',unit:'one',cue:'pause',representation:'sliders',scale:'hundred',device:'touch',moves:['drag'],visuals:['light','line'],lightAxis:'v',lightOrder:'reverse',lineAxis:'a',visualRole:'both'}]}];
+function exampleTasks(row){let ts=[];for(let p of row.tasks)ts.push(clean(task({desc:row.obs,feedback:'review',cue:'none',retention:'detail',exposure:'unknown',...p}),ts));return ts}
+
+
+;
+"use strict";
+const $=s=>document.querySelector(s), main=$('#work'),rail=$('#rail'),modal=$('#modal');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(act,txt,cls='text',attrs='')=>'<button type="button" class="'+cls+'" data-act="'+act+'" '+attrs+'>'+txt+'</button>'
+const newStudy=()=>({title:'',tasks:[task()],reach:[0],ref:'',blind:false})
+let study=newStudy(),cur=0,step=0,returnTo=null;
+const active=()=>study.tasks[cur],previous=()=>study.tasks.slice(0,cur),rowNow=()=>library[study.ref];
+const phaseNames=['Study setup','Participant support','Interface design'];
+function audit(ts=study.tasks){return ts.map((t,n)=>steps.map((s,i)=>validate(t,i,ts.slice(0,n))).findIndex(Boolean))}
+function completed(){return audit().every(i=>i<0)}
+function showDialog(title,body,wide=false){
+ modal.classList.toggle('wide',wide)
+ modal.innerHTML='<div class="flex modalHead"><h2 id="modalTitle">'+esc(title)+'</h2>'+button('close',icon('close'),'close','aria-label="Close dialog"')+'</div>'+body
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function navitems(){return steps.map((v,i)=>
+([0,4,6].includes(i)?'<div class="phase">'+phaseNames[phase(i)]+'</div>':'')+'<button class="navitem '+(step===i?'active':i<study.reach[cur]?'done':'')+'" data-go="'+i+'" '+(i===step?'aria-current="step"':'')+(i>study.reach[cur]?' disabled':'')+'><span class="num">'+(i<study.reach[cur]&&step!==i?icon('check',15):i+1)+'</span>'+v+'</button>').join('')+
+button('brief',icon('book',17)+'Design brief','navitem '+(step===10?'active':''))+
+button('examples','Try an example','text reset')+button('restart',icon('reset',16)+'Start over','reset text')}
+function drawNav(){
+ rail.innerHTML=button('tasks','<span>Task '+(cur+1)+' of '+study.tasks.length+'</span>'+icon('stack',17),'taskSwitch')+
+ '<div class="progress flex"><span class="desktopOnly">Your design</span><span class="mobileOnly">'+(steps[step]||'Your design')+'</span><small>'+(step===10?'Brief':'Step '+(step+1)+' of 10')+'</small><button class="mobileOnly" data-act="menu">'+icon('menu',18)+'Steps</button></div><div class="track">'+steps.map((v,i)=>'<span class="'+(i<=step?'filled':'')+'"></span>').join('')+'</div><div class="desktopOnly">'+navitems()+'</div>'}
+function optionWithTip(markup,id,label,tip){
+ if(!tip)return markup
+ const ref='tip-'+id
+ const control=markup.replace('<button ','<button aria-describedby="'+ref+'" ')
+ return '<span class="tipOption">'+control+
+ '<button type="button" class="tipButton" aria-label="About '+esc(label)+'" aria-describedby="'+ref+'" aria-controls="'+ref+'" aria-expanded="false">'+
+ '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="10" cy="10" r="8"/><path d="M10 9v5" stroke-linecap="round"/><circle cx="10" cy="6.1" r="1" fill="currentColor" stroke="none"/></svg></button>'+
+ '<span role="tooltip" class="optionHelp" hidden id="'+ref+'">'+esc(tip)+'</span></span>'
+}
+const optionHelp=(()=>{
+ let open=null,pinned=false,timer=null
+ function cancel(){if(timer!==null){clearTimeout(timer);timer=null}}
+ function close(){
+  cancel()
+  if(open){
+   open.querySelector('.optionHelp').hidden=true
+   open.querySelector('.tipButton').setAttribute('aria-expanded','false')
+  }
+  open=null;pinned=false
+ }
+ function position(){
+  if(!open)return
+  const tip=open.querySelector('.optionHelp'),r=open.getBoundingClientRect()
+  const w=document.documentElement.clientWidth,h=window.innerHeight,pad=10,gap=8
+  const left=Math.max(pad,Math.min(w-tip.offsetWidth-pad,r.left+r.width/2-tip.offsetWidth/2))
+  const up=r.top>=(tip.offsetHeight+gap+pad)||r.top>h-r.bottom
+  const top=up?r.top-tip.offsetHeight-gap:r.bottom+gap
+  tip.style.left=left+'px'
+  tip.style.top=Math.max(pad,Math.min(h-pad-tip.offsetHeight,top))+'px'
+  tip.dataset.side=up?'above':'below'
+  tip.style.setProperty('--pin',Math.max(14,Math.min(tip.offsetWidth-14,r.left+r.width/2-left))+'px')
+ }
+ function show(el,keep=false){
+  if(el!==open)close()
+  cancel();open=el;pinned=keep
+  el.querySelector('.optionHelp').hidden=false
+  el.querySelector('.tipButton').setAttribute('aria-expanded','true')
+  position()
+ }
+ function near(e){return e.target.closest?.('.tipOption')}
+ document.addEventListener('pointerover',e=>{
+  if(e.pointerType==='touch')return
+  const el=near(e)
+  if(!el)return
+  if(el===open){cancel();return}
+  cancel();timer=setTimeout(()=>{if(el.isConnected)show(el)},180)
+ })
+ document.addEventListener('pointerout',e=>{
+  const el=near(e)
+  if(!el||e.pointerType==='touch'||el.contains(e.relatedTarget))return
+  cancel()
+  if(el===open&&!pinned)timer=setTimeout(close,130)
+ })
+ document.addEventListener('focusin',e=>{
+  const el=near(e)
+  if(!el){close();return}
+  if(e.target.matches(':focus-visible'))show(el)
+ })
+ document.addEventListener('focusout',e=>{
+  if(open&&!open.contains(e.relatedTarget))close()
+ })
+ document.addEventListener('pointerdown',e=>{
+  if(!open||!open.contains(e.target))close()
+ })
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
+ window.addEventListener('resize',close)
+ document.addEventListener('scroll',e=>{if(!open||!open.contains(e.target))close()},true)
+ function toggle(button){
+  const el=button.closest('.tipOption')
+  if(el===open&&pinned)close()
+  else show(el,true)
+ }
+ return {close,toggle}
+})()
+
+const participantRoles=[
+ ['Viewer','Viewers'],['Listener','Listeners'],['Reader','Readers'],
+ ['Conversation participant','Conversation participants'],['Speaker','Speakers'],
+ ['Player','Players'],['VR viewer','VR viewers'],['Student','Students'],
+ ['Post author','Post authors'],['Diary user','Diary users'],['Volunteer','Volunteers']
+]
+let customParticipantTask=null
+function participantField(t,f,fi){
+ const preset=participantRoles.find(([one,many])=>[one,many].includes(t.person))
+ const isCustom=customParticipantTask===cur||(!preset&&!!t.person.trim())
+ const val=isCustom?'__custom':(preset?.[1]||'')
+ const preferred={photo:'Viewers',video:'Viewers',audio:'Listeners',talk:'Conversation participants',daily:'Diary users'}[t.ctx]
+ const roles=participantRoles.map(pair=>pair[1]).sort((a,b)=>Number(b===preferred)-Number(a===preferred))
+ const choices=[['','Select a participant group'],...roles.map(role=>[role,role]),['__custom','Custom']]
+ return '<section class="field participantField '+(fi===0?'first':'')+'">'+
+ '<label class="label" for="f_person">'+esc(f.title)+'<span class="optional">Optional</span></label>'+
+ '<div class="selectWrap"><select id="f_person" aria-controls="customGroup">'+
+ choices.map(([key,label])=>'<option value="'+esc(key)+'"'+(key===val?' selected':'')+'>'+esc(label)+'</option>').join('')+
+ '</select><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 5 5 5-5"/></svg></div>'+
+ '<div id="customGroup"'+(isCustom?'':' hidden')+'><label for="participantDescription">Describe the participants</label>'+
+ '<input id="participantDescription" type="text" data-field="person" maxlength="440" placeholder="e.g. Children playing a game together" value="'+esc(isCustom?t.person:'')+'"></div></section>'
+}
+document.addEventListener('change',e=>{
+ if(step===6&&e.target.dataset?.visualSetting){
+  const key=e.target.dataset.visualSetting, value=e.target.value
+  const f=pages(active(),previous())[6].find(f=>f.kind==='mapping'&&f.key===key)
+  if(!f||!Object.hasOwn(f.options,value))return
+  active()[key]=value
+  if(key.endsWith('Order')){
+   const k=key.slice(0,-5),sample=$('#sample_'+k)
+   if(sample)sample.innerHTML=visualRamp({[k]:value==='reverse'?-1:1},3)
+  }
+  refreshVisualTrial()
+  return
+ }
+ if(e.target.id!=='f_person'||step!==4)return
+ const custom=e.target.value==='__custom'
+ const input=$('#participantDescription')
+ customParticipantTask=custom?cur:null
+ $('#customGroup').hidden=!custom
+ active().person=custom?input.value:e.target.value
+ if(custom)input.focus()
+})
+// The same drawing functions drive the design preview and the participant controls.
+function visualArt(map,fraction){
+ const x=Math.min(1,Math.max(0,fraction)),forKey=k=>map[k]===-1?1-x:x
+ let light=map.light?Math.round(92-63*forKey('light')):55
+ let sat=map.saturation?Math.round(5+88*forKey('saturation')):64
+ const fill=(map.light||map.saturation)?'hsl(254 '+sat+'% '+light+'%)':'#f1eefa'
+ let curve=''
+ if(map.line){
+  const sharp=forKey('line')
+  const points=[0,1,-1,1,-1,1,-1,0].map((sign,i)=>[i*20,24+sign*17])
+  // Flatten the tangent at each rounded extremum. At the other end the segments are straight.
+  let d='M0 24'
+  for(let i=1;i<points.length;i++){
+   const [x0,y0]=points[i-1],[x1,y1]=points[i],dy=(y1-y0)*sharp/3,bend=+(10-4*sharp).toFixed(2)
+   d+=' C'+(x0+bend)+' '+(y0+dy).toFixed(2)+' '+(x1-bend)+' '+(y1-dy).toFixed(2)+' '+x1+' '+y1.toFixed(2)
+  }
+  const stroke=map.light||map.saturation?light<64?'#fff':'#201642':'#5134b5'
+  curve='<svg viewBox="0 0 140 48" preserveAspectRatio="none" focusable="false" aria-hidden="true"><path d="'+d+'" stroke="'+stroke+'" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"/></svg>'
+ }
+ return '<span class="visualArt" style="background:'+fill+'" aria-hidden="true">'+curve+'</span>'
+}
+function visualRamp(map,count=5){
+ return '<span class="visualRamp" aria-hidden="true">'+Array.from({length:count},(_,i)=>visualArt(map,i/(count-1))).join('')+'</span>'
+}
+function visualLive(id){
+ return '<span class="visualLive" id="'+id+'" aria-hidden="true"></span>'
+}
+function visualField(t,f){
+ const axes=visualAxes(t),choices=visualChoices(t)
+ const pick=Object.entries(visualChannels).map(([k,c])=>{
+  const selected=choices.includes(k)
+  const order=t[k+'Order']==='reverse'?-1:1
+  const opt='<button type="button" class="opt'+(selected?' chosen':'')+'" aria-pressed="'+selected+'" data-q="visuals" data-value="'+k+'"><span class="pick"></span><span class="visualName">'+esc(c.name)+'<span id="sample_'+k+'">'+visualRamp({[k]:order},3)+'</span></span></button>'
+  return optionWithTip(opt,'visuals-'+k,c.name,optionTip(t,'visuals',k))
+ }).join('')
+ let configure=''
+ if(choices.length){
+  const menu=(key,label,opts)=>'<select aria-label="'+esc(label)+'" data-visual-setting="'+key+'">'+opts.map(([id,text])=>'<option value="'+esc(id)+'"'+(id===t[key]?' selected':'')+'>'+esc(text)+'</option>').join('')+'</select>'
+  configure='<div class="visualSetup"><small>Choose how each cue changes from the lowest rating to the highest.</small>'+choices.map(k=>{
+   const c=visualChannels[k]
+   const opts=axes.map(a=>[a.id,a.name])
+   if(!t[k+'Axis'])opts.unshift(['','Choose a rating'])
+   return '<div class="mappingRow"><span>'+esc(c.name)+'</span>'+
+    (axes.length>1?menu(k+'Axis',c.name+' represents',opts):'<span class="mappingOnly">'+esc(axes[0].name)+'</span>')+
+    menu(k+'Order',c.name+' from low to high',[['forward',c.directions[0]],['reverse',c.directions[1]]])+'</div>'
+  }).join('')+'</div><div id="visualTrial">'+visualTrial(t,false)+'</div>'+
+  '<p class="note visualSource">Inspired by the <a href="https://doi.org/10.1007/978-3-031-42280-5_18" target="_blank" rel="noopener">INTERACT workshops</a>. Test how your participants interpret each cue.</p>'
+ }
+ return '<section class="field visualField"><div class="label">'+esc(f.title)+'</div><p class="note">'+esc(f.note)+'</p><div class="pickSet multi visualPick" role="group" aria-label="'+esc(f.title)+'">'+pick+'</div>'+configure+'</section>'
+}
+function visualBand(t,a){
+ return a.intensity?[...t.intScale.split('-').map(Number),1]:band(t,a.name)
+}
+function visualTrial(t,showRole){
+ const role=showRole?t.visualRole:'both'
+ const cards=visualAxes(t).map(a=>{
+  const map=visualMapping(t,a.id)
+  if(!map)return ''
+  let [lo,hi,inc]=visualBand(t,a),v=+(lo+Math.round((hi-lo)/2/inc)*inc).toFixed(2)
+  const id='trial_'+a.key
+  return '<div class="visualDemo"><div class="flex"><label for="'+id+'">'+esc(a.name)+'</label><output for="'+id+'" id="'+id+'_out">'+v+'</output></div>'+
+   (role==='scale'?'':'<span class="visualLive" id="'+id+'_live" aria-hidden="true">'+visualArt(map,(v-lo)/(hi-lo))+'</span>')+
+   (role==='live'?'':visualRamp(map))+
+   '<input type="range" id="'+id+'" data-visual-trial="'+a.key+'" min="'+lo+'" max="'+hi+'" step="'+inc+'" value="'+v+'">'+
+   '<div class="visualEnds"><small>'+esc(a.low)+' · '+lo+'</small><small>'+esc(a.high)+' · '+hi+'</small></div></div>'
+ }).join('')
+ if(!cards)return ''
+ return '<div class="visualTrial"><div class="trialTitle">'+icon('eye',17)+(showRole?'Try the feedback':'Try the visual cues')+'</div><div class="trialCards">'+cards+'</div></div>'
+}
+function refreshVisualTrial(){
+ const panel=$('#visualTrial')
+ if(panel)panel.innerHTML=visualTrial(active(),false)
+}
+function updateVisualTrial(input){
+ const key=input.dataset.visualTrial,t=active(),a=visualAxes(t).find(a=>a.key===key)
+ if(!a)return
+ const live=$('#trial_'+key+'_live'),out=$('#trial_'+key+'_out')
+ if(out)out.textContent=input.value
+ if(live)live.innerHTML=visualArt(visualMapping(t,a.id),(+input.value-input.min)/(input.max-input.min))
+}
+
+function renderField(t,f,fi){
+ if(f.kind==='mapping')return ''
+ if(f.key==='visuals')return visualField(t,f)
+ if(f.key==='person')return participantField(t,f,fi)
+ const id='f_'+f.key, val=t[f.key],text=f.kind==='long'||f.kind==='text'
+ let first=fi===0, head='<div class="label" id="'+id+'L">'+esc(f.title)+(f.required||f.kind==='multi'||f.options?'':'<span class="optional">Optional</span>')+'</div>'
+ if(f.kind==='art'||f.key==='goal')head=''
+ let mark='data-field="'+f.key+'" id="'+id+'" aria-label="'+esc(f.title)+'"'
+ let inner=text?(f.kind==='long'?'<textarea rows="'+(f.key==='lexicon'?3:2)+'" maxlength="4000" '+mark+' placeholder="'+esc(f.note)+'">'+esc(val)+'</textarea>':'<input type="text" maxlength="440" '+mark+' placeholder="'+esc(f.note)+'" value="'+esc(val)+'">'):
+ '<div class="'+(f.kind==='art'?'cards':'pickSet '+(f.kind==='multi'?'multi':''))+'" role="group" aria-label="'+esc(f.title)+'">'+Object.entries(f.options).map(([v,n])=>{
+ let sel=Array.isArray(val)?val.includes(v):v===val;
+ const option='<button type="button" class="'+(f.kind==='art'?'card':'opt')+(sel?' chosen':'')+'" aria-pressed="'+sel+'" data-q="'+f.key+'" data-value="'+v+'">'+(f.kind==='art'?'<span class="pick"></span>'+art(v):'<span class="pick"></span>')+'<span>'+esc(n)+'</span></button>'
+ return optionWithTip(option,f.key+'-'+v,n,optionTip(t,f.key,v))
+ }).join('')+'</div>'
+ if(f.key==='labelTiming')inner+='<div class="callout" role="status"><strong>How timing may affect the report</strong><br>'+esc(timingTip(t))+'</div>'
+ return '<section class="field '+(first?'first':'')+'">'+head+(!text&&f.note?'<p class="note">'+esc(f.note)+'</p>':'')+inner+(f.key==='visualRole'?visualTrial(t,true):'')+(text&&['anchors','parts','rule','unlimited'].includes(f.key)?'<p class="note">'+esc(f.note)+'</p>':'')+'</section>'
+}
+function refCard(){let c=rowNow();if(!c)return ''
+ return '<div class="ref"><div class="flex"><small>'+esc(c.id+'  /  '+c.n)+'</small>'+button('compare','Check match')+'</div><p>'+esc(c.obs)+'</p>'+(step===10?'<p class="note">Preview limits · '+esc(c.limit)+'</p>':'')+'</div>'}
+const subtitles=['Choose the stimulus or activity.','Select the information you need from participants.','The event and the act of reporting can happen at different times.','Choose the unit of meaning before choosing a sampling rate.','The person makes sense of the feeling. Choose how the interface might help.','Think about what someone could understand perfectly well and still be unable to say.','Define what the positions, words and other cues mean.','Choose an input suited to the time, attention and movement available.','Make submission and revision rules explicit.','Define what can safely be inferred from each answer.']
+function draw(focus=true){
+ optionHelp.close()
+ drawNav()
+ if(step===10){showResult()}else{
+ let t=active(),fs=pages(t,previous())[step]
+ main.innerHTML='<div class="stepIntro"><h1 class="stepTopic">'+steps[step]+'</h1><h2 class="stepQuestion">'+questions[step]+'</h2><p class="lead">'+subtitles[step]+'</p></div>'+
+ refCard()+'<div class="questions">'+fs.map((f,i)=>renderField(t,f,i)).join('')+'</div>'+
+ (step===1?goalTips(t):'')+
+ (step===2?'<div class="row tipBar">'+designTip('timing','Design tip',recommendations(t,step))+'</div>':'')+
+ (step>=3?'<div class="callout" role="status"><span class="guideLabel">'+icon('bulb',16)+'Design tip</span>'+esc(recommendations(t,step))+(step===3&&t.time==='after'?'<div>'+button('timing','Revisit timing')+'</div>':'')+'</div>':'')+
+ '<div class="error" role="alert" id="warning"></div><div class="actions">'+(step?button('back','Back','outline'):button('examples',icon('eye',17)+'Try an example'))+(study.reach[cur]===10&&step<9?button('brief','View brief'):'')+button('next',step===9?'View design brief':'Continue','primary')+'</div>'
+ }
+ if(focus){window.scrollTo(0,0);main.focus({preventScroll:true})}
+}
+function normalizeAll(){
+ study.tasks.forEach((t,n)=>{study.tasks[n]=clean(t,study.tasks.slice(0,n))})
+}
+function move(i,n=cur){
+ customParticipantTask=null
+ if(modal.open)modal.close()
+ cur=n;normalizeAll()
+ if(i!==10){let miss=audit()[cur];if(miss>=0&&miss<i)i=miss;study.reach[cur]=Math.max(i,study.reach[cur]||0)}
+ step=i;draw()
+}
+function choose(key,v){
+ let t=active(), f=pages(t,previous())[step].find(x=>x.key===key)
+ if(!f||!Object.hasOwn(f.options,v))return
+ if(f.kind==='multi'){
+ let list=t[key]
+ if(key==='goal'){
+ if(['compare','mark'].includes(v))list=list.includes(v)?[v]:[]
+ else list=list.filter(x=>!['compare','mark'].includes(x))
+ }
+ t[key]=list.includes(v)?list.filter(x=>x!==v):[...list,v]
+ }else t[key]=v
+ if(key==='visuals'&&t.visuals.includes(v)){
+  const axes=visualAxes(t),preferred=v==='line'?'a':'v'
+  t[v+'Axis']=(axes.find(a=>a.id===preferred)||axes[0]).id
+ }
+ if(key==='goal'&&['v','a'].includes(v))t.measure='direct'
+ if(key==='time'&&v==='replay')t.replayTarget='past'
+ if(key==='unit'&&v==='trace'&&t.time==='replay')t.anchor='media'
+ if(key==='measure'&&v==='derive'&&va(t)){t.goal=uniq([...t.goal.filter(x=>!['v','a'].includes(x)),'profile'])}
+ if(key==='goal'&&isMark(t)&&!isLive(t))t.time=''
+ normalizeAll()
+ let oldY=$('[data-q="'+key+'"][data-value="'+v+'"]')?.getBoundingClientRect().top
+ draw(false)
+ let b=$('[data-q="'+key+'"][data-value="'+v+'"]')
+ if(b){b.focus({preventScroll:true});if(oldY!=null)window.scrollBy(0,b.getBoundingClientRect().top-oldY)}
+}
+function visibleAnswer(t,i,n){let vals=summary(t,study.tasks.slice(0,n))[i].answers;return vals.map(([k,v])=>'<div class="summaryLine"><small>'+esc(k)+'</small><span>'+esc(v)+'</span></div>').join('')||'<small>No additional options selected.</small>'}
+function designTip(id,label,body){
+ const ref='tip-design-'+id
+ return '<span class="tipOption designTip"><button type="button" class="tipButton" aria-describedby="'+ref+'" aria-controls="'+ref+'" aria-expanded="false">'+icon('bulb',17)+esc(label)+'</button><span class="optionHelp" hidden role="tooltip" id="'+ref+'">'+esc(body)+'</span></span>'
+}
+function goalTips(t){
+ const distinction=isPair(t)?'Could someone feel equally calm in both clips? If that matters, allow a tie.':isMark(t)?'A mark tells you when something changed. If you also need to know what changed, link it to a later question.':'Could “tired and satisfied” and “calm and content” lead to the same answer? If the difference matters, let participants name both feelings.'
+ const derived=t.measure==='derive'?'Participants rate each emotion’s intensity. Valence and arousal are calculated later. Keep those scores separate from the original ratings.':'If you need participants’ own judgements of valence and arousal, ask them directly. Scores calculated from emotion intensities are estimates.'
+ return '<div class="row tipBar">'+designTip('distinction','Design tip',distinction)+((va(t)||has(t,'profile'))?designTip('derivation','Tip on derived scores',derived):'')+'</div>'
+}
+function wordingCard(t,j){
+ const edited=!!t.prompt.trim()
+ return '<section class="wordingCard"><div class="flex"><small>'+(edited?'Participant wording':'Suggested wording')+'</small>'+button('editPrompt','Edit wording','text','data-index="'+j+'"')+'</div><p class="quoted">'+esc(promptFor(t))+'</p></section>'+
+ (t.measure==='derive'?'<p class="analysisNote"><strong>For analysis only</strong> · Valence and arousal will be derived from the participant’s emotion intensity ratings.</p>':'')
+}
+function editWording(j){
+ const t=study.tasks[j]
+ if(!t)return
+ const attr='data-index="'+j+'"'
+ showDialog('Edit wording','<label for="wordingText">Text shown to participants</label><textarea rows="4" id="wordingText" maxlength="4000">'+esc(promptFor(t))+'</textarea><div class="wordingActions">'+button('restorePrompt','Use suggestion','text',attr)+'<div class="row">'+button('close','Cancel','outline')+button('savePrompt','Save wording','primary',attr)+'</div></div>')
+ const editor=$('#wordingText')
+ editor.focus()
+}
+function saveWording(j,value){
+ const t=study.tasks[j]
+ const wording=value.trim()
+ t.prompt=wording===suggestedPrompt(t)?'':wording
+}
+function showResult(){
+ let issues=audit(),ready=issues.every(i=>i<0)
+ main.innerHTML='<p class="kicker">Study design</p><h1>'+esc(study.title||'Your self-report interface')+'</h1><p class="lead">'+study.tasks.length+' reporting task'+(study.tasks.length===1?'':'s')+' · '+(ready?'Ready to try':'Complete the highlighted decisions before testing')+'</p>'+
+ refCard()+'<div class="row briefBtns">'+(ready?button('test',icon('eye')+'Try the study','primary'):'')+button('add','Add linked task','outline')+button('files',icon('save')+'Save study','outline')+'</div>'+
+ study.tasks.map((t,j)=>'<article class="result"><p class="kicker">Task '+(j+1)+' of '+study.tasks.length+'</p><h2>'+esc(nameOf(t))+'</h2><p class="subline">'+esc([timing[t.time],units[t.unit],t.goal.map(k=>goalNames[k]).join(' + ')].filter(Boolean).join(' · '))+'</p>'+(issues[j]===-1?wordingCard(t,j):'')+
+ (t.desc?'<p class="note">'+esc(t.desc)+'</p>':'')+
+ (suggests(t)?'<div class="callout"><strong>'+esc(labelTimings[t.labelTiming])+'</strong><br>'+esc(timingTip(t))+' '+button('decision','Change timing','text','data-index="'+j+'" data-step="8"')+'</div>':'')+
+ (issues[j]!==-1?'<p class="error">'+esc(validate(t,issues[j],study.tasks.slice(0,j)))+'</p>':'')+
+ '<div class="row">'+button('jump',issues[j]===-1?'Edit task':'Complete task','outline','data-index="'+j+'"')+button('clone','Duplicate','text','data-index="'+j+'"')+(study.tasks.length>1?button('remove','Remove','text','data-index="'+j+'"'):'')+'</div>'+
+ '<details><summary>All ten decisions</summary>'+steps.map((n,i)=>'<section class="decision"><div class="flex"><h3>'+esc(n)+'</h3>'+button('decision','Edit','text','data-index="'+j+'" data-step="'+i+'"')+'</div>'+visibleAnswer(t,i,j)+'</section>').join('')+'</details></article>').join('')+
+ '<h3>Can your interface express this experience?</h3><div class="summary impact"><div><h3>Introspection</h3><p>What did the person notice? Ask whether the cue helped them understand their own experience or suggested an answer.</p></div><div><h3>Expression</h3><p>Try two different intentions. Can both be expressed, revised and recovered from the saved responses?</p></div></div><p class="note">Browser rehearsal only. No responses leave this page. Hardware, timing and external stimuli may be simulated.</p><div class="actions">'+button('back','Back','outline')+button('tasks','Manage tasks')+(ready?button('test','Try the study','primary'):'')+'</div>'
+}
+function tasksMenu(){
+ showDialog('Reporting tasks','<p>Each task can have its own timing, prompt and answer. Keep reports about the same experience together.</p>'+study.tasks.map((t,i)=>'<div class="taskline"><div><small>Task '+(i+1)+'</small><h3>'+esc(nameOf(t))+'</h3><small>'+esc(timing[t.time]||'Timing undecided')+'</small></div><div class="row">'+button('jump','Edit','outline','data-index="'+i+'"')+button('clone','Duplicate','text','data-index="'+i+'"')+(study.tasks.length>1?button('remove','Remove','text','data-index="'+i+'"'):'')+'</div></div>').join('')+'<div class="row actionMore">'+button('add','Add linked task','primary')+button('brief','View brief')+'</div>')
+}
+function newTask(from,copy){
+ const t=study.tasks[from]
+ let next=copy?task(JSON.parse(JSON.stringify(t))):task({ctx:t.ctx,other:t.other,desc:t.desc,person:t.person})
+ if(!copy&&isMark(t)){next.time='after';next.exposure='memory';next.unit='linked';next.source=String(from+1)}
+ if(copy)next.name=nameOf(t)+' · Copy'
+ study.tasks.push(next);study.reach.push(copy?study.reach[from]:0)
+ move(copy?0:t.ctx&&t.perspective==='self'&&!(t.ctx==='other'&&!t.other.trim())?1:0,study.tasks.length-1)
+}
+
+
+const cases=Object.values(library)
+function cardCase(c){return '<button class="choice" data-act="case" data-ref="'+c.id+'"><span><small>'+esc(c.id+' · '+c.group)+'</small><b>'+esc(c.n)+'</b><span class="explain">'+esc(c.obs)+'</span></span></button>'}
+function showCaseList(){
+ showDialog('24 cases from the review','<p>Explore the documented reporting tasks. Open a filled example or build your own version from the brief.</p><input type="text" id="finder" aria-label="Search cases" placeholder="Search a study, a device or a task"><div class="row filters">'+['All','Timing','Episodes','Responses','Meaning'].map((l,i)=>button('filter',l,'opt'+(!i?' chosen':''),'data-filter="'+l+'" aria-pressed="'+(!i)+'"')).join('')+'</div><p id="found" class="note" role="status"></p><div id="caseList"></div>',true);filterCards()
+}
+function filterCards(){let s=$('#finder').value.trim().toLowerCase(),f=$('[data-filter][aria-pressed=true]').dataset.filter;let r=cases.filter(x=>(f==='All'||x.group===f)&&[x.n,x.obs,x.id,x.rec].join(' ').toLowerCase().includes(s));$('#caseList').innerHTML=r.map(cardCase).join('');$('#found').textContent=r.length+' of 24 cases'}
+function caseDialog(c){showDialog(c.n,'<p class="kicker">'+c.id+' / '+c.group+'</p><p>'+esc(c.obs)+'</p><h3>Decision to explore</h3><p>'+esc(c.rec)+'</p><h3>Preview limits</h3><p class="note">'+esc(c.limit)+'</p><p><a target="_blank" rel="noopener" href="'+esc(c.url)+'">Source article</a></p><p class="note">These are design reconstructions. Unreported settings, wording and device substitutes are illustrative. Opening a case replaces this draft.'+(study.tasks.some(t=>t.ctx)?' Save your current design first if needed.':'')+'</p><div class="row">'+button('loadcase','View filled example','primary','data-ref="'+c.id+'"')+button('challenge','Start from the brief','outline','data-ref="'+c.id+'"')+'</div>'+button('library','All cases'))}
+function loadStudy(c,blank=false){
+ const tasks=blank?[task({desc:c.obs})]:exampleTasks(c)
+ study={title:c.n,tasks,ref:c.id||'',blind:blank,reach:tasks.map(()=>blank?0:10)}
+ move(blank?0:10,0)
+}
+const namesForChecks={goal:'Response types',person:'Participants',ctx:'Event',time:'Response phase',unit:'Response unit',source:'Earlier marks',moves:'Actions',exposure:'Recall cue',trigger:'Moment selection',rate:'Sampling policy',hz:'Sample rate',parts:'Parts',cue:'Support',mode:'Label selection',tie:'Tie rule',criterion:'Comparison',account:'Account',must:'Account required',referent:'Referent',scale:'Range',intensity:'Intensity',intScale:'Intensity range',anchorStyle:'Anchors',initial:'Initial position',transform:'Derivation',playback:'Playback',measure:'Direct or derived',expression:'Additional options',device:'Input',representation:'Representation',order:'Ordering',duration:'Duration',layout:'Placement',present:'Exposure',revision:'Revision',replayTarget:'Time reference',anchor:'Clock',origin:'Minimum',orientation:'Orientation'}
+function compareStudy(c,ts){
+ const exp=exampleTasks(c)
+ return c.tasks.map((spec,i)=>{
+ let t=ts[i],schema=liveFields(exp[i],exp.slice(0,i))
+ const keys=Object.keys(spec).filter(k=>namesForChecks[k]&&k!=='person'&&k!=='exposure')
+ if(spec.time==='replay')keys.push('replayTarget')
+ return uniq(keys).map(k=>{
+ let target=exp[i][k],actual=t?.[k],ok=Array.isArray(target)?Array.isArray(actual)&&target.length===actual.length&&target.every(v=>actual.includes(v)):actual===target
+ let field=schema.find(f=>f.key===k),tag=field?describe(exp[i],field):String(target)
+ return {k,ok,tag}
+ })
+ })
+}
+function showCheck(){
+ let c=rowNow();if(!c)return
+ let rows=compareStudy(c,study.tasks)
+ showDialog('Compare with '+c.n,'<p>Check your design against one reconstruction of the published task. Another design may also meet the brief. This compares selected settings by task order, not participant outcomes or visual fidelity.</p>'+rows.map((r,j)=>'<h3>Task '+(j+1)+' · '+esc(c.tasks[j].name)+'</h3>'+r.map(({k,ok,tag})=>'<div class="checkrow"><span>'+esc(namesForChecks[k])+'<small>'+esc(tag)+'</small></span><span class="'+(ok?'good':'diff')+'">'+(ok?'Matches':'Review')+'</span></div>').join('')).join('')+(study.tasks.length>rows.length?'<p>Additional tasks fall outside this comparison.</p>':'')+'<p class="note">'+esc(c.limit)+'</p><div class="row">'+button('close','Continue editing','primary')+button('case','Case details','outline','data-ref="'+c.id+'"')+'</div>')
+}
+function saveAs(filename,data,type='text/plain'){let url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));let link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function studyExport(){
+ normalizeAll()
+ // Preserve the original v2 format for tasks without a suggestion.
+ const tasks=study.tasks.map(t=>{
+  if(suggests(t))return t
+  const {labelTiming,labelSuggestion,...rest}=t
+  return rest
+ })
+ return {application:'Affect Studio',version:2,study:{...study,tasks},brief:study.tasks.map((t,i)=>({task:nameOf(t),perspective:t.perspective,prompt:promptFor(t),decisions:summary(t,study.tasks.slice(0,i))}))}
+}
+function report(){let data=studyExport();return [study.title||'Affect Studio','Design brief · '+(completed()?'All tasks configured':'Draft'),rowNow()?'Case '+rowNow().id+' · '+rowNow().url+'\n'+rowNow().limit:'',...data.brief.map((s,i)=>['Task '+(i+1)+' · '+s.task,'“'+s.prompt+'”',...s.decisions.map(f=>[f.decision,f.question,...f.answers.map(([k,v])=>k+' — '+v)].join('\n'))].join('\n\n')),'Ask what the interface helped people notice and what they could not express. Inspect original responses before interpreting derived labels.'].filter(Boolean).join('\n\n')}
+function files(){
+ showDialog('Your study','<label for="studytitle">Study title</label><input id="studytitle" type="text" maxlength="160" placeholder="Untitled study" value="'+esc(study.title)+'"><p>Save an editable design file or a text brief. Neither includes test responses or local media. Reloading clears your session.</p><div class="row">'+button('json','Save editable study','primary')+button('txt','Save text brief','outline')+'</div><h3>Continue a saved design</h3><p>Open an Affect Studio 2 JSON file. This replaces your current draft.</p>'+button('open','Open study','outline')+'<p id="loadFeedback" class="error"></p>')
+}
+function parseStudy(payload){
+ if(payload.application!=='Affect Studio'||payload.version!==2||!Array.isArray(payload.study?.tasks)||!payload.study.tasks.length)throw Error('Use an Affect Studio 2 study file.')
+ let s=newStudy(),src=payload.study;s.title=typeof src.title==='string'?src.title.slice(0,160):'';s.ref=cases.find(x=>x.id===src.ref)?.id||'';s.blind=!!src.blind;s.tasks=[];s.reach=[]
+ for(let raw of src.tasks){
+ let t=task();for(let [k,d] of Object.entries(defaults)){
+ if(k==='visuals'&&raw[k]===undefined)continue
+ if(Array.isArray(d)){if(!Array.isArray(raw[k])||raw[k].some(v=>typeof v!=='string'))throw Error('Invalid selection.');t[k]=raw[k]}
+ else if(typeof raw[k]==='string')t[k]=raw[k].slice(0,4000)
+ }
+ let c=clean(t,s.tasks);s.tasks.push(c);s.reach.push(10)
+ }return s
+}
+$('#import').onchange=async e=>{let file=e.target.files[0];if(!file)return
+ try{if(file.size>5000000)throw Error('This file is too large.');let loaded=parseStudy(JSON.parse(await file.text()));study=loaded;move(10,0)}
+ catch(err){if($('#loadFeedback'))$('#loadFeedback').textContent='Could not open this study. '+err.message}
+ finally{e.target.value=''}}
+document.addEventListener('input',e=>{
+ let target=e.target,k=target.dataset.field,t=active()
+ if(target.dataset.visualTrial!==undefined)return updateVisualTrial(target)
+ if(target.id==='finder')return filterCards()
+ if(target.id==='studytitle'){study.title=target.value;return}
+ if(!k)return
+ t[k]=target.value
+ if(k==='anchors'&&step===6&&t.visuals.length)refreshVisualTrial()
+ if(k==='qualities'&&step===1&&t.representation&&!Object.hasOwn(reps(t),t.representation))t.representation=''
+ if($('#warning'))$('#warning').textContent=''
+})
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b||b.disabled)return
+ if(b.classList?.contains?.('tipButton'))return optionHelp.toggle(b)
+ let {q,value,act,index,go,ref,ex,filter}=b.dataset,ix=Number(index)
+ if(q)return choose(q,value)
+ if(go!==undefined)return move(+go)
+ switch(act){
+ case 'next':{
+ normalizeAll();let error=validate(active(),step,previous())
+ if(error){$('#warning').textContent=error;$('#warning').scrollIntoView({block:'nearest'});return}
+ study.reach[cur]=Math.max(step+1,study.reach[cur]);move(step+1);break}
+ case 'back':move(Math.max(0,step-1));break
+ case 'timing':move(2);break
+ case 'editPrompt':editWording(ix);break
+ case 'restorePrompt':$('#wordingText').value=suggestedPrompt(study.tasks[ix]);$('#wordingText').focus();break
+ case 'savePrompt':saveWording(ix,$('#wordingText').value);modal.close();break
+ case 'close':modal.close();break
+ case 'about':showDialog('The framework',$('#intro').innerHTML);break
+ case 'files':files();break
+ case 'json':saveAs('Affect-Studio-study.json',JSON.stringify(studyExport(),null,2),'application/json');break
+ case 'txt':saveAs('Affect-Studio-brief.txt',report());break
+ case 'open':$('#import').click();break
+ case 'menu':showDialog('Your design','<div class="mobile-rail">'+navitems()+'</div>');break
+ case 'tasks':tasksMenu();break
+ case 'brief':move(10);break
+ case 'jump':move(Math.max(0,audit()[ix]),ix);break
+ case 'decision':move(+b.dataset.step,ix);break
+ case 'add':newTask(cur,false);break
+ case 'clone':newTask(ix,true);break
+ case 'remove':showDialog('Remove this task?','<p>'+esc(nameOf(study.tasks[ix]))+' will be removed. Check any linked marks afterwards.</p><div class="row">'+button('drop','Remove task','primary','data-index="'+ix+'"')+button('close','Cancel','outline')+'</div>');break
+ case 'drop':if(study.tasks.length>1){study.tasks.splice(ix,1);study.reach.splice(ix,1);for(let t of study.tasks){if(+t.source===ix+1){t.source='';t.unit=''}else if(+t.source>ix+1)t.source=String(+t.source-1)}move(10,Math.min(cur,study.tasks.length-1))}break
+ case 'library':showCaseList();break
+ case 'filter':modal.querySelectorAll('[data-filter]').forEach(x=>{x.setAttribute('aria-pressed',String(x.dataset.filter===filter));x.classList.toggle('chosen',x.dataset.filter===filter)});filterCards();break
+ case 'case':caseDialog(library[ref]);break
+ case 'loadcase':loadStudy(library[ref]);break
+ case 'challenge':loadStudy(library[ref],true);break
+ case 'compare':showCheck();break
+ case 'examples':showDialog('Try an example','<p>Choose an editable starting point. This replaces your current draft.</p>'+studies.map((c,i)=>'<button class="choice" data-act="example" data-ex="'+i+'"><span><b>'+esc(c.n)+'</b><span class="explain">'+esc(c.obs)+'</span></span></button>').join('')+button('library','Explore all 24 review cases'));break
+ case 'example':loadStudy(studies[+ex]);break
+ case 'restart':showDialog('Start over?','<p>All tasks in this draft will be cleared.</p>'+button('reset','Start over','primary')+button('close','Keep editing'));break
+ case 'reset':study=newStudy();move(0,0);break
+ case 'test':if(completed())startPreview();break
+ }
+})
+document.querySelectorAll('i[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon))
+modal.addEventListener('close',()=>{if(!modal.open){modal.innerHTML='';if(typeof clearDemo==='function')clearDemo();if(step===10)draw(false)}})
+draw(false)
+
+
+;
+"use strict";
+let demo=null,answer=null,mediaURLs=[],intervalId
+const pb=(act,label,cls='outline',attrs='')=>'<button type="button" class="'+cls+'" data-pv="'+act+'" '+attrs+'>'+label+'</button>'
+function clearDemo(){clearInterval(intervalId);mediaURLs.forEach(u=>URL.revokeObjectURL(u));mediaURLs=[];demo=null;answer=null}
+const nowTask=()=>study.tasks[demo.j]
+function startPreview(){clearDemo();demo={j:0,n:0,log:[],practised:new Set(),med:[],history:[]};previewTask()}
+function band(t,d){
+ if(t.representation==='matrix')return [1,5,1]
+ return ({five:[1,5,1],nine:[1,9,1],s11:[-5,5,1],eleven:[0,10,1],ten:[1,10,1],signed:[-4,4,1],bipolar:[-1,1,.01],hundred:[0,100,1],decimal:[0,1,.01],mixed:d==='Valence'?[-5,5,1]:[0,9,1]})[t.scale]
+}
+function responseVisual(t,key){
+ if(!t.visuals.length)return null
+ const a=visualAxes(t).find(a=>a.key===(/^p\d+$/.test(key)?'p0':key))
+ if(!a)return null
+ const map=visualMapping(t,a.id)
+ return map?{map,a}:null
+}
+function showVisualValue(t,key,value){
+ if(!t.visuals.length||t.visualRole==='scale')return
+ const target=$('#live_'+key),cue=responseVisual(t,key)
+ if(!target||!cue)return
+ const [lo,hi]=visualBand(t,cue.a)
+ target.innerHTML=visualArt(cue.map,(value-lo)/(hi-lo))
+}
+function scaleVisual(t,key,withPoints=false){
+ const cue=responseVisual(t,key)
+ if(!cue)return ''
+ const live=t.visualRole==='scale'?'':visualLive('live_'+key)
+ const ramp=t.visualRole==='live'||withPoints?'':visualRamp(cue.map)
+ return live+ramp
+}
+function gridVisualKeys(t){
+ if(!t.visuals.length)return ''
+ return ax(t).map(([name,low,high],j)=>{
+  const visual=scaleVisual(t,'d'+j)
+  if(!visual)return ''
+  return '<div class="visualKey"><span>'+esc(name)+'</span>'+visual+'<div class="visualEnds"><small>'+esc(low)+'</small><small>'+esc(high)+'</small></div></div>'
+ }).join('')
+}
+function scalar(t,key,name,l,r,b,intensity=false){
+ let [lo,hi,step]=b,point=t.initial==='zero'&&lo<=0?0:(lo+hi)/2
+ const discrete=!intensity&&t.representation==='buttons'&&hi-lo<12&&step===1
+ const cue=discrete&&t.visualRole!=='live'?responseVisual(t,key):null
+ let controls=discrete?'<div class="stepscale">'+Array.from({length:hi-lo+1},(_,i)=>{
+  const item=cue?visualArt(cue.map,i/(hi-lo))+(i+lo):i+lo
+  return pb('point',item,cue?'pill visualPoint':'pill','data-key="'+key+'" data-val="'+(lo+i)+'" aria-pressed="false"')
+ }).join('')+'</div>':'<input id="r_'+key+'" class="untouched" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+point+'" data-key="'+key+'" aria-valuetext="Unset" aria-label="'+esc(name)+'">'
+ return '<div class="scalar"><div class="flex label"><span>'+esc(name)+'</span><output id="o_'+key+'">Unset</output></div>'+scaleVisual(t,key,discrete)+controls+'<div class="flex"><small>'+esc(l)+' · '+lo+'</small><small>'+esc(r)+' · '+hi+'</small></div></div>'
+}
+function grid(t){
+ let [x,y]=ax(t),m=t.representation==='matrix'
+ return '<div class="axis">'+esc(y[0])+' · '+esc(y[2])+'</div>'+(m?'<div class="matrix">'+Array.from({length:25},(_,j)=>pb('cell',(1+j%5)+', '+(5-Math.floor(j/5)),'cell','data-cell="'+j+'" aria-pressed="false"')).join('')+'</div>':'<div class="plane '+(t.representation==='circle'?'disc':'')+'" id="plane" tabindex="0" role="group" aria-label="Select a position using arrow keys, or press Enter for the centre"><span class="dot" hidden></span></div>')+'<div class="axis">'+esc(y[0])+' · '+esc(y[1])+'</div><div class="flex"><small>'+esc(x[1])+'</small><small>'+esc(x[2])+'</small></div><output id="coords" class="value">Unset</output><p class="note">Horizontal · '+esc(x[0])+'  /  Vertical · '+esc(y[0])+(m?'':'<br>Move the point or use the arrow keys. Press Enter for the centre.')+'</p>'
+}
+function ratingPanel(t){
+ if(!numeric(t))return ''
+ if(isGrid(t))return grid(t)+gridVisualKeys(t)
+ let axs=ax(t).map(([name,l,r],j)=>scalar(t,'d'+j,name,l,r,band(t,name)))
+ if(t.order==='random')for(let k=axs.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[axs[j],axs[k]]=[axs[k],axs[j]]}
+ return axs.join('')
+}
+function intensity(t,k,n){return scalar(t,k,n,{absent:'Not at all',weak:'Mild',unknown:'Low'}[t.origin],'Very strong',[...t.intScale.split('-').map(Number),1],true)}
+function labelsPanel(t){
+ let items=list(t.lexicon),markup=''
+ if(customLabel(t)){
+ let title={dominant:'Choose the strongest feeling',single:'Choose one word',several:'Choose all that fit',free:'Name the feeling',second:'Choose another feeling, if any'}[t.mode]
+ markup+='<h3>'+title+'</h3>'
+ if(t.mode!=='free')markup+='<div class="'+(t.labelStyle==='list'?'wordlist':'row')+'">'+items.map((w,i)=>pb('tag',esc(w),'pill','aria-pressed="false" data-idx="'+i+'"')).join('')+'</div>'
+ if(t.mode==='free'||t.expression.includes('own'))markup+='<label class="label" for="otherWord">Your own term</label><input id="otherWord" type="text" maxlength="160">'
+ if(t.intensity==='yes')markup+=intensity(t,'strength',t.mode==='several'?'Overall intensity of the selection':'Intensity')
+ }
+ if(has(t,'profile'))markup+=(t.goal.length>1?'<h3>Emotion intensities</h3>':'')+items.map((n,j)=>intensity(t,'p'+j,n)).join('')
+ return markup
+}
+function accountPanel(t){
+ if(!has(t,'account'))return ''
+ const cap={feeling:'Describe your feeling',reason:'Explain why you felt this way',item:'What did the item convey?',context:'Describe any outside influences'}[t.referent]
+ return '<h3>'+cap+(t.must==='no'?' (optional)':'')+'</h3>'+(t.account==='sketch'?'<canvas id="canvas" width="840" height="420" aria-label="Draw or describe your feeling below"></canvas>'+pb('erase','Clear drawing','text'):'')+(t.account==='speech'?'<p class="note">Speech rehearsal · Type a sample transcript. No microphone is used. '+esc(t.unlimited)+'</p>':'')+'<label for="account">'+({word:'One word',sketch:'Caption or text alternative',text:'Your words',speech:'Sample transcript'})[t.account]+'</label><textarea rows="2" id="account" maxlength="2000"></textarea>'
+}
+function pairPanel(t){
+ let options=[t.left,t.right,...(t.tie==='force'?[]:['Both equally']),...(t.tie==='unsure'?['I’m not sure']:[])]
+ return '<div class="row">'+options.map((w,i)=>pb('pair',esc(w),'pill','data-idx="'+i+'" aria-pressed="false"')).join('')+'</div>'
+}
+function references(t){
+ if(t.unit==='parts')return list(t.parts)
+ if(t.unit==='linked')return demo.log.find(x=>x.task===+t.source)?.marks?.map(m=>'Task '+t.source+' · '+m+' ms')||[]
+ return []
+}
+function numBox(k,label,v=''){return '<label>'+label+'<input type="number" step="any" min="0" id="'+k+'" value="'+v+'"></label>'}
+function timePanel(t){
+ let panel='',last=demo.log.filter(o=>o.task===demo.j+1).at(-1)
+ if(['segment','window','frame'].includes(t.unit))panel+='<div class="times">'+numBox('from',t.unit==='frame'?'Moment in seconds':'Start in seconds',last?.end??0)+(t.unit==='segment'?numBox('to','End in seconds'):'')+'</div>'+(t.unit==='window'?'<p class="note">Window duration · '+esc(t.duration)+' seconds</p>':'')
+ if(t.unit==='frame'&&t.moves.includes('region'))panel+='<div class="times">'+numBox('regionX','Region centre X (%)',50)+numBox('regionY','Region centre Y (%)',50)+'</div>'
+ if(['round','one','moment','post'].includes(t.unit))panel+='<label for="item">'+({post:'Post reference',round:'Round or session',one:'Item reference',moment:'Moment'}[t.unit])+'</label><input id="item" type="text" maxlength="100" value="'+esc(units[t.unit]+' '+(demo.n+1))+'">'
+ if(t.playback.includes('passage'))panel+='<div class="times">'+numBox('passStart','Passage start (s)',0)+numBox('passEnd','End (s), optional')+'</div>'
+ return panel
+}
+function mediaPanel(t){
+ if(t.time==='before'||t.time==='spontaneous')return ''
+ return '<details class="media" '+(demo.med.length?'open':'')+'><summary>Try with local media (optional)</summary><p class="note">Use your own audio, image or video, or rehearse with the prompt alone. Media stays on this device. Player controls are for testing and do not enforce the study protocol.</p>'+Array.from({length:isPair(t)?2:1},(_,i)=>'<label>'+(isPair(t)?esc([t.left,t.right][i]):'Local stimulus')+'<input type="file" data-media="'+i+'" accept="image/*,video/*,audio/*"></label><div id="media'+i+'"></div>').join('')+'</details>'
+}
+function attachMedia(i,file){
+ let holder=$('#media'+i);if(!holder)return
+ let kind=file.type.split('/')[0],tag=({image:'img',audio:'audio',video:'video'})[kind]
+ if(!tag){holder.textContent='Choose audio, an image or a video.';return}
+ let u=URL.createObjectURL(file);mediaURLs.push(u);demo.med[i]=file
+ let node=document.createElement(tag);node.src=u;node.controls=true;node.id='asset'+i;node.alt='Local stimulus';holder.replaceChildren(node)
+}
+const cueWords=t=>t.labelHelp.trim()||'Relieved, restless, curious'
+function cuePanel(t){
+ let help=esc(cueText(t))
+ if(t.cue==='vocab'||t.cue==='mapping')return '<details id="aid"><summary>'+(t.cue==='vocab'?'Help me find a word':'Explain this scale')+'</summary><p>'+help+' '+esc(t.cue==='vocab'?cueWords(t):t.help||'Read both endpoints before choosing.')+'</p></details>'
+ return help&&t.cue!=='practice'?'<div class="callout">'+help+'</div>':''
+}
+function revealWord(when){
+ const t=nowTask()
+ if(answer.practice||answer.wordShown||!suggests(t)||t.labelTiming!==when)return
+ answer.wordShown=t.labelSuggestion.trim()
+ const notice=$('#suggestionNotice')
+ if(notice)notice.innerHTML='Suggested word · <strong>'+esc(answer.wordShown)+'</strong>'
+}
+function previewTask(){
+ clearInterval(intervalId)
+ let t=nowTask(),refs=references(t),practice=(t.cue==='practice'||t.present==='calibrate')&&!demo.practised.has(demo.j)
+ answer={vals:{},tags:[],trace:[],marks:[],start:null,stop:null,opened:false,ink:false,practice,current:refs[demo.n],pair:null,confidence:''}
+ if(t.unit==='linked'&&!answer.current){showDialog('No marked moments','<p>The earlier task contains no saved markers to label.</p>'+pb('next','Continue','primary'));return}
+ let chunks={labels:labelsPanel(t),ratings:ratingPanel(t),words:accountPanel(t)},order=t.order==='words'?['words','ratings','labels']:t.order==='labels'?['labels','ratings','words']:['ratings','labels','words']
+ let fields=order.map(k=>chunks[k]).join('')
+ let stream=isTrace(t)||isMark(t),meta=timing[t.time]+' · '+units[t.unit]
+ let opt={unsure:'I’m unsure',skip:'Prefer not to answer',none:'I felt no emotion',recall:'I can’t recall'}
+ let bottom=t.expression.filter(k=>opt[k]).map(k=>pb('omit',opt[k],'text','data-val="'+k+'"')).join('')+(t.mode==='second'?pb('omit','No second feeling','text','data-val="second"'):'')
+ let body='<div class="pv"><p class="kicker">Task '+(demo.j+1)+' of '+study.tasks.length+' / '+esc(nameOf(t))+'</p><p class="note">'+esc(meta)+'</p>'+
+ (practice?'<div class="callout">Practice only. Try the controls, then start the task. This response will be discarded.</div>':'')+
+ (answer.current?'<span class="badge">'+esc(answer.current)+' · '+(demo.n+1)+' of '+refs.length+'</span>':'')+
+ '<h3 class="prompt">'+esc(promptFor(t))+'</h3>'+mediaPanel(t)+timePanel(t)+cuePanel(t)+
+ (t.help&&t.cue!=='mapping'?'<p class="note">'+esc(t.help)+'</p>':'')+
+ (stream?'<div class="livebar flex"><span id="tick">Ready</span>'+pb('run',isTrace(t)?'Start trace':'Start clock','primary')+'</div><p class="note">Rehearsal records changes in milliseconds. Use a playing media timeline when available, otherwise the demo clock runs from start. This is not calibrated data acquisition.</p>':'')+
+ (isMark(t)?pb('stamp','Mark this moment','primary')+'<div id="marks" class="note"></div>':'')+
+ (suggests(t)&&!practice&&t.labelTiming!=='after'?'<div id="suggestionNotice" role="status" class="callout"></div>':'')+
+ (isPair(t)?pairPanel(t):'')+'<div id="measures">'+fields+'</div>'+
+ (t.expression.includes('note')?'<label class="label" for="comment">Your words (optional)</label><textarea id="comment" rows="2"></textarea>':'')+
+ (t.expression.includes('sure')?'<h3>Are you sure?</h3><div class="row">'+pb('sure','Yes','pill','data-val="Yes"')+pb('sure','No','pill','data-val="No"')+'</div>':'')+
+ (!practice&&keepsRatingHistory(t)?'<p class="note">This preview keeps each set of ratings you review. If you skip this report, no ratings are kept.</p>':'')+
+ (practice?'':'<div class="row actionMore">'+bottom+'</div>')+
+ '<div class="error" id="fail" role="alert"></div><div class="actions">'+pb('exit','Exit preview','text')+(practice?pb('ready','Start task','primary'):pb('answer',t.feedback==='review'?'Review answer':suggests(t)?'Confirm first response':'Submit answer','primary'))+'</div></div><div id="reviewpane" hidden></div>'
+ showDialog('Participant preview',body)
+ revealWord('before')
+ if(t.labelTiming==='during')$('#measures').addEventListener('input',()=>revealWord('during'))
+ demo.med.forEach((f,i)=>{if(f)attachMedia(i,f)})
+ if($('#otherWord')&&t.mode!=='several')$('#otherWord').oninput=()=>{if($('#otherWord').value.trim()){answer.tags=[];modal.querySelectorAll('[data-pv="tag"]').forEach(x=>highlight(x,false))}}
+ if($('#aid'))$('#aid').ontoggle=()=>{if($('#aid')?.open&&answer)answer.opened=true}
+ if(stream)$('#measures').inert=true
+ wire(t)
+}
+function statusError(s){let box=$('#fail');if(box){box.textContent=s;box.scrollIntoView({block:'nearest'})}}
+function stamp(){
+ let a=$('#asset0')
+ if(answer.useMedia&&a&&Number.isFinite(a.currentTime))return Math.round(a.currentTime*1000)
+ return Math.round(performance.now()-answer.start)
+}
+function streamChange(t){if(!isTrace(t)||!answer.start||answer.stop)return
+ let vec=dimensions(t).map((_,i)=>answer.vals['d'+i]??null)
+ if(vec.some(x=>x===null))return
+ if(answer.trace.length>=20000){statusError('Rehearsal limit reached. Stop the trace to continue.');return}
+ if(answer.trace.length&&answer.trace.at(-1).slice(1).every((v,i)=>v===vec[i]))return
+ answer.trace.push([stamp(),...vec])}
+function recordPoint(key,v){
+ revealWord('during')
+ const t=nowTask()
+ answer.vals[key]=v;let out=$('#o_'+key);if(out)out.textContent=v
+ let el=$('#r_'+key);if(el){el.setAttribute('aria-valuetext',v);el.classList.remove('untouched')}
+ modal.querySelectorAll('button[data-key="'+key+'"]').forEach(b=>highlight(b,+b.dataset.val===v))
+ showVisualValue(t,key,v)
+ streamChange(t)
+}
+function gridMove(t,x,y){
+ revealWord('during')
+ x=Math.max(0,Math.min(x,1));y=Math.max(0,Math.min(y,1))
+ if(t.representation==='circle'){let r=Math.hypot(x-.5,y-.5);if(r>.5){x=.5+(x-.5)*.5/r;y=.5+(y-.5)*.5/r}}
+ let v=dimensions(t).map((n,i)=>{let [lo,hi]=band(t,n);let a=lo+(hi-lo)*[x,y][i];return t.representation==='matrix'?Math.round(a):+a.toFixed(2)})
+ answer.xy=[x,y];answer.vals.d0=v[0];answer.vals.d1=v[1]
+ let dot=$('.dot');if(dot){dot.hidden=false;dot.style.left=x*100+'%';dot.style.top=(1-y)*100+'%'}
+ $('#coords').textContent=dimensions(t).map((n,i)=>n+' '+v[i]).join(' · ')
+ showVisualValue(t,'d0',v[0]);showVisualValue(t,'d1',v[1])
+ streamChange(t)
+}
+function wire(t){
+ let plane=$('#plane'),board=$('#canvas')
+ if(plane){let pos=e=>{let b=plane.getBoundingClientRect();gridMove(t,(e.clientX-b.left)/b.width,(b.bottom-e.clientY)/b.height)}
+ plane.onpointerdown=e=>{plane.setPointerCapture(e.pointerId);pos(e)}
+ plane.onpointermove=e=>{if(plane.hasPointerCapture(e.pointerId))pos(e)}
+ plane.onkeydown=e=>{let d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1],Enter:[0,0]}[e.key];if(d){e.preventDefault();let [x,y]=answer.xy||[.5,.5];if(e.key==='Enter')x=y=.5;gridMove(t,x+d[0]*.01,y+d[1]*.01)}}}
+ modal.querySelectorAll('input[type=range]').forEach(el=>{let change=()=>recordPoint(el.dataset.key,+el.value);el.oninput=change;el.onpointerup=change;el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();change()}}})
+ if(board){let ctx=board.getContext('2d');ctx.strokeStyle='#5e41cb';ctx.lineWidth=6;ctx.lineCap='round'
+ let pos=e=>{let r=board.getBoundingClientRect();return [(e.clientX-r.left)*840/r.width,(e.clientY-r.top)*420/r.height]}
+ board.onpointerdown=e=>{board.setPointerCapture(e.pointerId);let [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+.1,y+.1);ctx.stroke();answer.ink=true;revealWord('during')}
+ board.onpointermove=e=>{if(board.hasPointerCapture(e.pointerId)){ctx.lineTo(...pos(e));ctx.stroke()}}}
+}
+
+function makeAnswer(t,s,field){
+ let r={task:demo.j+1,report:demo.n+1,name:nameOf(t),perspective:'own feeling',phase:timing[t.time],unit:units[t.unit],status:s||'answered'}
+ if(t.time==='replay')r.target=t.replayTarget==='past'?'Remembered experience':'Current reaction to replay'
+ if(answer.current)r.reference=answer.current
+ if(['round','one','moment','post'].includes(t.unit)&&field('item'))r.reference=field('item')
+ if(t.retention!=='raw')r.submitted=new Date().toISOString()
+ if(t.retention==='detail'){r.question=promptFor(t);r.aidOpened=answer.opened}
+ if(t.cue==='vocab'&&answer.opened)r.wordsShownOnRequest=cueWords(t)
+ if(s&&answer.wordShown)Object.assign(r,{suggestedLabel:answer.wordShown,labelTiming:t.labelTiming,labelDecision:'not asked',finalLabel:null})
+ const readN=(k)=>{let v=field(k);if(v===''||!Number.isFinite(+v)||+v<0)throw Error('Provide valid times or coordinates.');return +v}
+ if(['segment','window','frame'].includes(t.unit)){r.start=readN('from');r.selectedBy=t.trigger;r.timeUnit='seconds'
+ if(t.unit==='segment'){r.end=readN('to');if(r.end<=r.start)throw Error('The end must follow the start.')}
+ if(t.unit==='window')r.end=r.start+Number(t.duration)
+ if(t.unit==='frame'&&t.moves.includes('region')){r.region=[readN('regionX'),readN('regionY')];if(r.region.some(v=>v>100))throw Error('Region positions must be between 0 and 100.')}
+ }
+ if(s)return r
+ if(t.playback.includes('passage')){r.passageStart=readN('passStart');if(field('passEnd')){r.passageEnd=readN('passEnd');if(r.passageEnd<=r.passageStart)throw Error('Check passage boundaries.')}}
+ if(isPair(t)){if(answer.pair===null)throw Error('Choose a response to the comparison.');r.pair=[t.left,t.right];r.choice=[t.left,t.right,'Tie','Uncertain'][answer.pair];r.criterion=t.criterion}
+ if(isTrace(t)||isMark(t)){
+ if(!answer.stop)throw Error('Start and stop the recording first.')
+ r.clock=answer.useMedia?'Media in milliseconds':'Demo in milliseconds'
+ if(isMark(t)){r.marks=answer.marks.slice();if(!r.marks.length)throw Error('Record a moment before continuing.')}
+ if(isTrace(t)){if(!answer.trace.length)throw Error('Record a value for each dimension.');r.traceColumns=['Time (ms)',...dimensions(t)];r.changes=answer.trace.slice();r.traceEnd=answer.stop}
+ }
+ const value=k=>{if(answer.vals[k]===undefined)throw Error('Choose each rating. If you mean the initial value, select it explicitly.');return answer.vals[k]}
+ if(numeric(t)){r.ratings=ax(t).map(([name,l,h],i)=>({name,value:value('d'+i),range:band(t,name).slice(0,2),anchors:[l,h]}))}
+ if(customLabel(t)){
+ let words=answer.tags.map(i=>list(t.lexicon)[i]);if((t.mode==='free'||t.expression.includes('own'))&&field('otherWord'))words=t.mode==='several'?[...words,field('otherWord')]:[field('otherWord')]
+ if(!words.length)throw Error('Choose a word or use an available alternative.')
+ r.labels=words;if(t.intensity==='yes')r.intensity=value('strength')
+ if(t.transform.includes('classes')){
+ let rules=t.rule.split(/[\n;,]+/).map(x=>x.split('=').map(y=>y.trim())).filter(arr=>arr.length===2&&arr.every(Boolean))
+ r.derivedClasses=words.map(x=>rules.find(v=>v[0].toLowerCase()===x.toLowerCase())?.[1]||'Mapping unspecified')}
+ }
+ if(has(t,'profile')){r.emotionIntensities=list(t.lexicon).map((w,j)=>[w,value('p'+j)]);r.intensityRange=t.intScale;r.minimumMeaning=t.origin}
+ if(has(t,'account')){
+ let a=field('account')
+ if(!a&&!answer.ink&&(t.must==='yes'||t.goal.length===1))throw Error('Add your response before continuing.')
+ if(a&&t.account==='word'&&a.split(/\s+/).length>1)throw Error('Enter one word.')
+ if(a)r.account={form:t.account==='speech'?'Sample transcript':t.account,about:t.referent,value:a}
+ if(answer.ink)r.image=$('#canvas').toDataURL()
+ }
+ if(t.expression.includes('sure')){if(!answer.confidence)throw Error('Answer the separate confidence question.');r.sure=answer.confidence}
+ if(field('comment'))r.comment=field('comment')
+ if(t.transform.length||t.measure==='derive')r.plannedAnalysis={steps:[...(t.measure==='derive'?['Derived valence and arousal']:[]),...t.transform],rule:t.rule||'Unspecified. No score calculated.'}
+ return r
+}
+// Keep complete sets shown for review, never the intermediate slider movements.
+// Each previewed report has its own answer object. Only confirmed reports enter demo.log.
+function recordReview(t,r){
+ if(!keepsRatingHistory(t)||!r.ratings||r.status!=='answered')return
+ const current=r.ratings.map(({name,value})=>({name,value}))
+ const versions=answer.reviewedRatings||(answer.reviewedRatings=[])
+ const last=versions[versions.length-1]
+ if(!last||last.length!==current.length||current.some((v,i)=>v.name!==last[i].name||v.value!==last[i].value))versions.push(current)
+ r.initialRatings=versions[0]
+ r.revisions=versions.slice(1)
+}
+function printed(r){
+ if(!r.initialRatings)return recordFields(r)
+ const versions=[r.initialRatings,...r.revisions]
+ const label=r.reference?'<b>'+esc(r.reference)+'</b> · ':''
+ const rows=versions.map((set,i)=>{
+  const title=i?'Revision '+i:'Initial ratings'
+  const state=i===versions.length-1?(answer?.pending===r?' · Current':' · Submitted'):''
+  return '<b>'+title+'</b>'+state+'<br>'+set.map(v=>esc(v.name)+' '+esc(String(v.value))).join(' · ')
+ })
+ return '<div class="record">'+label+'Rating history<br>'+rows.join('<br>')+'</div><details><summary>Full record</summary>'+recordFields(r)+'</details>'
+}
+function recordFields(r){
+ let {image,changes,suggestedLabel,labelTiming,labelDecision,finalLabel,...rest}=r
+ const comparison=suggestedLabel?'<div class="labelComparison"><div><small>Suggested word</small><strong>'+esc(suggestedLabel)+'</strong><small>'+esc(labelTimings[labelTiming])+'</small></div><div><small>Participant’s final label</small><strong>'+esc(finalLabel??'No label')+'</strong><small>'+esc(labelDecision)+'</small></div></div><h3>Initial report</h3>':''
+ return comparison+'<div class="record">'+Object.entries(rest).map(([k,v])=>'<b>'+esc(k.replace(/([A-Z])/g,' $1'))+'</b>  '+esc(typeof v==='object'?JSON.stringify(v):v)).join('\n')+(changes?'\n'+changes.length+' changes\n'+esc(changes.slice(0,100).map(row=>row.join(' · ')).join('\n'))+(changes.length>100?'\nShowing first 100 changes.':''):'')+(image?'<img alt="Drawing" src="'+image+'">':'')+'</div>'
+}
+function nextDemo(){
+ if(demo.editing){demo.editing=false;demo.j=demo.backTo[0];demo.n=demo.backTo[1];delete demo.backTo;return showEnd()}
+ let refs=references(nowTask())
+ if(demo.n+1<refs.length){demo.n++;previewTask();return}
+ demo.j++;demo.n=0
+ if(demo.j>=study.tasks.length)return showEnd()
+ previewTask()
+}
+function submitAnswer(s){
+ let t=nowTask()
+ let r
+ try{r=makeAnswer(t,s,k=>$('#'+k)?.value.trim()||'')}catch(e){return statusError(e.message)}
+ recordReview(t,r)
+ answer.pending=r
+ if(t.feedback!=='review')return confirmInitial()
+ let stage=$('#reviewpane');stage.hidden=false;$('.pv').hidden=true
+ stage.innerHTML='<h3>Does this reflect what you meant?</h3>'+printed(r)+'<div class="actions">'+pb('edit','Revise')+pb('confirm',suggests(t)&&!s?'Confirm first response':'Confirm','primary')+'</div>'
+ stage.querySelector('button').focus();modal.scrollTop=0
+}
+function confirmInitial(){
+ const t=nowTask(),r=answer.pending
+ if(!r)return
+ if(!suggests(t)||r.status!=='answered')return commit()
+ // The first report is now fixed. Keep it separate from the label decision.
+ revealWord('after')
+ if(!answer.wordShown)return commit()
+ const stage=$('#reviewpane')
+ stage.hidden=false;$('.pv').hidden=true
+ stage.innerHTML='<div id="labelCheck"><p class="kicker">First response confirmed</p>'+
+  '<h3 tabindex="-1">Does “'+esc(answer.wordShown)+'” describe your feeling?</h3>'+
+  '<p>Your first response stays as you gave it. You can use this word, reject it or give a different one.</p>'+
+  '<div class="row" role="group" aria-label="Response to the suggested word">'+
+  ['Accept','Reject','Replace'].map((name,i)=>pb('decide',name,'pill','aria-pressed="false" data-val="'+['accepted','rejected','replaced'][i]+'"')).join('')+'</div>'+
+  '<div id="replaceWord" hidden><label class="label" for="finalWord">Your word</label><input id="finalWord" type="text" maxlength="160" autocomplete="off"></div>'+
+  '<div id="labelError" role="alert" class="error"></div><div class="actions">'+pb('exit','Exit preview','text')+pb('finishLabel','Submit response','primary')+'</div></div>'
+ modal.scrollTop=0;stage.querySelector('h3').focus()
+}
+function chooseLabelDecision(value){
+ answer.labelDecision=value
+ modal.querySelectorAll('[data-pv="decide"]').forEach(b=>highlight(b,b.dataset.val===value))
+ $('#labelError').textContent=''
+ $('#replaceWord').hidden=value!=='replaced'
+ if(value==='replaced')$('#finalWord').focus()
+}
+function finishLabel(){
+ const decision=answer.labelDecision, word=answer.wordShown, r=answer.pending
+ const error=$('#labelError')
+ if(!decision){error.textContent='Choose whether to accept, reject or replace the word.';return}
+ let finalLabel=decision==='accepted'?word:null
+ if(decision==='replaced'){
+  finalLabel=$('#finalWord').value.trim()
+  if(!finalLabel||finalLabel.toLowerCase()===word.toLowerCase()){
+   error.textContent='Enter a different word or choose Accept or Reject.'
+   $('#finalWord').focus();return
+  }
+ }
+ Object.assign(r,{suggestedLabel:word,labelTiming:nowTask().labelTiming,labelDecision:decision,finalLabel})
+ commit()
+}
+function commit(){
+ if(!answer.pending)return
+ let r=answer.pending,t=nowTask();answer.pending=null;clearInterval(intervalId)
+ if(demo.editing){let index=demo.editAt;if(t.overwrite==='retain')demo.history.push(demo.log[index]);demo.log[index]=r;return nextDemo()}
+ demo.log.push(r)
+ if(['segment','window','frame'].includes(t.unit)||t.repeat!=='once'&&!references(t).length&&!isTrace(t)&&!isMark(t)){
+ showDialog('Test response saved',printed(r)+'<div class="row">'+pb('another','Add another response')+pb('next',demo.j===study.tasks.length-1?'View records':'Next task','primary')+'</div>');return}
+ nextDemo()
+}
+function showEnd(){
+ clearInterval(intervalId)
+ const body=demo.log.map((r,j)=>{let t=study.tasks[r.task-1],editable=['edit','delete'].includes(t.revision)&&!isMark(t)
+ return '<h3>Task '+r.task+' / '+esc(r.name)+'</h3>'+printed(r)+(editable?pb('amend','Re-enter response','outline','data-idx="'+j+'"')+(t.revision==='delete'?pb('discard','Delete response','text','data-idx="'+j+'"'):''):'')}).join('')
+ const comparison=demo.log.some(r=>r.suggestedLabel)?'<p class="note">Compare the suggested word with the participant’s decision. A match alone cannot tell you whether the suggestion influenced the report.</p>'+pb('downloadLabels','Save label comparisons'):''
+ showDialog('Example records','<p>These are rehearsal responses. No answers, drawings or media are uploaded. Closing the preview clears them.</p>'+comparison+body+(demo.history.length?'<details><summary>Earlier versions</summary>'+demo.history.map(printed).join('')+'</details>':'')+'<p class="note">Ask what the person could recognise and what they could express. Check that the retained data preserves the distinction you needed.</p><div class="row">'+pb('repeat','Try again','primary')+pb('exit','Back to design')+'</div>')
+}
+function highlight(el,v){el.classList.toggle('chosen',v);el.setAttribute('aria-pressed',String(v))}
+modal.addEventListener('change',e=>{let i=e.target.dataset.media,file=e.target.files?.[0];if(demo&&i!==undefined&&file)attachMedia(i,file)})
+modal.addEventListener('click',e=>{
+ const b=e.target.closest('[data-pv]');if(!b||!demo)return
+ let {pv,val,idx,cell,key}=b.dataset,i=Number(idx),t=nowTask()
+ if($('#fail'))$('#fail').textContent=''
+ switch(pv){
+ case 'ready':demo.practised.add(demo.j);previewTask();break
+ case 'exit':modal.close();break
+ case 'repeat':startPreview();break
+ case 'another':demo.n++;previewTask();break
+ case 'next':nextDemo();break
+ case 'point':recordPoint(key,Number(val));break
+ case 'cell':modal.querySelectorAll('[data-cell]').forEach(x=>highlight(x,b===x));gridMove(t,(+cell%5)/4,1-Math.floor(+cell/5)/4);break
+ case 'tag':revealWord('during');answer.tags=answer.tags.includes(i)?answer.tags.filter(k=>k!==i):t.mode==='several'?[...answer.tags,i]:[i]
+ if(t.mode!=='several'&&$('#otherWord'))$('#otherWord').value=''
+ modal.querySelectorAll('[data-pv="tag"]').forEach(x=>highlight(x,answer.tags.includes(+x.dataset.idx)));break
+ case 'pair':answer.pair=i;modal.querySelectorAll('[data-pv="pair"]').forEach(x=>highlight(x,x===b));break
+ case 'sure':answer.confidence=val;modal.querySelectorAll('[data-pv="sure"]').forEach(x=>highlight(x,x===b));break
+ case 'erase':$('#canvas').getContext('2d').clearRect(0,0,840,420);answer.ink=false;break
+ case 'run':{
+ if(answer.start===null){
+ answer.start=performance.now();let a=$('#asset0')
+ answer.useMedia=!!(a&&typeof a.play==='function'&&(isMark(t)||t.anchor==='media'))
+ if(answer.useMedia&&a.paused)a.play().catch(()=>{if(answer)answer.useMedia=false})
+ $('#measures').inert=false;b.textContent='Stop'
+ intervalId=setInterval(()=>{let o=$('#tick');if(o&&answer)o.textContent=(stamp()/1000).toFixed(1)+' s · '+(isMark(t)?answer.marks.length+' marks':answer.trace.length+' changes')},100)
+ }else{
+ if(isMark(t)&&!answer.marks.length)return statusError('Mark at least one moment before stopping.')
+ if(isTrace(t)&&!answer.trace.length)return statusError('Choose a value for every dimension before stopping.')
+ answer.stop=Math.max(stamp(),1);clearInterval(intervalId);b.hidden=true;b.style.display='none';$('#tick').textContent='Stopped · '+answer.stop+' ms';if($('#asset0')?.pause)$('#asset0').pause()
+ if(isTrace(t))$('#measures').querySelectorAll('input[type=range][data-key^="d"],.plane,.matrix,.stepscale').forEach(x=>{x.inert=true;if(x.tagName==='INPUT')x.disabled=true})
+ }
+ break}
+ case 'stamp':if(!answer.start||answer.stop)return statusError('Start the clock before marking an event.')
+ answer.marks.push(stamp());$('#marks').textContent=answer.marks.map(m=>m+' ms').join(' · ');break
+ case 'omit':submitAnswer(({skip:'Declined',recall:'Cannot recall',unsure:'Uncertain',none:'No feeling',second:'No second feeling'})[val]);break
+ case 'answer':submitAnswer();break
+ case 'confirm':confirmInitial();break
+ case 'decide':chooseLabelDecision(val);break
+ case 'finishLabel':finishLabel();break
+ case 'downloadLabels':{
+  const comparisons=demo.log.filter(r=>r.suggestedLabel)
+  saveAs('Affect-Studio-label-comparisons.json',JSON.stringify({study:study.title,rehearsal:true,comparisons},null,2),'application/json')
+  break}
+ case 'edit':$('#reviewpane').hidden=true;$('.pv').hidden=false;modal.scrollTop=0;break
+ case 'discard':if(study.tasks[demo.log[i].task-1].overwrite==='retain')demo.history.push(demo.log[i]);demo.log.splice(i,1);showEnd();break
+ case 'amend':demo.editing=true;demo.editAt=i;demo.backTo=[demo.j,demo.n];demo.j=demo.log[i].task-1;demo.n=demo.log[i].report-1;previewTask();break
+ }
+})
+
+</script></body></html>
