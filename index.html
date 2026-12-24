@@ -124,6 +124,55 @@ dialog h2{font-size:1.38rem}dialog .primary{min-width:100px}.prompt{margin:18px 
 .labelComparison>div+div{background:var(--teal)}
 .labelComparison small,.labelComparison strong{display:block}
 .labelComparison strong{font-size:1.13rem;margin-top:3px}
+/* Keep choices, text fields and keyboard position clear on pale backgrounds. */
+.pick,.participantField select,.participantField select:hover,.mappingRow select,
+input[type=text],textarea,.pv input[type=number]{border-color:#77738b}
+textarea::placeholder,input::placeholder{color:var(--muted);opacity:1}
+.filters .opt[aria-pressed=true]{text-decoration:underline;text-underline-offset:.2em}
+body :is(button,input,textarea,select,summary,a,[tabindex="0"],#modalTitle):focus-visible{
+ outline:3px solid #4825af;outline-offset:3px;scroll-margin-block:10px
+}
+.error[role=alert]:empty{display:block;height:0;margin:0}
+@media (forced-colors:active){
+ body :focus-visible{outline-color:Highlight!important}
+ [aria-pressed=true],.navitem[aria-current=step]{border:2px solid Highlight;text-decoration:underline}
+ .pick,.chosen .pick{forced-color-adjust:none;background:Canvas;border-color:ButtonText}
+ .chosen .pick{background:Highlight;border-color:Highlight}
+ .chosen .pick:after{background:HighlightText}
+ .multi .chosen .pick:after{border-color:HighlightText}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* Participant preview accessibility */
+.pv .scalar .label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem .75rem}
+.pv .scalar span,.pv .scalar small,.pv .badge,.record{overflow-wrap:anywhere}
+.pv input[type=range].untouched{opacity:1;accent-color:#655d79}
+.pv .pill:not(.chosen),.pv .cell:not(.chosen),.pv .plane{border-color:#807692}
+.pv .cell{min-width:24px;min-height:24px}
+.pv .cell:focus-visible,.pv .stepscale button:focus-visible{position:relative;z-index:1}
+.pv [aria-pressed=true],#labelCheck [aria-pressed=true]{text-decoration:underline;text-underline-offset:.18em}
+.pv #previewPrompt:focus-visible,#reviewpane h3:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+/* End participant preview accessibility */
+/* One optional check per decision, collected in the design brief. */
+.accessStep{margin-top:20px;border:1px solid #b2d8d1;background:#f3fbf9;border-radius:14px;color:#213e3b;overflow-wrap:anywhere}
+.accessStep summary{cursor:pointer;min-height:44px;padding:14px 18px;font-size:.95rem;line-height:1.45;color:#135b54;border-radius:13px}
+.accessStep summary span{font-weight:650;font-size:.9rem}
+.accessStep summary strong{display:block;color:#193936;margin:4px 0 0;font-weight:550}
+.accessStep summary:hover span,.accessBrief summary:hover{text-decoration:underline;text-underline-offset:.18em}
+.accessStep p{padding:0 18px 16px;margin:0;font-size:.95rem;line-height:1.55}
+.result .accessBrief summary{min-height:44px;color:#135b54;line-height:1.5}
+.result .accessBrief>p{margin:12px 0 16px;line-height:1.55}
+.accessBrief .decision .flex{gap:4px 10px;flex-wrap:wrap}
+.accessBrief .decision p{margin:4px 0 0;line-height:1.5}
+.accessBrief .decision .text{min-height:40px}
+.accessBrief>button{max-width:100%;white-space:normal;height:auto}
+main>.actions{flex-wrap:wrap}
+@media(max-width:600px){
+ .accessStep summary{padding:13px}
+ .accessStep p{padding:0 13px 15px}
+ .accessBrief .decision .flex h3{margin:0}
+}
 </style></head>
 <body><a class="skip" href="#work">Skip to question</a>
 <header><div class="top">
@@ -134,7 +183,7 @@ dialog h2{font-size:1.38rem}dialog .primary{min-width:100px}.prompt{margin:18px 
 <div id="session"><aside id="rail" aria-label="Design progress"></aside><main id="work" tabindex="-1"></main></div>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <input id="import" type="file" accept=".json,application/json" hidden>
-<template id="intro"><p>This tool helps researchers plan how participants will report their own feelings. It does not rate someone else’s emotion or infer a feeling from behaviour.</p><h3>Decisions about the study</h3><p>Define the event, the person and the reporting goal. Separate the original experience from any replay. Add a linked task when the participant responds at a different phase or about a different unit.</p><h3>Support for the person</h3><p><strong>Introspection</strong> concerns what the person can notice and make sense of. <strong>Expression</strong> concerns what they can communicate. Early suggestions may help people find words but also steer how they interpret a feeling. In step 9, try delaying a label until after the first response. Compare the initial report, the suggestion and the participant’s decision in the example records.</p><h3>From an interaction to a record</h3><p>Choose a representation, input, feedback and record. Test two different intentions in the preview. If they produce identical records, decide whether the distinction matters to your study.</p><p class="note">This is an exploratory prototype. Options depend on earlier choices. All example prompts are illustrative. They have not been empirically validated. This page sends no answers to a server. Save a study file to continue later. Reloading clears the current session.</p><h3>Testing a design</h3><p>Use the 24 cases to try a blank reconstruction or inspect an editable example. Case examples reflect the documented task. Unreported settings are illustrative. Only the person’s own experience belongs in this flow.</p><h3>Research informing the guide</h3>
+<template id="intro"><p>This tool helps researchers plan how participants will report their own feelings. It does not rate someone else’s emotion or infer a feeling from behaviour.</p><h3>Decisions about the study</h3><p>Define the event, the person and the reporting goal. Separate the original experience from any replay. Add a linked task when the participant responds at a different phase or about a different unit.</p><h3>Support for the person</h3><p><strong>Introspection</strong> concerns what the person can notice and make sense of. <strong>Expression</strong> concerns what they can communicate. Early suggestions may help people find words but also steer how they interpret a feeling. In step 9, try delaying a label until after the first response. Compare the initial report, the suggestion and the participant’s decision in the example records.</p><h3>From an interaction to a record</h3><p>Choose a representation, input, feedback and record. Test two different intentions in the preview. If they produce identical records, decide whether the distinction matters to your study.</p><p class="note">This is an exploratory prototype. Options depend on earlier choices. All example prompts are illustrative. They have not been empirically validated. This page sends no answers to a server. Save a study file to continue later. Reloading clears the current session.</p><h3>Accessibility checks</h3><p>Open the check at each decision to explore how your choices might affect what someone can report. The design brief brings all ten checks together for each task. Use them to plan a rehearsal with participants who use their own devices and assistive technology.</p><h3>Testing a design</h3><p>Use the 24 cases to try a blank reconstruction or inspect an editable example. Case examples reflect the documented task. Unreported settings are illustrative. Only the person’s own experience belongs in this flow.</p><h3>Research informing the guide</h3>
 <p><a href="https://doi.org/10.1007/978-3-031-42280-5_18" target="_blank" rel="noopener">Nave et al. (2023), INTERACT</a><br>Design ideas from five workshops on how people report their emotions.</p>
 <p><a href="https://ir.cwi.nl/pub/34599/34599D.pdf" target="_blank" rel="noopener">Bota (2024), doctoral thesis, §2.2.1</a><br>Understanding a feeling and fitting it to a questionnaire.</p>
 <p><a href="https://doi.org/10.3390/mti10110110" target="_blank" rel="noopener">Ren et al. (2026), Feeling Tracker</a><br>Using an interface and making sense of its options.</p></template>
@@ -501,20 +550,26 @@ const $=s=>document.querySelector(s), main=$('#work'),rail=$('#rail'),modal=$('#
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(act,txt,cls='text',attrs='')=>'<button type="button" class="'+cls+'" data-act="'+act+'" '+attrs+'>'+txt+'</button>'
 const newStudy=()=>({title:'',tasks:[task()],reach:[0],ref:'',blind:false})
-let study=newStudy(),cur=0,step=0,returnTo=null;
+let study=newStudy(),cur=0,step=0,returnTo=null,refreshBrief=false;
 const active=()=>study.tasks[cur],previous=()=>study.tasks.slice(0,cur),rowNow=()=>library[study.ref];
 const phaseNames=['Study setup','Participant support','Interface design'];
 function audit(ts=study.tasks){return ts.map((t,n)=>steps.map((s,i)=>validate(t,i,ts.slice(0,n))).findIndex(Boolean))}
 function completed(){return audit().every(i=>i<0)}
 function showDialog(title,body,wide=false){
+ const replacing=modal.open
+ if(!replacing){
+  refreshBrief=false
+  if(!returnTo) returnTo=document.activeElement
+ }
  modal.classList.toggle('wide',wide)
- modal.innerHTML='<div class="flex modalHead"><h2 id="modalTitle">'+esc(title)+'</h2>'+button('close',icon('close'),'close','aria-label="Close dialog"')+'</div>'+body
- if(!modal.open)modal.showModal()
+ modal.innerHTML='<div class="flex modalHead"><h2 id="modalTitle" tabindex="-1">'+esc(title)+'</h2>'+button('close',icon('close'),'close','aria-label="Close dialog"')+'</div>'+body
+ if(!replacing)modal.showModal()
+ else $('#modalTitle').focus({preventScroll:true})
  modal.scrollTop=0
 }
 function navitems(){return steps.map((v,i)=>
 ([0,4,6].includes(i)?'<div class="phase">'+phaseNames[phase(i)]+'</div>':'')+'<button class="navitem '+(step===i?'active':i<study.reach[cur]?'done':'')+'" data-go="'+i+'" '+(i===step?'aria-current="step"':'')+(i>study.reach[cur]?' disabled':'')+'><span class="num">'+(i<study.reach[cur]&&step!==i?icon('check',15):i+1)+'</span>'+v+'</button>').join('')+
-button('brief',icon('book',17)+'Design brief','navitem '+(step===10?'active':''))+
+button('brief',icon('book',17)+'Design brief','navitem '+(step===10?'active':''),step===10?'aria-current="step"':'')+
 button('examples','Try an example','text reset')+button('restart',icon('reset',16)+'Start over','reset text')}
 function drawNav(){
  rail.innerHTML=button('tasks','<span>Task '+(cur+1)+' of '+study.tasks.length+'</span>'+icon('stack',17),'taskSwitch')+
@@ -725,31 +780,121 @@ function renderField(t,f,fi){
  const id='f_'+f.key, val=t[f.key],text=f.kind==='long'||f.kind==='text'
  let first=fi===0, head='<div class="label" id="'+id+'L">'+esc(f.title)+(f.required||f.kind==='multi'||f.options?'':'<span class="optional">Optional</span>')+'</div>'
  if(f.kind==='art'||f.key==='goal')head=''
- let mark='data-field="'+f.key+'" id="'+id+'" aria-label="'+esc(f.title)+'"'
+ const hasNote=f.note&&(!text||['anchors','parts','rule','unlimited'].includes(f.key))
+ const described=hasNote?' aria-describedby="'+id+'Note"':''
+ const note=hasNote?'<p class="note" id="'+id+'Note">'+esc(f.note)+'</p>':''
+ let mark='data-field="'+f.key+'" id="'+id+'" aria-label="'+esc(f.title)+'"'+(f.required?' aria-required="true"':'')+described
  let inner=text?(f.kind==='long'?'<textarea rows="'+(f.key==='lexicon'?3:2)+'" maxlength="4000" '+mark+' placeholder="'+esc(f.note)+'">'+esc(val)+'</textarea>':'<input type="text" maxlength="440" '+mark+' placeholder="'+esc(f.note)+'" value="'+esc(val)+'">'):
- '<div class="'+(f.kind==='art'?'cards':'pickSet '+(f.kind==='multi'?'multi':''))+'" role="group" aria-label="'+esc(f.title)+'">'+Object.entries(f.options).map(([v,n])=>{
+ '<div class="'+(f.kind==='art'?'cards':'pickSet '+(f.kind==='multi'?'multi':''))+'" role="group" aria-label="'+esc(f.title)+'"'+described+'>'+Object.entries(f.options).map(([v,n])=>{
  let sel=Array.isArray(val)?val.includes(v):v===val;
  const option='<button type="button" class="'+(f.kind==='art'?'card':'opt')+(sel?' chosen':'')+'" aria-pressed="'+sel+'" data-q="'+f.key+'" data-value="'+v+'">'+(f.kind==='art'?'<span class="pick"></span>'+art(v):'<span class="pick"></span>')+'<span>'+esc(n)+'</span></button>'
  return optionWithTip(option,f.key+'-'+v,n,optionTip(t,f.key,v))
  }).join('')+'</div>'
  if(f.key==='labelTiming')inner+='<div class="callout" role="status"><strong>How timing may affect the report</strong><br>'+esc(timingTip(t))+'</div>'
- return '<section class="field '+(first?'first':'')+'">'+head+(!text&&f.note?'<p class="note">'+esc(f.note)+'</p>':'')+inner+(f.key==='visualRole'?visualTrial(t,true):'')+(text&&['anchors','parts','rule','unlimited'].includes(f.key)?'<p class="note">'+esc(f.note)+'</p>':'')+'</section>'
+ return '<section class="field '+(first?'first':'')+'">'+head+(!text?note:'')+inner+(f.key==='visualRole'?visualTrial(t,true):'')+(text?note:'')+'</section>'
 }
 function refCard(){let c=rowNow();if(!c)return ''
  return '<div class="ref"><div class="flex"><small>'+esc(c.id+'  /  '+c.n)+'</small>'+button('compare','Check match')+'</div><p>'+esc(c.obs)+'</p>'+(step===10?'<p class="note">Preview limits · '+esc(c.limit)+'</p>':'')+'</div>'}
 const subtitles=['Choose the stimulus or activity.','Select the information you need from participants.','The event and the act of reporting can happen at different times.','Choose the unit of meaning before choosing a sampling rate.','The person makes sense of the feeling. Choose how the interface might help.','Think about what someone could understand perfectly well and still be unable to say.','Define what the positions, words and other cues mean.','Choose an input suited to the time, attention and movement available.','Make submission and revision rules explicit.','Define what can safely be inferred from each answer.']
+// Researcher-facing prompts. These are checks to try, never participant instructions or scores.
+function accessCheck(t,i){
+ const skipped=t.expression.includes('skip')
+ const recalled=t.time==='after'||t.time==='replay'&&t.replayTarget==='past'
+ const trace=isTrace(t)
+ switch(i){
+ case 0:
+  if(t.ctx==='audio')return ['Can listeners access the instructions before the audio starts?', 'Offer the instructions in text and let listeners check the volume first. If you change the recording to make it accessible, consider how the change could affect the listening experience.']
+  if(t.ctx==='video')return ['Can participants follow the action and the dialogue?', 'Try captions or audio description with participants. Check whether they change what people notice in the scene, and document which version each person experienced.']
+  if(t.ctx==='photo')return ['Can participants identify the image without being told how to feel?', 'Try a factual description that avoids emotion labels. Check whether participants are responding to the picture, the description or both.']
+  if(t.ctx==='talk')return ['Can everyone follow the conversation and the prompt?', 'Offer a way to read or hear the prompt privately. A participant who needs someone to read it aloud may be less willing to share a feeling.']
+  return ['Can participants access the activity and the instructions?', 'Ask participants to try the task with the tools they usually use. If you adapt the stimulus, check whether you are still asking about the same experience.']
+ case 1:
+  if(isPair(t))return ['Can participants identify both items without relying on position?', 'Name each item in the question and in the answer options. “Left” and “right” can lose their meaning when choices are read aloud.']
+  if(isMark(t))return ['Can participants tell what counts as a moment to mark?', 'Try a practice event. Check whether a missed mark reflects a lack of change or difficulty finding the control.']
+  if(t.measure==='derive')return ['Can participants explain what each intensity rating means?', 'Check the emotion words and scale endpoints in plain language. An unfamiliar word can affect both the original rating and any score derived from it.']
+  if(va(t))return ['Can participants tell valence and arousal apart?', 'Ask someone to describe each scale in their own words. Check that they can report feeling pleasant and low in energy at the same time.']
+  if(customLabel(t)||has(t,'profile'))return ['Are the emotion words familiar to the people taking part?', 'Ask participants to explain similar terms in their own words. A rarely chosen word may be hard to understand.']
+  return ['Can someone explain what the question asks them to report?', 'Test a short, plain-language prompt with the intended participants. Check whether they can distinguish their own feelings from what the material conveys.']
+ case 2:
+  if(t.time==='after'&&t.exposure==='memory')return ['Can participants read the prompt at their own pace after the event?', 'Give people time to locate and use the controls. Try the task with a screen reader and consider how a longer delay before answering could affect recall.']
+  if(t.time==='replay')return ['Can participants tell which experience to report during replay?',t.replayTarget==='past'?'Make the reference to the original event available before playback. Check whether a spoken prompt masks a cue that could help recall.':'Make it clear before playback that the question concerns the replay itself. Test whether spoken prompts overlap with the material.']
+  if(t.time==='during')return ['Can participants respond while following the activity?',t.ctx==='audio'||t.ctx==='video'?'Try the prompt with a screen reader while the material plays. Speech can mask the soundtrack. Consider a short cue or a later report, taking the effect of recall into account.':'Try the task using one hand or a keyboard. If answering interrupts the activity, consider marking a moment now and describing it later.']
+  if(t.time==='spontaneous')return ['Can participants start a report when they need to?', 'Try reaching the first question with a keyboard and with magnification. Delays in finding it can change which events get reported.']
+  return ['Is there time to understand the prompt and respond?', 'Try reading the instructions aloud before the task. Where the protocol permits, let participants decide when they are ready to start.']
+ case 3:
+  if(trace)return ['Can participants sustain the input for the whole trace?', 'Try a short rehearsal with the intended device. Check whether a flat trace could reflect fatigue or difficulty moving the control.']
+  if(t.unit==='parts')return ['Can participants tell which part they are rating on every screen?', 'Read the part name and progress before each question. Ask someone to distinguish the last part from the whole event without relying on screen position.']
+  if(t.unit==='linked'||isMark(t))return ['Can participants find and identify each marked moment?', 'Give each mark a readable name or time. Check that a person using the keyboard can revisit the intended moment without losing their place.']
+  if(t.repeat==='timer'||t.repeat==='item')return ['Can people finish one report before the next prompt?', 'Rehearse several prompts in a row. Check for overlap and fatigue, especially with spoken prompts or slower input methods.']
+  return ['Can participants identify what each response covers?', 'Make the item or time period explicit in the prompt. Give people a way to check it again without losing their answer.']
+ case 4:
+  if(t.cue==='pause')return ['Can participants take the time they need to reflect?', 'Allow time to read or hear the cue before answering. Check that the pause leaves room for reflection after the instructions finish.']
+  if(t.cue==='vocab')return ['Can someone request words without seeing or hearing them first?', 'Check the reading order. Reading a suggested label before help is requested may steer how a person interprets the experience.']
+  if(t.cue==='practice')return ['Can participants practise using their preferred input method?', 'Let them try the controls and confirm that practice responses are discarded. Unfamiliar controls can influence early ratings.']
+  if(t.cue==='recall')return ['Is the memory cue available in a form participants can perceive?', 'Offer an equivalent description if needed. Avoid naming an emotion in the cue, and check which moment the person recalls.']
+  return ['Can participants find help without losing their place?', 'Try the task without relying on sight or sound alone. Check that any explanation helps someone understand the task without suggesting a particular feeling.']
+ case 5:
+  if(has(t,'account')&&['speech','sketch'].includes(t.account))return ['Can participants use another way to express the same answer?', 'Consider a text alternative to speaking or drawing when the study allows it. Check with participants which parts of the experience each format lets them express.']
+  if(skipped&&recalled)return ['Can participants distinguish forgetting from choosing to skip?', t.expression.includes('recall')?'Try both “I can’t recall” and “Prefer not to answer”. Check that the two choices are easy to find and lead to distinct records.':'Consider adding “Cannot recall” alongside “Prefer not to answer” if that distinction matters. Someone who cannot remember may otherwise have to skip.']
+  if(customLabel(t)&&t.mode==='free')return ['Can participants enter their own words with the input method they use?', 'Try a keyboard or dictation. Ask whether entering and correcting the words takes long enough to affect what participants choose to say.']
+  if(customLabel(t))return ['Can people express a feeling outside the available words?', 'Try a word missing from the list. Consider offering a personal term or an accessible way to decline, and check how each appears in the record.']
+  return skipped?['Can someone skip without first entering a response?', 'Try reaching “Prefer not to answer” with the keyboard. Check that the record distinguishes a skipped report from a low rating.']:['What can someone do if the available choices do not fit?', 'Consider adding “Prefer not to answer” or another response option that fits the study. A forced choice can hide a barrier to responding.']
+ case 6:
+  if(!numeric(t)&&!has(t,'profile')&&['picture','personal','wheel'].includes(t.anchorStyle))return ['Can participants identify their choice without the image?', 'Describe the meaning of each cue in words. Ask participants to explain the options, then check whether the descriptions influence their choice.']
+  if(visualChoices(t).length||['picture','personal','wheel'].includes(t.anchorStyle))return ['Can participants interpret the scale without relying on colour or images?', 'Try the scale without the visual cue. Provide meaningful labels for the endpoints and current value, then check whether the labels preserve the intended meaning.']
+  if(isGrid(t))return ['Can someone identify both axes and the current position?', 'Try changing just one dimension. Consider separate, named controls if participants cannot tell which value moved.']
+  if(numeric(t)||has(t,'profile'))return ['Can participants tell an unanswered scale from a selected value?', 'Check the name, endpoints and value of each scale with a screen reader. Try leaving one untouched, then deliberately choosing its starting value.']
+  return ['Do the choices still make sense when read aloud or enlarged?', 'Check the reading order and selected state. Use text as well as colour or position so people can identify their answer.']
+ case 7:
+  if(t.moves.includes('drag')||isGrid(t)||t.representation==='sliders')return ['Can participants reach the same values without dragging?', 'Try one tap or click, then use the keyboard alone. Compare the values you can reach. If precision is difficult, consider discrete points for a short scale.']
+  if(t.device==='voice'||t.moves.includes('speak'))return ['Can participants answer without speaking aloud?', 'Try an alternative input method when the study permits it. Privacy or speech effort may affect what a person is willing to report.']
+  if(t.moves.includes('draw'))return ['Can participants express the same idea without drawing?', 'Try a typed description alongside the drawing option. Ask what the person could express in each format and decide how to interpret the responses.']
+  if(t.moves.some(m=>['hold','double'].includes(m)))return ['Is there an alternative to a sustained or precise gesture?', 'Consider a button to start and another to finish. Check whether the gesture itself changes how long a response takes.']
+  return ['Can someone complete the task without a mouse?', 'Try Tab, Shift+Tab, Enter and Space. Check that focus stays visible and that participants can change their choice before submitting it.']
+ case 8:
+  if(suggests(t))return ['Is the suggested word presented at the intended time for everyone?', t.labelTiming==='after'?'Try the sequence with a screen reader. The first response should be confirmed before the suggestion is available. Check that the two remain distinguishable.':'Check when someone using a screen reader hears the suggestion. A difference in timing can change the opportunity to form an independent response.']
+  if(t.feedback==='review')return ['Can participants check and correct a response without losing their place?', 'Use the keyboard to review the answer, revise one value and return to the summary. Check that the other answers stay intact and the next question is clearly announced.']
+  return ['Can participants tell what they have selected before submitting?', 'Check selection feedback without relying on colour. If a slip could be hard to notice, try “Review the response” and compare the effort involved.']
+ case 9:
+  if(keepsRatingHistory(t))return ['What does a revised rating tell you?', 'Compare the initial and revised values for one report. A correction can reflect difficulty using a control. Explain which versions are kept and avoid inferring the reason for an edit.']
+  if(isTrace(t)||isMark(t))return ['What could a gap or a delay in the record mean?', 'Check timestamps with different input methods. A delayed response may reflect the time needed to operate a control.']
+  return ['Can you distinguish a skipped report from a missing response?', 'Inspect the example records. A missing entry alone cannot tell you whether a participant declined, encountered a barrier or never received the prompt.']
+ }
+}
+function accessStep(t,i,opened){
+ const [question,check]=accessCheck(t,i)
+ return '<details class="accessStep" id="accessStep"'+(opened?' open':'')+'><summary><span>Accessibility check</span><strong>'+esc(question)+'</strong></summary><p>'+esc(check)+'</p></details>'
+}
+const accessIntro='Invite participants to try the task with the tools they usually use. Compare what they meant to report with what the interface recorded. Use these questions to guide the session.'
+function accessBrief(t,j){
+ const taskNumber=j+1
+ const rows=steps.map((name,i)=>{
+  const [question,check]=accessCheck(t,i)
+  const attrs='data-index="'+j+'" data-step="'+i+'" aria-label="Revisit '+esc(name)+', task '+taskNumber+'"'
+  return '<section class="decision"><div class="flex"><h3>'+(i+1)+'. '+esc(name)+'</h3>'+button('decision','Revisit','text',attrs)+'</div><p><strong>'+esc(question)+'</strong></p><p>'+esc(check)+'</p></section>'
+ }).join('')
+ return '<details class="accessBrief"><summary>Accessibility checks for task '+taskNumber+'</summary><p>'+esc(accessIntro)+'</p>'+
+ button('accessNotes',icon('save',17)+'Save checks as text','outline','data-index="'+j+'" aria-label="Save checks as text for task '+taskNumber+'"')+rows+'</details>'
+}
+function accessText(t,j){
+ const sections=steps.map((name,i)=>[(i+1)+'. '+name,...accessCheck(t,i)].join('\n'))
+ return ['Affect Studio | Accessibility checks','Task '+(j+1)+' | '+nameOf(t),accessIntro,...sections].join('\n\n')+'\n'
+}
 function draw(focus=true){
  optionHelp.close()
  drawNav()
  if(step===10){showResult()}else{
  let t=active(),fs=pages(t,previous())[step]
- main.innerHTML='<div class="stepIntro"><h1 class="stepTopic">'+steps[step]+'</h1><h2 class="stepQuestion">'+questions[step]+'</h2><p class="lead">'+subtitles[step]+'</p></div>'+
+ const keepAccessOpen=!focus&&$('#accessStep')?.open===true
+ main.innerHTML='<div class="stepIntro"><h1 id="pageTitle" class="stepTopic">'+steps[step]+'</h1><h2 class="stepQuestion">'+questions[step]+'</h2><p class="lead">'+subtitles[step]+'</p></div>'+
  refCard()+'<div class="questions">'+fs.map((f,i)=>renderField(t,f,i)).join('')+'</div>'+
  (step===1?goalTips(t):'')+
  (step===2?'<div class="row tipBar">'+designTip('timing','Design tip',recommendations(t,step))+'</div>':'')+
  (step>=3?'<div class="callout" role="status"><span class="guideLabel">'+icon('bulb',16)+'Design tip</span>'+esc(recommendations(t,step))+(step===3&&t.time==='after'?'<div>'+button('timing','Revisit timing')+'</div>':'')+'</div>':'')+
+ accessStep(t,step,keepAccessOpen)+
  '<div class="error" role="alert" id="warning"></div><div class="actions">'+(step?button('back','Back','outline'):button('examples',icon('eye',17)+'Try an example'))+(study.reach[cur]===10&&step<9?button('brief','View brief'):'')+button('next',step===9?'View design brief':'Continue','primary')+'</div>'
  }
+ main.setAttribute('aria-labelledby','pageTitle')
  if(focus){window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
 function normalizeAll(){
@@ -757,6 +902,8 @@ function normalizeAll(){
 }
 function move(i,n=cur){
  customParticipantTask=null
+ returnTo=null
+ refreshBrief=false
  if(modal.open)modal.close()
  cur=n;normalizeAll()
  if(i!==10){let miss=audit()[cur];if(miss>=0&&miss<i)i=miss;study.reach[cur]=Math.max(i,study.reach[cur]||0)}
@@ -787,6 +934,7 @@ function choose(key,v){
  draw(false)
  let b=$('[data-q="'+key+'"][data-value="'+v+'"]')
  if(b){b.focus({preventScroll:true});if(oldY!=null)window.scrollBy(0,b.getBoundingClientRect().top-oldY)}
+ else main.focus()
 }
 function visibleAnswer(t,i,n){let vals=summary(t,study.tasks.slice(0,n))[i].answers;return vals.map(([k,v])=>'<div class="summaryLine"><small>'+esc(k)+'</small><span>'+esc(v)+'</span></div>').join('')||'<small>No additional options selected.</small>'}
 function designTip(id,label,body){
@@ -818,18 +966,19 @@ function saveWording(j,value){
 }
 function showResult(){
  let issues=audit(),ready=issues.every(i=>i<0)
- main.innerHTML='<p class="kicker">Study design</p><h1>'+esc(study.title||'Your self-report interface')+'</h1><p class="lead">'+study.tasks.length+' reporting task'+(study.tasks.length===1?'':'s')+' · '+(ready?'Ready to try':'Complete the highlighted decisions before testing')+'</p>'+
+ main.innerHTML='<p class="kicker">Study design</p><h1 id="pageTitle">'+esc(study.title||'Your self-report interface')+'</h1><p class="lead">'+study.tasks.length+' reporting task'+(study.tasks.length===1?'':'s')+' · '+(ready?'Ready to try':'Complete the highlighted decisions before testing')+'</p>'+
  refCard()+'<div class="row briefBtns">'+(ready?button('test',icon('eye')+'Try the study','primary'):'')+button('add','Add linked task','outline')+button('files',icon('save')+'Save study','outline')+'</div>'+
  study.tasks.map((t,j)=>'<article class="result"><p class="kicker">Task '+(j+1)+' of '+study.tasks.length+'</p><h2>'+esc(nameOf(t))+'</h2><p class="subline">'+esc([timing[t.time],units[t.unit],t.goal.map(k=>goalNames[k]).join(' + ')].filter(Boolean).join(' · '))+'</p>'+(issues[j]===-1?wordingCard(t,j):'')+
  (t.desc?'<p class="note">'+esc(t.desc)+'</p>':'')+
  (suggests(t)?'<div class="callout"><strong>'+esc(labelTimings[t.labelTiming])+'</strong><br>'+esc(timingTip(t))+' '+button('decision','Change timing','text','data-index="'+j+'" data-step="8"')+'</div>':'')+
  (issues[j]!==-1?'<p class="error">'+esc(validate(t,issues[j],study.tasks.slice(0,j)))+'</p>':'')+
  '<div class="row">'+button('jump',issues[j]===-1?'Edit task':'Complete task','outline','data-index="'+j+'"')+button('clone','Duplicate','text','data-index="'+j+'"')+(study.tasks.length>1?button('remove','Remove','text','data-index="'+j+'"'):'')+'</div>'+
- '<details><summary>All ten decisions</summary>'+steps.map((n,i)=>'<section class="decision"><div class="flex"><h3>'+esc(n)+'</h3>'+button('decision','Edit','text','data-index="'+j+'" data-step="'+i+'"')+'</div>'+visibleAnswer(t,i,j)+'</section>').join('')+'</details></article>').join('')+
+ accessBrief(t,j)+
+ '<details><summary>All ten decisions</summary>'+steps.map((n,i)=>'<section class="decision"><div class="flex"><h3>'+esc(n)+'</h3>'+button('decision','Edit','text','data-index="'+j+'" data-step="'+i+'" aria-label="Edit '+esc(n)+', task '+(j+1)+'"')+'</div>'+visibleAnswer(t,i,j)+'</section>').join('')+'</details></article>').join('')+
  '<h3>Can your interface express this experience?</h3><div class="summary impact"><div><h3>Introspection</h3><p>What did the person notice? Ask whether the cue helped them understand their own experience or suggested an answer.</p></div><div><h3>Expression</h3><p>Try two different intentions. Can both be expressed, revised and recovered from the saved responses?</p></div></div><p class="note">Browser rehearsal only. No responses leave this page. Hardware, timing and external stimuli may be simulated.</p><div class="actions">'+button('back','Back','outline')+button('tasks','Manage tasks')+(ready?button('test','Try the study','primary'):'')+'</div>'
 }
 function tasksMenu(){
- showDialog('Reporting tasks','<p>Each task can have its own timing, prompt and answer. Keep reports about the same experience together.</p>'+study.tasks.map((t,i)=>'<div class="taskline"><div><small>Task '+(i+1)+'</small><h3>'+esc(nameOf(t))+'</h3><small>'+esc(timing[t.time]||'Timing undecided')+'</small></div><div class="row">'+button('jump','Edit','outline','data-index="'+i+'"')+button('clone','Duplicate','text','data-index="'+i+'"')+(study.tasks.length>1?button('remove','Remove','text','data-index="'+i+'"'):'')+'</div></div>').join('')+'<div class="row actionMore">'+button('add','Add linked task','primary')+button('brief','View brief')+'</div>')
+ showDialog('Reporting tasks','<p>Each task can have its own timing, prompt and answer. Keep reports about the same experience together.</p>'+study.tasks.map((t,i)=>'<div class="taskline"><div><small>Task '+(i+1)+'</small><h3>'+esc(nameOf(t))+'</h3><small>'+esc(timing[t.time]||'Timing undecided')+'</small></div><div class="row">'+button('jump','Edit','outline','data-index="'+i+'" aria-label="Edit task '+(i+1)+'"')+button('clone','Duplicate','text','data-index="'+i+'"')+(study.tasks.length>1?button('remove','Remove','text','data-index="'+i+'"'):'')+'</div></div>').join('')+'<div class="row actionMore">'+button('add','Add linked task','primary')+button('brief','View brief')+'</div>')
 }
 function newTask(from,copy){
  const t=study.tasks[from]
@@ -885,7 +1034,7 @@ function studyExport(){
 }
 function report(){let data=studyExport();return [study.title||'Affect Studio','Design brief · '+(completed()?'All tasks configured':'Draft'),rowNow()?'Case '+rowNow().id+' · '+rowNow().url+'\n'+rowNow().limit:'',...data.brief.map((s,i)=>['Task '+(i+1)+' · '+s.task,'“'+s.prompt+'”',...s.decisions.map(f=>[f.decision,f.question,...f.answers.map(([k,v])=>k+' — '+v)].join('\n'))].join('\n\n')),'Ask what the interface helped people notice and what they could not express. Inspect original responses before interpreting derived labels.'].filter(Boolean).join('\n\n')}
 function files(){
- showDialog('Your study','<label for="studytitle">Study title</label><input id="studytitle" type="text" maxlength="160" placeholder="Untitled study" value="'+esc(study.title)+'"><p>Save an editable design file or a text brief. Neither includes test responses or local media. Reloading clears your session.</p><div class="row">'+button('json','Save editable study','primary')+button('txt','Save text brief','outline')+'</div><h3>Continue a saved design</h3><p>Open an Affect Studio 2 JSON file. This replaces your current draft.</p>'+button('open','Open study','outline')+'<p id="loadFeedback" class="error"></p>')
+ showDialog('Your study','<label for="studytitle">Study title</label><input id="studytitle" type="text" maxlength="160" placeholder="Untitled study" value="'+esc(study.title)+'"><p>Save an editable design file or a text brief. Neither includes test responses or local media. Reloading clears your session.</p><div class="row">'+button('json','Save editable study','primary')+button('txt','Save text brief','outline')+'</div><h3>Continue a saved design</h3><p>Open an Affect Studio 2 JSON file. This replaces your current draft.</p>'+button('open','Open study','outline')+'<p id="loadFeedback" class="error" role="alert"></p>')
 }
 function parseStudy(payload){
  if(payload.application!=='Affect Studio'||payload.version!==2||!Array.isArray(payload.study?.tasks)||!payload.study.tasks.length)throw Error('Use an Affect Studio 2 study file.')
@@ -907,7 +1056,7 @@ document.addEventListener('input',e=>{
  let target=e.target,k=target.dataset.field,t=active()
  if(target.dataset.visualTrial!==undefined)return updateVisualTrial(target)
  if(target.id==='finder')return filterCards()
- if(target.id==='studytitle'){study.title=target.value;return}
+ if(target.id==='studytitle'){study.title=target.value;refreshBrief=true;return}
  if(!k)return
  t[k]=target.value
  if(k==='anchors'&&step===6&&t.visuals.length)refreshVisualTrial()
@@ -920,6 +1069,8 @@ document.addEventListener('click',e=>{
  let {q,value,act,index,go,ref,ex,filter}=b.dataset,ix=Number(index)
  if(q)return choose(q,value)
  if(go!==undefined)return move(+go)
+ // Remember the actual trigger, even on browsers that do not focus clicked buttons.
+ if(!modal.open)returnTo=b
  switch(act){
  case 'next':{
  normalizeAll();let error=validate(active(),step,previous())
@@ -929,13 +1080,14 @@ document.addEventListener('click',e=>{
  case 'timing':move(2);break
  case 'editPrompt':editWording(ix);break
  case 'restorePrompt':$('#wordingText').value=suggestedPrompt(study.tasks[ix]);$('#wordingText').focus();break
- case 'savePrompt':saveWording(ix,$('#wordingText').value);modal.close();break
+ case 'savePrompt':saveWording(ix,$('#wordingText').value);refreshBrief=true;modal.close();break
  case 'close':modal.close();break
  case 'about':showDialog('The framework',$('#intro').innerHTML);break
  case 'files':files();break
  case 'json':saveAs('Affect-Studio-study.json',JSON.stringify(studyExport(),null,2),'application/json');break
+ case 'accessNotes':saveAs('Affect-Studio-accessibility-task-'+(ix+1)+'.txt',accessText(study.tasks[ix],ix));break
  case 'txt':saveAs('Affect-Studio-brief.txt',report());break
- case 'open':$('#import').click();break
+ case 'open':$('#loadFeedback').textContent='';$('#import').click();break
  case 'menu':showDialog('Your design','<div class="mobile-rail">'+navitems()+'</div>');break
  case 'tasks':tasksMenu();break
  case 'brief':move(10);break
@@ -959,15 +1111,28 @@ document.addEventListener('click',e=>{
  }
 })
 document.querySelectorAll('i[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon))
-modal.addEventListener('close',()=>{if(!modal.open){modal.innerHTML='';if(typeof clearDemo==='function')clearDemo();if(step===10)draw(false)}})
+modal.addEventListener('close',()=>{
+ if(modal.open)return
+ const opener=returnTo
+ returnTo=null
+ modal.innerHTML=''
+ if(typeof clearDemo==='function')clearDemo()
+ // Keep the original controls and open disclosures unless a change affects the brief.
+ if(step===10&&refreshBrief)draw(false)
+ refreshBrief=false
+ if(!opener)return // move() already focused the new step.
+ const target=opener.isConnected?opener:Array.from(main.querySelectorAll('button[data-act]')).find(b=>
+  b.dataset.act===opener.dataset.act&&b.dataset.index===opener.dataset.index)
+ if(target&&document.activeElement!==target)target.focus()
+})
 draw(false)
 
 
 ;
 "use strict";
-let demo=null,answer=null,mediaURLs=[],intervalId
+let demo=null,answer=null,mediaURLs=[],intervalId,lastPreviewControl=null
 const pb=(act,label,cls='outline',attrs='')=>'<button type="button" class="'+cls+'" data-pv="'+act+'" '+attrs+'>'+label+'</button>'
-function clearDemo(){clearInterval(intervalId);mediaURLs.forEach(u=>URL.revokeObjectURL(u));mediaURLs=[];demo=null;answer=null}
+function clearDemo(){clearInterval(intervalId);mediaURLs.forEach(u=>URL.revokeObjectURL(u));mediaURLs=[];demo=null;answer=null;lastPreviewControl=null}
 const nowTask=()=>study.tasks[demo.j]
 function startPreview(){clearDemo();demo={j:0,n:0,log:[],practised:new Set(),med:[],history:[]};previewTask()}
 function band(t,d){
@@ -1007,15 +1172,22 @@ function scalar(t,key,name,l,r,b,intensity=false){
  let [lo,hi,step]=b,point=t.initial==='zero'&&lo<=0?0:(lo+hi)/2
  const discrete=!intensity&&t.representation==='buttons'&&hi-lo<12&&step===1
  const cue=discrete&&t.visualRole!=='live'?responseVisual(t,key):null
- let controls=discrete?'<div class="stepscale">'+Array.from({length:hi-lo+1},(_,i)=>{
+ const description='aria-describedby="'+(discrete?'':'start_'+key+' ')+'ends_'+key+(discrete?'':' ratingKeys')+'"'
+ let controls=discrete?'<div class="stepscale" role="group" aria-label="'+esc(name)+'" '+description+'>'+Array.from({length:hi-lo+1},(_,i)=>{
   const item=cue?visualArt(cue.map,i/(hi-lo))+(i+lo):i+lo
-  return pb('point',item,cue?'pill visualPoint':'pill','data-key="'+key+'" data-val="'+(lo+i)+'" aria-pressed="false"')
- }).join('')+'</div>':'<input id="r_'+key+'" class="untouched" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+point+'" data-key="'+key+'" aria-valuetext="Unset" aria-label="'+esc(name)+'">'
- return '<div class="scalar"><div class="flex label"><span>'+esc(name)+'</span><output id="o_'+key+'">Unset</output></div>'+scaleVisual(t,key,discrete)+controls+'<div class="flex"><small>'+esc(l)+' · '+lo+'</small><small>'+esc(r)+' · '+hi+'</small></div></div>'
+  return pb('point',item,cue?'pill visualPoint':'pill','data-key="'+key+'" data-val="'+(lo+i)+'" aria-label="'+esc(name)+' '+(lo+i)+'" aria-pressed="false"')
+ }).join('')+'</div>':'<input id="r_'+key+'" class="untouched" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+point+'" data-key="'+key+'" aria-valuetext="Unset" aria-label="'+esc(name)+'" '+description+'><span id="start_'+key+'" hidden>No rating selected. The slider starts at '+(step===1?Math.round(point):point)+'.</span>'
+ return '<div class="scalar"><div class="flex label"><span>'+esc(name)+'</span><output aria-live="off" id="o_'+key+'">Not rated</output></div>'+scaleVisual(t,key,discrete)+controls+'<div class="flex"><small>'+esc(l)+' · '+lo+'</small> <small>'+esc(r)+' · '+hi+'</small></div><span id="ends_'+key+'" hidden>'+lo+' means “'+esc(l)+'”. '+hi+' means “'+esc(r)+'”.</span></div>'
 }
 function grid(t){
  let [x,y]=ax(t),m=t.representation==='matrix'
- return '<div class="axis">'+esc(y[0])+' · '+esc(y[2])+'</div>'+(m?'<div class="matrix">'+Array.from({length:25},(_,j)=>pb('cell',(1+j%5)+', '+(5-Math.floor(j/5)),'cell','data-cell="'+j+'" aria-pressed="false"')).join('')+'</div>':'<div class="plane '+(t.representation==='circle'?'disc':'')+'" id="plane" tabindex="0" role="group" aria-label="Select a position using arrow keys, or press Enter for the centre"><span class="dot" hidden></span></div>')+'<div class="axis">'+esc(y[0])+' · '+esc(y[1])+'</div><div class="flex"><small>'+esc(x[1])+'</small><small>'+esc(x[2])+'</small></div><output id="coords" class="value">Unset</output><p class="note">Horizontal · '+esc(x[0])+'  /  Vertical · '+esc(y[0])+(m?'':'<br>Move the point or use the arrow keys. Press Enter for the centre.')+'</p>'
+ const axes='role="group" aria-label="'+esc(x[0])+' and '+esc(y[0])+'" aria-describedby="axisHelp axisEnds"'
+ const control=m?'<div class="matrix" '+axes+'>'+Array.from({length:25},(_,j)=>{
+  const a=1+j%5,b=5-Math.floor(j/5)
+  return pb('cell',a+', '+b,'cell','data-cell="'+j+'" aria-label="'+esc(x[0])+' '+a+', '+esc(y[0])+' '+b+'" aria-pressed="false"')
+ }).join('')+'</div>':'<div class="plane '+(t.representation==='circle'?'disc':'')+'" id="plane" tabindex="0" '+axes+'><span class="dot" hidden></span></div>'
+ const ends=[x,y].map(([name,low,high])=>{let [lo,hi]=band(t,name);return esc(name)+' from '+lo+' ('+esc(low)+') to '+hi+' ('+esc(high)+').'}).join(' ')
+ return '<div class="axis">'+esc(y[0])+' · '+esc(y[2])+'</div>'+control+'<div class="axis">'+esc(y[0])+' · '+esc(y[1])+'</div><div class="flex"><small>'+esc(x[1])+'</small><small>'+esc(x[2])+'</small></div><output id="coords" class="value" aria-atomic="true">Not rated</output><p class="note" id="axisHelp">Horizontal · '+esc(x[0])+'  /  Vertical · '+esc(y[0])+(m?'':'<br>Move the point or use the arrow keys. Press Enter for the centre.')+'</p><span id="axisEnds" hidden>'+ends+'</span>'
 }
 function ratingPanel(t){
  if(!numeric(t))return ''
@@ -1029,9 +1201,9 @@ function labelsPanel(t){
  let items=list(t.lexicon),markup=''
  if(customLabel(t)){
  let title={dominant:'Choose the strongest feeling',single:'Choose one word',several:'Choose all that fit',free:'Name the feeling',second:'Choose another feeling, if any'}[t.mode]
- markup+='<h3>'+title+'</h3>'
- if(t.mode!=='free')markup+='<div class="'+(t.labelStyle==='list'?'wordlist':'row')+'">'+items.map((w,i)=>pb('tag',esc(w),'pill','aria-pressed="false" data-idx="'+i+'"')).join('')+'</div>'
- if(t.mode==='free'||t.expression.includes('own'))markup+='<label class="label" for="otherWord">Your own term</label><input id="otherWord" type="text" maxlength="160">'
+ markup+='<h3 id="wordPrompt">'+title+'</h3>'
+ if(t.mode!=='free')markup+='<div role="group" aria-labelledby="wordPrompt" class="'+(t.labelStyle==='list'?'wordlist':'row')+'">'+items.map((w,i)=>pb('tag',esc(w),'pill','aria-pressed="false" data-idx="'+i+'"')).join('')+'</div>'
+ if(t.mode==='free'||t.expression.includes('own'))markup+='<label class="label" for="otherWord">Your own term'+(t.mode==='free'?'':' (optional)')+'</label><input id="otherWord" type="text" maxlength="160" aria-describedby="wordPrompt">'
  if(t.intensity==='yes')markup+=intensity(t,'strength',t.mode==='several'?'Overall intensity of the selection':'Intensity')
  }
  if(has(t,'profile'))markup+=(t.goal.length>1?'<h3>Emotion intensities</h3>':'')+items.map((n,j)=>intensity(t,'p'+j,n)).join('')
@@ -1040,11 +1212,12 @@ function labelsPanel(t){
 function accountPanel(t){
  if(!has(t,'account'))return ''
  const cap={feeling:'Describe your feeling',reason:'Explain why you felt this way',item:'What did the item convey?',context:'Describe any outside influences'}[t.referent]
- return '<h3>'+cap+(t.must==='no'?' (optional)':'')+'</h3>'+(t.account==='sketch'?'<canvas id="canvas" width="840" height="420" aria-label="Draw or describe your feeling below"></canvas>'+pb('erase','Clear drawing','text'):'')+(t.account==='speech'?'<p class="note">Speech rehearsal · Type a sample transcript. No microphone is used. '+esc(t.unlimited)+'</p>':'')+'<label for="account">'+({word:'One word',sketch:'Caption or text alternative',text:'Your words',speech:'Sample transcript'})[t.account]+'</label><textarea rows="2" id="account" maxlength="2000"></textarea>'
+ const optional=t.must==='no'&&t.goal.length>1
+ return '<h3 id="accountPrompt">'+cap+(optional?' (optional)':'')+'</h3>'+(t.account==='sketch'?'<canvas id="canvas" width="840" height="420" aria-label="Draw or describe your feeling below"></canvas>'+pb('erase','Clear drawing','text'):'')+(t.account==='speech'?'<p class="note">Speech rehearsal · Type a sample transcript. No microphone is used. '+esc(t.unlimited)+'</p>':'')+'<label for="account">'+({word:'One word',sketch:'Caption or text alternative',text:'Your words',speech:'Sample transcript'})[t.account]+'</label><textarea rows="2" id="account" maxlength="2000" aria-describedby="accountPrompt"></textarea>'
 }
 function pairPanel(t){
  let options=[t.left,t.right,...(t.tie==='force'?[]:['Both equally']),...(t.tie==='unsure'?['I’m not sure']:[])]
- return '<div class="row">'+options.map((w,i)=>pb('pair',esc(w),'pill','data-idx="'+i+'" aria-pressed="false"')).join('')+'</div>'
+ return '<div class="row" role="group" aria-labelledby="previewPrompt">'+options.map((w,i)=>pb('pair',esc(w),'pill','data-idx="'+i+'" aria-pressed="false"')).join('')+'</div>'
 }
 function references(t){
  if(t.unit==='parts')return list(t.parts)
@@ -1056,7 +1229,7 @@ function timePanel(t){
  let panel='',last=demo.log.filter(o=>o.task===demo.j+1).at(-1)
  if(['segment','window','frame'].includes(t.unit))panel+='<div class="times">'+numBox('from',t.unit==='frame'?'Moment in seconds':'Start in seconds',last?.end??0)+(t.unit==='segment'?numBox('to','End in seconds'):'')+'</div>'+(t.unit==='window'?'<p class="note">Window duration · '+esc(t.duration)+' seconds</p>':'')
  if(t.unit==='frame'&&t.moves.includes('region'))panel+='<div class="times">'+numBox('regionX','Region centre X (%)',50)+numBox('regionY','Region centre Y (%)',50)+'</div>'
- if(['round','one','moment','post'].includes(t.unit))panel+='<label for="item">'+({post:'Post reference',round:'Round or session',one:'Item reference',moment:'Moment'}[t.unit])+'</label><input id="item" type="text" maxlength="100" value="'+esc(units[t.unit]+' '+(demo.n+1))+'">'
+ if(['round','one','moment','post'].includes(t.unit))panel+='<label for="item">'+({post:'Post reference',round:'Round or session',one:'Item reference',moment:'Moment'}[t.unit])+' (optional)</label><input id="item" type="text" maxlength="100" value="'+esc(units[t.unit]+' '+(demo.n+1))+'">'
  if(t.playback.includes('passage'))panel+='<div class="times">'+numBox('passStart','Passage start (s)',0)+numBox('passEnd','End (s), optional')+'</div>'
  return panel
 }
@@ -1084,27 +1257,43 @@ function revealWord(when){
  const notice=$('#suggestionNotice')
  if(notice)notice.innerHTML='Suggested word · <strong>'+esc(answer.wordShown)+'</strong>'
 }
+const responseSelector='input:not([type="file"]),textarea,#plane,[data-pv="point"],[data-pv="cell"],[data-pv="tag"],[data-pv="pair"],[data-pv="sure"]'
+function rememberResponseControl(event){
+ const control=event.target.closest(responseSelector)
+ if(control)lastPreviewControl=control
+}
+function reviseAnswer(){
+ $('#reviewpane').hidden=true
+ const pane=$('.pv')
+ pane.hidden=false
+ const usable=el=>el?.isConnected&&!el.disabled&&!el.closest('[hidden],[inert]')
+ const target=usable(lastPreviewControl)?lastPreviewControl:[...pane.querySelectorAll(responseSelector)].find(usable)||$('#previewPrompt')
+ target?.focus?.()
+ target?.scrollIntoView?.({block:'nearest'})
+}
 function previewTask(){
  clearInterval(intervalId)
+ lastPreviewControl=null
  let t=nowTask(),refs=references(t),practice=(t.cue==='practice'||t.present==='calibrate')&&!demo.practised.has(demo.j)
  answer={vals:{},tags:[],trace:[],marks:[],start:null,stop:null,opened:false,ink:false,practice,current:refs[demo.n],pair:null,confidence:''}
  if(t.unit==='linked'&&!answer.current){showDialog('No marked moments','<p>The earlier task contains no saved markers to label.</p>'+pb('next','Continue','primary'));return}
  let chunks={labels:labelsPanel(t),ratings:ratingPanel(t),words:accountPanel(t)},order=t.order==='words'?['words','ratings','labels']:t.order==='labels'?['labels','ratings','words']:['ratings','labels','words']
  let fields=order.map(k=>chunks[k]).join('')
+ if(fields.includes('type="range"'))fields='<p class="note" id="ratingKeys">The starting position does not count as a rating. Use the arrow keys to adjust it. To select the starting value, tap the slider thumb or press Enter or Space.</p>'+fields
  let stream=isTrace(t)||isMark(t),meta=timing[t.time]+' · '+units[t.unit]
  let opt={unsure:'I’m unsure',skip:'Prefer not to answer',none:'I felt no emotion',recall:'I can’t recall'}
  let bottom=t.expression.filter(k=>opt[k]).map(k=>pb('omit',opt[k],'text','data-val="'+k+'"')).join('')+(t.mode==='second'?pb('omit','No second feeling','text','data-val="second"'):'')
- let body='<div class="pv"><p class="kicker">Task '+(demo.j+1)+' of '+study.tasks.length+' / '+esc(nameOf(t))+'</p><p class="note">'+esc(meta)+'</p>'+
- (practice?'<div class="callout">Practice only. Try the controls, then start the task. This response will be discarded.</div>':'')+
- (answer.current?'<span class="badge">'+esc(answer.current)+' · '+(demo.n+1)+' of '+refs.length+'</span>':'')+
- '<h3 class="prompt">'+esc(promptFor(t))+'</h3>'+mediaPanel(t)+timePanel(t)+cuePanel(t)+
+ let body='<div class="pv"><p class="kicker" id="previewTaskName">Task '+(demo.j+1)+' of '+study.tasks.length+' / '+esc(nameOf(t))+'</p><p class="note">'+esc(meta)+'</p>'+
+ (practice?'<div class="callout" id="practiceNote">Practice only. Try the controls, then start the task. This response will be discarded.</div>':'')+
+ (answer.current?'<span class="badge" id="currentPassage">'+esc(answer.current)+' · '+(demo.n+1)+' of '+refs.length+'</span>':'')+
+ '<h3 class="prompt" id="previewPrompt" tabindex="-1" aria-labelledby="previewTaskName '+(answer.current?'currentPassage ':'')+'previewPrompt"'+(practice?' aria-describedby="practiceNote"':'')+'>'+esc(promptFor(t))+'</h3>'+mediaPanel(t)+timePanel(t)+cuePanel(t)+
  (t.help&&t.cue!=='mapping'?'<p class="note">'+esc(t.help)+'</p>':'')+
  (stream?'<div class="livebar flex"><span id="tick">Ready</span>'+pb('run',isTrace(t)?'Start trace':'Start clock','primary')+'</div><p class="note">Rehearsal records changes in milliseconds. Use a playing media timeline when available, otherwise the demo clock runs from start. This is not calibrated data acquisition.</p>':'')+
  (isMark(t)?pb('stamp','Mark this moment','primary')+'<div id="marks" class="note"></div>':'')+
  (suggests(t)&&!practice&&t.labelTiming!=='after'?'<div id="suggestionNotice" role="status" class="callout"></div>':'')+
  (isPair(t)?pairPanel(t):'')+'<div id="measures">'+fields+'</div>'+
  (t.expression.includes('note')?'<label class="label" for="comment">Your words (optional)</label><textarea id="comment" rows="2"></textarea>':'')+
- (t.expression.includes('sure')?'<h3>Are you sure?</h3><div class="row">'+pb('sure','Yes','pill','data-val="Yes"')+pb('sure','No','pill','data-val="No"')+'</div>':'')+
+ (t.expression.includes('sure')?'<h3 id="confidencePrompt">Are you sure?</h3><div class="row" role="group" aria-labelledby="confidencePrompt">'+pb('sure','Yes','pill','data-val="Yes" aria-pressed="false"')+pb('sure','No','pill','data-val="No" aria-pressed="false"')+'</div>':'')+
  (!practice&&keepsRatingHistory(t)?'<p class="note">This preview keeps each set of ratings you review. If you skip this report, no ratings are kept.</p>':'')+
  (practice?'':'<div class="row actionMore">'+bottom+'</div>')+
  '<div class="error" id="fail" role="alert"></div><div class="actions">'+pb('exit','Exit preview','text')+(practice?pb('ready','Start task','primary'):pb('answer',t.feedback==='review'?'Review answer':suggests(t)?'Confirm first response':'Submit answer','primary'))+'</div></div><div id="reviewpane" hidden></div>'
@@ -1116,6 +1305,10 @@ function previewTask(){
  if($('#aid'))$('#aid').ontoggle=()=>{if($('#aid')?.open&&answer)answer.opened=true}
  if(stream)$('#measures').inert=true
  wire(t)
+ const pane=$('.pv')
+ pane.addEventListener('focusin',rememberResponseControl)
+ pane.addEventListener('click',rememberResponseControl)
+ $('#previewPrompt')?.focus?.({preventScroll:true})
 }
 function statusError(s){let box=$('#fail');if(box){box.textContent=s;box.scrollIntoView({block:'nearest'})}}
 function stamp(){
@@ -1133,7 +1326,12 @@ function recordPoint(key,v){
  revealWord('during')
  const t=nowTask()
  answer.vals[key]=v;let out=$('#o_'+key);if(out)out.textContent=v
- let el=$('#r_'+key);if(el){el.setAttribute('aria-valuetext',v);el.classList.remove('untouched')}
+ let el=$('#r_'+key)
+ if(el){
+  const state=$('#start_'+key)
+  if(state&&state.textContent!=='Rating selected.')state.textContent='Rating selected.'
+  el.setAttribute('aria-valuetext',v);el.classList.remove('untouched')
+ }
  modal.querySelectorAll('button[data-key="'+key+'"]').forEach(b=>highlight(b,+b.dataset.val===v))
  showVisualValue(t,key,v)
  streamChange(t)
@@ -1244,6 +1442,14 @@ function nextDemo(){
  if(demo.j>=study.tasks.length)return showEnd()
  previewTask()
 }
+function reviewSummary(r){
+ const values=[r.reference,r.status!=='answered'?r.status:'',r.choice,r.labels?.join(', ')]
+ if(r.ratings)values.push(...r.ratings.map(v=>v.name+' '+v.value))
+ if(r.intensity!=null)values.push('Intensity '+r.intensity)
+ if(r.emotionIntensities)values.push(...r.emotionIntensities.map(([name,value])=>name+' '+value))
+ if(r.sure)values.push('Confidence '+r.sure)
+ return values.filter(Boolean).join('. ')
+}
 function submitAnswer(s){
  let t=nowTask()
  let r
@@ -1252,8 +1458,9 @@ function submitAnswer(s){
  answer.pending=r
  if(t.feedback!=='review')return confirmInitial()
  let stage=$('#reviewpane');stage.hidden=false;$('.pv').hidden=true
- stage.innerHTML='<h3>Does this reflect what you meant?</h3>'+printed(r)+'<div class="actions">'+pb('edit','Revise')+pb('confirm',suggests(t)&&!s?'Confirm first response':'Confirm','primary')+'</div>'
- stage.querySelector('button').focus();modal.scrollTop=0
+ const summary=reviewSummary(r)
+ stage.innerHTML='<h3 tabindex="-1"'+(summary?' aria-describedby="reviewSummary"':'')+'>Does this reflect what you meant?</h3><span id="reviewSummary" hidden>'+esc(summary)+'</span>'+printed(r)+'<div class="actions">'+pb('edit','Revise')+pb('confirm',suggests(t)&&!s?'Confirm first response':'Confirm','primary')+'</div>'
+ modal.scrollTop=0;stage.querySelector('h3')?.focus?.()
 }
 function confirmInitial(){
  const t=nowTask(),r=answer.pending
@@ -1356,7 +1563,7 @@ modal.addEventListener('click',e=>{
   const comparisons=demo.log.filter(r=>r.suggestedLabel)
   saveAs('Affect-Studio-label-comparisons.json',JSON.stringify({study:study.title,rehearsal:true,comparisons},null,2),'application/json')
   break}
- case 'edit':$('#reviewpane').hidden=true;$('.pv').hidden=false;modal.scrollTop=0;break
+ case 'edit':reviseAnswer();break
  case 'discard':if(study.tasks[demo.log[i].task-1].overwrite==='retain')demo.history.push(demo.log[i]);demo.log.splice(i,1);showEnd();break
  case 'amend':demo.editing=true;demo.editAt=i;demo.backTo=[demo.j,demo.n];demo.j=demo.log[i].task-1;demo.n=demo.log[i].report-1;previewTask();break
  }
