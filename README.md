@@ -2,7 +2,7 @@
 
 [Open Affect Studio](https://helloasuka.github.io/affect-studio/)
 
-Affect Studio is a browser-based prototype for researchers designing interfaces for the self-report of emotional experiences. It guides researchers through ten design decisions about study setup, participant support and interface design.
+Affect Studio is a browser-based prototype for researchers designing interfaces for the self-report of emotional experiences. We designed it to help researchers explore how their choices shape what people can report and what gets recorded. The form covers ten design decisions about study setup, participant support and interface design.
 
 Start with a blank study, select **Try an example**, or use **24 cases** to explore tasks described in published studies. The case examples link to their sources. Settings that the original studies did not specify are illustrative.
 
