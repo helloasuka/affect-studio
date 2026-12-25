@@ -30,7 +30,7 @@ dialog h2{font-size:1.38rem}dialog .primary{min-width:100px}.prompt{margin:18px 
 .plane{border-radius:9px;touch-action:none;cursor:crosshair;background-color:#f5f2ff;background-image:linear-gradient(to right,#dbd7ed 1px,transparent 1px),linear-gradient(to bottom,#dbd7ed 1px,transparent 1px);background-size:10% 10%;border:1px solid #d8d1ee}.plane:before,.plane:after{content:"";position:absolute;background:#ada4cf;pointer-events:none}.plane:before{top:0;bottom:0;left:50%;width:1px}.plane:after{left:0;right:0;top:50%;height:1px}.dot{position:absolute;background:var(--violet);border-radius:50%;height:18px;width:18px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 1px 5px #312d7170;z-index:1;pointer-events:none}.axis{text-align:center;font-size:.9rem;margin:4px 0;color:#49416c;overflow-wrap:anywhere}.pv .value{text-align:center;display:block;margin:10px 0;white-space:normal;overflow-wrap:anywhere}.pv .callout{margin:10px 0 16px}.record{white-space:pre-wrap;border-radius:12px;padding:16px;background:#f6f5fb;font-size:.98rem;line-height:1.6;margin:14px 0;max-height:42vh;overflow:auto}.record img{width:100%;background:#fff;border-radius:8px}.pv canvas{width:100%;height:auto;border-radius:14px;border:1px solid #c7c1df;touch-action:none;cursor:crosshair}.pv .actions{margin-top:16px;padding-top:16px;flex-wrap:wrap}.pv .text{color:#58459b}.pv .hint{display:block;margin:10px 0;color:#595170}.pv details{margin-bottom:10px}.pv summary{color:#5633c9;cursor:pointer}.pv details p{margin:6px 0;font-size:.94rem}.pv .badge{color:var(--green);font-size:.86rem;background:var(--teal);border-radius:6px;padding:4px 9px}.livebar{background:var(--sub);padding:10px;border-radius:12px;margin-bottom:12px}.pv .livebar .primary{min-height:38px;padding:0 12px;font-size:.91rem}.pv .livebar .note{margin:0}.pv .actionMore{margin-top:18px}.pv .error{color:#922736}.radioMark{width:16px;height:16px;border:1px solid currentColor;border-radius:4px;display:grid;place-items:center}.chosen .radioMark{background:white;color:var(--violet)}
 @media(max-width:600px){.summary{grid-template-columns:1fr}.result{padding:17px}.result h2{font-size:1.36rem}.pv .actions .primary{min-width:86px}.pv .actions{gap:5px}.actions .text{font-size:.88rem}.actions button.outline{padding:0 11px}.actions .primary{font-size:.93rem}.pv .pill{font-size:.93rem}}
 
-.impact{margin-top:16px}.impact h3{margin:0 0 6px;font-size:1rem;color:#176857}.impact p{font-size:.96rem;line-height:1.55}.impact>div{border:1px solid #d5ebe1;background:#f7fcfa;padding:16px}
+.impact{margin-top:16px}@media(min-width:761px){.summary.impact{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.summary.impact{grid-template-columns:1fr}}.impact h3{margin:0 0 6px;font-size:1rem;color:#176857}.impact p{font-size:.96rem;line-height:1.55}.impact>div{border:1px solid #d5ebe1;background:#f7fcfa;padding:16px}
 
 [hidden]{display:none!important}.questions .field{margin:0;padding:22px 0;border-bottom:1px solid #eeedf5}.questions .first{padding-top:0}.questions .field:last-child{border:0}.field .note{margin:0 0 11px;line-height:1.55}.field input+.note,.field textarea+.note{margin:5px 0 0}.field .label{font-size:1.045rem;color:#282540;line-height:1.43}.pickSet{display:flex;flex-wrap:wrap;gap:9px}.opt{padding:10px 14px;border:1px solid #dcdaea;background:#fff;line-height:1.32;text-align:left;justify-content:flex-start;font-weight:500;min-height:44px;font-size:.98rem}.opt .pick{width:17px;height:17px}.opt.chosen{color:#5333bf;background:#f6f3ff;border-color:#785de2;box-shadow:0 0 0 .4px #785de2}.opt:hover{border-color:#9f8eed}.filters{margin:15px 0 0;gap:6px}.filters .opt{padding:7px 12px;font-size:.9rem;min-height:37px}.wide{width:min(780px,94vw)}#caseList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#caseList .choice{margin:0;padding:17px}#caseList b{margin:6px 0}#caseList small{color:#6746c5}.taskSwitch{width:100%;margin-bottom:20px;justify-content:space-between;border:1px solid #dedbea;background:#fff;color:#5639b8;padding:0 13px}.progress{font-size:.98rem}.phase{margin-top:19px}.track{margin-bottom:25px}.reset{margin:13px 15px 0 0;display:flex}.navitem[data-act=brief]{padding-left:12px;gap:15px}.questions .cards{gap:14px}.promptSample,.ref{background:#f0f8f6;padding:15px 18px;border:1px solid #dbefea;border-radius:13px;margin:12px 0 22px;overflow-wrap:anywhere}.ref small,.promptSample small{font-weight:600;color:#145f51}.ref .text,.promptSample .text{font-size:.88rem;color:#4e35bc;min-height:25px}.ref p,.promptSample p{color:#24564e;margin-top:4px}.taskline,.checkrow{padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.taskline h3{margin:4px 0;font-size:1.05rem}.taskline .row{justify-content:flex-end}.actionMore{margin-top:20px}.checkrow small{display:block}.good,.diff{font-size:.89rem;white-space:nowrap;background:#e6f4f0;border-radius:8px;color:#0d6758;padding:4px 9px}.diff{background:#fff0d6;color:#894506}.briefBtns{margin-bottom:24px}.briefBtns .outline{min-height:48px}.result{margin-bottom:16px}.result .subline,.quoted{color:#58546f;line-height:1.5}.result .quoted{margin:14px 0;color:#3e356e;font-size:1.08rem;font-style:italic}.result summary{margin-top:18px;border-top:1px solid #dfdbea;padding-top:16px;color:#5036b0;cursor:pointer;font-size:.96rem;font-weight:580}.decision h3{margin:0;font-size:1rem}.decision{padding:12px 0;border-bottom:1px solid var(--line)}.summaryLine{display:grid;grid-template-columns:42% 1fr;gap:15px;margin-top:7px;line-height:1.4;font-size:.93rem}.summaryLine small{font-size:.9rem}.result button.text{color:#533da6}.pv .label{margin-top:16px}.pv .times{display:flex;flex-wrap:wrap;gap:8px}.times label{flex:1;min-width:106px}.pv input[type=number]{display:block;border:1px solid #cecadd;border-radius:9px;padding:10px;width:100%;font-size:1rem;font-weight:400}.stepscale{display:flex;gap:5px;flex-wrap:wrap}.stepscale button{flex:1;padding:5px;min-width:31px}.pv .media{border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.94rem}.media input{display:block;max-width:100%;padding:5px 0;font-size:.9rem}.media video,.media img,.media audio{width:100%;max-height:210px;object-fit:contain}.plane.disc{border-radius:50%}.pv .record,.record{font-size:.94rem;line-height:1.65}.record b{font-weight:600;color:#5943ae;text-transform:capitalize}.pv .actions .text{font-size:.9rem}#tick{color:#5a517e;font-size:.92rem}details summary{cursor:pointer}.modalHead{margin-bottom:16px}#modal .modalHead>h2{overflow-wrap:anywhere}.pv .prompt{margin-top:9px}.modalHead .close{flex-shrink:0}header nav{gap:15px}#session main{padding-top:42px;padding-bottom:58px}.top .slug{font-size:.9rem}.actions{margin-top:19px}.lead{margin-bottom:23px}.hint{max-width:100%}.checkrow span{min-width:0}button[disabled]{opacity:.85}
 @media(min-width:851px){#session aside{padding-top:32px}.taskSwitch{margin-bottom:20px}.navitem{font-size:.92rem;min-height:39px}.navitem .num{width:22px;height:22px}.field.first .card{min-height:137px;padding:12px 5px}.field.first .card .art{height:74px}.questions .field:first-child{padding-bottom:18px}.questions .field:first-child+.field{padding-top:16px}#session main h1{font-size:clamp(2rem,2.38vw,2.4rem)}}
@@ -173,17 +173,26 @@ main>.actions{flex-wrap:wrap}
  .accessStep p{padding:0 13px 15px}
  .accessBrief .decision .flex h3{margin:0}
 }
+/* Researcher tools */
+.citationPanel #citationValue{color:var(--ink);background:var(--sub);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;line-height:1.55}
+.citationPanel #citationStatus{color:var(--green);margin:8px 0 0}
+.citationPanel a{color:var(--violet);text-underline-offset:3px}
+.citationPanel .row button{min-height:48px}
+@media(max-width:500px){.citationPanel .row button{width:100%;min-width:0}}
+
+.exportPanel small{display:block;margin:4px 0 0}.exportPanel .exportFile{background:var(--sub);padding:17px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.exportPanel ul{padding-left:22px;font-size:.92rem;color:var(--muted)}.exportPanel li+li{margin-top:7px}.exportPanel details{border-top:1px solid var(--line);margin:18px 0 0;padding-top:16px}.exportPanel summary{color:#5233c5;font-weight:600;cursor:pointer}.exportPanel input[type=file]{display:block;margin:8px 0 16px;max-width:100%}.exportPanel #exportStatus{color:var(--green)}.citeFooter{margin-top:22px;padding-top:4px;border-top:1px solid var(--line);font-size:.94rem}.citeFooter .text,.studyLinks .text,.citeLink,.quickStart .text{color:#5336bb}.citeFooter p{margin-bottom:0}.quickStart pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;background:var(--sub);border-radius:10px;padding:12px}.studyLinks{gap:6px 16px;margin-block:12px}.studyLinks button{min-height:40px}.studyLinks .text{justify-content:flex-start}.briefBtns .outline{min-height:46px}.briefBtns{gap:9px}
+@media(max-width:1130px){.top .slug{display:none}}@media(max-width:690px){.top .citeLink{display:none}}@media(max-width:520px){.exportFile .primary{width:100%}.briefBtns .primary,.briefBtns button[data-act=showExport]{flex:1 0 100%}}
 </style></head>
 <body><a class="skip" href="#work">Skip to question</a>
 <header><div class="top">
 <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc0NmRjIiBzdHJva2Utd2lkdGg9IjIuMSI+PGVsbGlwc2UgY3g9IjI2IiBjeT0iMjYiIHJ4PSIxMSIgcnk9IjI0IiB0cmFuc2Zvcm09InJvdGF0ZSgwIDI2IDI2KSIvPjxlbGxpcHNlIGN4PSIyNiIgY3k9IjI2IiByeD0iMTEiIHJ5PSIyNCIgdHJhbnNmb3JtPSJyb3RhdGUoMTggMjYgMjYpIi8+PGVsbGlwc2UgY3g9IjI2IiBjeT0iMjYiIHJ4PSIxMSIgcnk9IjI0IiB0cmFuc2Zvcm09InJvdGF0ZSgzNiAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDU0IDI2IDI2KSIvPjxlbGxpcHNlIGN4PSIyNiIgY3k9IjI2IiByeD0iMTEiIHJ5PSIyNCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIgMjYgMjYpIi8+PGVsbGlwc2UgY3g9IjI2IiBjeT0iMjYiIHJ4PSIxMSIgcnk9IjI0IiB0cmFuc2Zvcm09InJvdGF0ZSg5MCAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDEwOCAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDEyNiAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDE0NCAyNiAyNikiLz48ZWxsaXBzZSBjeD0iMjYiIGN5PSIyNiIgcng9IjExIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDE2MiAyNiAyNikiLz48L3N2Zz4K" height="43" width="43" alt="">Affect Studio</div>
 <span class="slug">Supporting Design Decisions</span>
-<nav><button data-act="about" aria-label="Framework"><i data-icon="book"></i><span>Framework</span></button><button data-act="library" class="outline"><i data-icon="stack"></i>24 cases</button><button data-act="files" class="outline" aria-label="Save or open a study"><i data-icon="save"></i><span>Study</span></button></nav>
+<nav><button data-act="cite" class="citeLink" aria-label="How to cite Affect Studio">Cite</button><button data-act="about" aria-label="Framework"><i data-icon="book"></i><span>Framework</span></button><button data-act="library" class="outline"><i data-icon="stack"></i>24 cases</button><button data-act="files" class="outline" aria-label="Save or open a study"><i data-icon="save"></i><span>Study</span></button></nav>
 </div></header>
 <div id="session"><aside id="rail" aria-label="Design progress"></aside><main id="work" tabindex="-1"></main></div>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <input id="import" type="file" accept=".json,application/json" hidden>
-<template id="intro"><p>This tool helps researchers plan how participants will report their own feelings. It does not rate someone else’s emotion or infer a feeling from behaviour.</p><h3>Decisions about the study</h3><p>Define the event, the person and the reporting goal. Separate the original experience from any replay. Add a linked task when the participant responds at a different phase or about a different unit.</p><h3>Support for the person</h3><p><strong>Introspection</strong> concerns what the person can notice and make sense of. <strong>Expression</strong> concerns what they can communicate. Early suggestions may help people find words but also steer how they interpret a feeling. In step 9, try delaying a label until after the first response. Compare the initial report, the suggestion and the participant’s decision in the example records.</p><h3>From an interaction to a record</h3><p>Choose a representation, input, feedback and record. Test two different intentions in the preview. If they produce identical records, decide whether the distinction matters to your study.</p><p class="note">This is an exploratory prototype. Options depend on earlier choices. All example prompts are illustrative. They have not been empirically validated. This page sends no answers to a server. Save a study file to continue later. Reloading clears the current session.</p><h3>Accessibility checks</h3><p>Open the check at each decision to explore how your choices might affect what someone can report. The design brief brings all ten checks together for each task. Use them to plan a rehearsal with participants who use their own devices and assistive technology.</p><h3>Testing a design</h3><p>Use the 24 cases to try a blank reconstruction or inspect an editable example. Case examples reflect the documented task. Unreported settings are illustrative. Only the person’s own experience belongs in this flow.</p><h3>Research informing the guide</h3>
+<template id="intro"><p>This tool helps researchers plan how participants will report their own feelings. It does not rate someone else’s emotion or infer a feeling from behaviour.</p><h3>Decisions about the study</h3><p>Define the event, the person and the reporting goal. Separate the original experience from any replay. Add a linked task when the participant responds at a different phase or about a different unit.</p><h3>Support for the person</h3><p><strong>Introspection</strong> concerns what the person can notice and make sense of. <strong>Expression</strong> concerns what they can communicate. Early suggestions may help people find words but also steer how they interpret a feeling. In step 9, try delaying a label until after the first response. Compare the initial report, the suggestion and the participant’s decision in the example records.</p><h3>From an interaction to a record</h3><p>Choose a representation, input, feedback and record. Ask how well the answer in the interface reflects what the person felt. Show them the saved record and ask the same question about it. Check what is lost if two different experiences produce the same record.</p><p class="note">This is an exploratory prototype. Options depend on earlier choices. All example prompts are illustrative. They have not been empirically validated. This page sends no answers to a server. Save a study file to continue later. Reloading clears the current session.</p><h3>Accessibility checks</h3><p>Open the check at each decision to explore how your choices might affect what someone can report. The design brief brings all ten checks together for each task. Use them to plan a rehearsal with participants who use their own devices and assistive technology.</p><h3>Testing a design</h3><p>Use the 24 cases to try a blank reconstruction or inspect an editable example. Case examples reflect the documented task. Unreported settings are illustrative. Only the person’s own experience belongs in this flow.</p><h3>Research informing the guide</h3>
 <p><a href="https://doi.org/10.1007/978-3-031-42280-5_18" target="_blank" rel="noopener">Nave et al. (2023), INTERACT</a><br>Design ideas from five workshops on how people report their emotions.</p>
 <p><a href="https://ir.cwi.nl/pub/34599/34599D.pdf" target="_blank" rel="noopener">Bota (2024), doctoral thesis, §2.2.1</a><br>Understanding a feeling and fitting it to a questionnaire.</p>
 <p><a href="https://doi.org/10.3390/mti10110110" target="_blank" rel="noopener">Ren et al. (2026), Feeling Tracker</a><br>Using an interface and making sense of its options.</p></template>
@@ -399,11 +408,11 @@ if(supportsSuggestion(t)){
 single('feedback','What can people see before submitting?',{review:'Review the response',minimal:'Current selection only',numeric:'Selection and exact values'},'All versions allow correction before finishing.',true)
 if(visualAxes(t).length&&visualChoices(t).length)single('visualRole','When should the visual cues appear?',{scale:'On the scale',live:'As live feedback',both:'Both'},'Scale cues show the range in advance. Live feedback changes as the participant responds.')
 single('revision','What can change after submission?',{before:'Lock the submitted answer',edit:'Allow edits',delete:'Allow edits and deletion',unknown:'Policy undecided'})
-if(['edit','delete'].includes(t.revision)||isTrace(t)&&t.playback.includes('rewind'))single('overwrite','What happens to the earlier answer?',{retain:'Keep a revision history',replace:'Replace the earlier value'})
+if(['edit','delete'].includes(t.revision)||isTrace(t)&&t.playback.includes('rewind'))single('overwrite','What happens to the earlier answer after an edit?',{retain:'Keep a revision history',replace:'Replace the earlier value'})
 i=9;
 if(canReviewRatings(t))single('ratingHistory','Which ratings should the record keep?',{final:'Final ratings only',reviewed:'Initial ratings and any revisions'},'The first set shown for review counts as the initial ratings. Each changed set reviewed before submission counts as a revision. Skipping a report discards its ratings.',true)
 single('retention','What should accompany the response?',{raw:'Original response and referent',time:'Also record submission time',detail:'Also record the question and interaction context'},'Keep the reported experience separate from the time of submission.',true)
-multi('transform','Will the analysis transform any answers?',{...(t.measure==='derive'&&(va(t)||has(t,'profile'))?{}:{va:'Derive valence and arousal'}),classes:'Group words into categories',bins:'Average values over time',propagate:'Assign an episode to smaller units',rank:'Rank items from comparisons',model:'Use as model labels'},'The original response stays distinct from a later label.')
+multi('transform','Will the analysis transform any answers?',{...(t.measure==='derive'&&(va(t)||has(t,'profile'))?{}:{va:'Derive valence and arousal'}),classes:'Group words into categories',bins:'Average values over time',propagate:'Assign an episode to smaller units',rank:'Rank items from comparisons',model:'Use as model labels'},'Keep the original response alongside any scores or labels you derive from it.')
 if(t.transform.length||t.measure==='derive')field('rule','Describe the rule and any unknowns','Example for word grouping: concentrated = neutral. Leave blank for an unresolved mapping.',false,true)
 single('access','Who should be able to access the response?',{research:'Study team',private:'Participant only',limited:'Approved researchers',public:'Public release planned'})
 if(t.access!=='private'||t.account==='speech')field('privacy','What should remain private?','Specify consent, who can listen and what should be removed.')
@@ -795,7 +804,7 @@ function renderField(t,f,fi){
 }
 function refCard(){let c=rowNow();if(!c)return ''
  return '<div class="ref"><div class="flex"><small>'+esc(c.id+'  /  '+c.n)+'</small>'+button('compare','Check match')+'</div><p>'+esc(c.obs)+'</p>'+(step===10?'<p class="note">Preview limits · '+esc(c.limit)+'</p>':'')+'</div>'}
-const subtitles=['Choose the stimulus or activity.','Select the information you need from participants.','The event and the act of reporting can happen at different times.','Choose the unit of meaning before choosing a sampling rate.','The person makes sense of the feeling. Choose how the interface might help.','Think about what someone could understand perfectly well and still be unable to say.','Define what the positions, words and other cues mean.','Choose an input suited to the time, attention and movement available.','Make submission and revision rules explicit.','Define what can safely be inferred from each answer.']
+const subtitles=['Choose the stimulus or activity.','Select the information you need from participants.','The event and the act of reporting can happen at different times.','Choose the unit of meaning before choosing a sampling rate.','The person makes sense of the feeling. Choose how the interface might help.','Think about what someone could understand perfectly well and still be unable to say.','Define what the positions, words and other cues mean.','Choose an input suited to the time, attention and movement available.','Help people check and revise how they described their experience.','Check what the dataset will preserve from the original response.']
 // Researcher-facing prompts. These are checks to try, never participant instructions or scores.
 function accessCheck(t,i){
  const skipped=t.expression.includes('skip')
@@ -865,7 +874,7 @@ function accessStep(t,i,opened){
  const [question,check]=accessCheck(t,i)
  return '<details class="accessStep" id="accessStep"'+(opened?' open':'')+'><summary><span>Accessibility check</span><strong>'+esc(question)+'</strong></summary><p>'+esc(check)+'</p></details>'
 }
-const accessIntro='Invite participants to try the task with the tools they usually use. Compare what they meant to report with what the interface recorded. Use these questions to guide the session.'
+const accessIntro='Invite participants to try the task with the tools they usually use. Ask what helped them understand how they felt. Then ask how well their answer and the resulting record each reflect that experience. Use these questions to guide the session.'
 function accessBrief(t,j){
  const taskNumber=j+1
  const rows=steps.map((name,i)=>{
@@ -967,7 +976,7 @@ function saveWording(j,value){
 function showResult(){
  let issues=audit(),ready=issues.every(i=>i<0)
  main.innerHTML='<p class="kicker">Study design</p><h1 id="pageTitle">'+esc(study.title||'Your self-report interface')+'</h1><p class="lead">'+study.tasks.length+' reporting task'+(study.tasks.length===1?'':'s')+' · '+(ready?'Ready to try':'Complete the highlighted decisions before testing')+'</p>'+
- refCard()+'<div class="row briefBtns">'+(ready?button('test',icon('eye')+'Try the study','primary'):'')+button('add','Add linked task','outline')+button('files',icon('save')+'Save study','outline')+'</div>'+
+ refCard()+'<div class="row briefBtns">'+(ready?button('test',icon('eye')+'Try the study','primary')+button('showExport','Export code','outline'):'')+button('add','Add linked task','outline')+button('files',icon('save')+'Save study','outline')+'</div>'+
  study.tasks.map((t,j)=>'<article class="result"><p class="kicker">Task '+(j+1)+' of '+study.tasks.length+'</p><h2>'+esc(nameOf(t))+'</h2><p class="subline">'+esc([timing[t.time],units[t.unit],t.goal.map(k=>goalNames[k]).join(' + ')].filter(Boolean).join(' · '))+'</p>'+(issues[j]===-1?wordingCard(t,j):'')+
  (t.desc?'<p class="note">'+esc(t.desc)+'</p>':'')+
  (suggests(t)?'<div class="callout"><strong>'+esc(labelTimings[t.labelTiming])+'</strong><br>'+esc(timingTip(t))+' '+button('decision','Change timing','text','data-index="'+j+'" data-step="8"')+'</div>':'')+
@@ -975,7 +984,7 @@ function showResult(){
  '<div class="row">'+button('jump',issues[j]===-1?'Edit task':'Complete task','outline','data-index="'+j+'"')+button('clone','Duplicate','text','data-index="'+j+'"')+(study.tasks.length>1?button('remove','Remove','text','data-index="'+j+'"'):'')+'</div>'+
  accessBrief(t,j)+
  '<details><summary>All ten decisions</summary>'+steps.map((n,i)=>'<section class="decision"><div class="flex"><h3>'+esc(n)+'</h3>'+button('decision','Edit','text','data-index="'+j+'" data-step="'+i+'" aria-label="Edit '+esc(n)+', task '+(j+1)+'"')+'</div>'+visibleAnswer(t,i,j)+'</section>').join('')+'</details></article>').join('')+
- '<h3>Can your interface express this experience?</h3><div class="summary impact"><div><h3>Introspection</h3><p>What did the person notice? Ask whether the cue helped them understand their own experience or suggested an answer.</p></div><div><h3>Expression</h3><p>Try two different intentions. Can both be expressed, revised and recovered from the saved responses?</p></div></div><p class="note">Browser rehearsal only. No responses leave this page. Hardware, timing and external stimuli may be simulated.</p><div class="actions">'+button('back','Back','outline')+button('tasks','Manage tasks')+(ready?button('test','Try the study','primary'):'')+'</div>'
+ '<h3>Can your interface express this experience?</h3><div class="summary impact"><div><h3>Introspection</h3><p>Ask what helped the person recognise how they felt. Did a cue suggest an answer too soon?</p></div><div><h3>Expression</h3><p>Can the person express what they felt, including mixed or uncertain feelings? Ask what they would change.</p></div><div><h3>Recorded data</h3><p>Show the person what the dataset would retain. How well does it reflect what they felt? Check what changes when you derive a score or label.</p></div></div><p class="note">Check how the controls and the resulting records work together. The preview clears test answers when you close it.</p><div class="row studyLinks">'+button('howTo','How to use the exported interface')+button('cite','How to cite Affect Studio')+'</div><div class="actions">'+button('back','Back','outline')+button('tasks','Manage tasks')+(ready?button('test','Try the study','primary'):'')+'</div>'
 }
 function tasksMenu(){
  showDialog('Reporting tasks','<p>Each task can have its own timing, prompt and answer. Keep reports about the same experience together.</p>'+study.tasks.map((t,i)=>'<div class="taskline"><div><small>Task '+(i+1)+'</small><h3>'+esc(nameOf(t))+'</h3><small>'+esc(timing[t.time]||'Timing undecided')+'</small></div><div class="row">'+button('jump','Edit','outline','data-index="'+i+'" aria-label="Edit task '+(i+1)+'"')+button('clone','Duplicate','text','data-index="'+i+'"')+(study.tasks.length>1?button('remove','Remove','text','data-index="'+i+'"'):'')+'</div></div>').join('')+'<div class="row actionMore">'+button('add','Add linked task','primary')+button('brief','View brief')+'</div>')
@@ -1022,6 +1031,286 @@ function showCheck(){
  showDialog('Compare with '+c.n,'<p>Check your design against one reconstruction of the published task. Another design may also meet the brief. This compares selected settings by task order, not participant outcomes or visual fidelity.</p>'+rows.map((r,j)=>'<h3>Task '+(j+1)+' · '+esc(c.tasks[j].name)+'</h3>'+r.map(({k,ok,tag})=>'<div class="checkrow"><span>'+esc(namesForChecks[k])+'<small>'+esc(tag)+'</small></span><span class="'+(ok?'good':'diff')+'">'+(ok?'Matches':'Review')+'</span></div>').join('')).join('')+(study.tasks.length>rows.length?'<p>Additional tasks fall outside this comparison.</p>':'')+'<p class="note">'+esc(c.limit)+'</p><div class="row">'+button('close','Continue editing','primary')+button('case','Case details','outline','data-ref="'+c.id+'"')+'</div>')
 }
 function saveAs(filename,data,type='text/plain'){let url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));let link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+const STUDIO_VERSION='2.1.0'
+const STUDIO_URL='https://helloasuka.github.io/affect-studio/'
+function citationText(){
+ return `Nave, C. (2026). Affect Studio (Version ${STUDIO_VERSION}) [Computer software]. ${STUDIO_URL}`
+}
+function citationComment(){
+ return `<!--
+Generated with Affect Studio. If you use this code in research, please cite the software.
+${citationText()}
+Source code: https://github.com/helloasuka/affect-studio
+-->`
+}
+function citationDialog(){
+ showDialog('How to cite Affect Studio',citationPanel())
+}
+function citationPanel(){
+ return `<div class="citationPanel">
+  <p>If you use Affect Studio or its exported code in your research, please cite the software in your paper or dataset documentation.</p>
+  <h3 class="kicker" id="citationLabel">Software citation</h3>
+  <p id="citationValue" tabindex="0" aria-labelledby="citationLabel">${esc(citationText())}</p>
+  <div class="row">
+   ${button('copyCitation','Copy citation','primary')}
+   ${button('bibtex','Download BibTeX','outline')}
+  </div>
+  <p class="note" role="status" id="citationStatus"></p>
+  <h3 class="kicker">Example for your methods section</h3>
+  <p>We designed the self-report interface using Affect Studio (Nave, 2026).</p>
+  <a class="note" href="https://github.com/helloasuka/affect-studio" target="_blank" rel="noopener noreferrer">View source code on GitHub</a>
+ </div>`
+}
+async function citationCopy(){
+ const value=$('#citationValue'),status=$('#citationStatus')
+ if(!value||!status)return
+ try{
+  await navigator.clipboard.writeText(citationText())
+  status.textContent='Citation copied.'
+  return
+ }catch{
+  // Local files and embedded previews may lack clipboard access.
+ }
+ if(!modal.open||!value.isConnected)return
+ const trigger=document.activeElement
+ value.focus()
+ const selection=window.getSelection()
+ if(selection){
+  const range=document.createRange()
+  range.selectNodeContents(value)
+  selection.removeAllRanges()
+  selection.addRange(range)
+  try{
+   if(document.execCommand('copy')){
+    selection.removeAllRanges()
+    trigger?.focus()
+    status.textContent='Citation copied.'
+    return
+   }
+  }catch{}
+ }
+ status.textContent='Use your device’s Copy command to copy the citation above.'
+}
+function citationBib(){
+ const bib=`@misc{Nave2026AffectStudio,
+  author = {Nave, Carla},
+  title = {{Affect Studio}},
+  year = {2026},
+  howpublished = {Computer software, version ${STUDIO_VERSION}},
+  url = {${STUDIO_URL}}
+}
+`
+ saveAs('Affect-Studio.bib',bib,'application/x-bibtex')
+ return bib
+}
+
+// The designer and the downloaded file run the same controls and response logic.
+const standalone=false
+const studioSource=document.currentScript?.textContent||''
+const embedExample='<iframe src="./participant.html" title="Emotional self-report" width="100%" height="760"></iframe>'
+function quickStart(){
+ return '<div class="quickStart"><h3>1. Open the file</h3><p>Double-click <code>participant.html</code>. No installation or coding is needed. Present any separate stimulus at the planned time.</p>'+
+ '<h3>2. Test one session</h3><p>Select Start, enter a sample response and finish the task. Save the JSON and check that it captures what you entered. Clear the session before the next person.</p>'+
+ '<h3>3. Add it to your project (optional)</h3><p>Put the file next to your web page. Paste this line where the questionnaire should appear.</p><pre><code>'+esc(embedExample)+'</code></pre>'+
+ '<p>The answers stay inside the frame. Use the download buttons for manual collection. The guide includes an optional JavaScript example for adding a study code to the JSON.</p>'+
+ '<div class="row">'+button('guideFile','Download quick guide','outline')+'</div></div>'
+}
+function guideText(){
+ return [
+ 'Affect Studio '+STUDIO_VERSION+' | Quick guide','',
+ '1. Run the interface',
+ 'Open participant.html in a browser. No installation, account or programming is required. Present any separate stimulus according to your protocol. Test with fictional data on the intended device.',
+ 'To change the design, open the editable study JSON in Affect Studio, edit the design and export the HTML again. Keep the study JSON with your research documentation.',
+ '', '2. Save one session',
+ 'Select Start. Answer the questions, then choose Download JSON or Download CSV at the end. Nothing is sent to the researcher automatically. Check the downloaded file before clearing the session. Closing or reloading the tab loses unsaved answers. Clear session leaves downloaded files on the device. Agree on a secure handover and deletion procedure before collecting real responses.',
+ 'JSON contains responses and any retained history. Each report has a task number, report number and status. An omitted answer is distinct from a zero rating. Direct ratings keep their scale and anchors. Derived values and proposed analysis are separate. CSV has one row per report. Its record_json and history_json columns preserve nested fields. Use JSON for long traces, drawings and exact text. A spreadsheet can truncate long cells.',
+ '', '3. Embed it (optional HTML)',
+ 'Place participant.html next to your project page. Paste this line in the page body. No JavaScript is needed for manual downloads.',
+ embedExample,
+ '', '4. Read the results in your own code (optional JavaScript)',
+ 'Open participant.html in a text editor. Find INTEGRATION POINT inside the download handler. To tag the JSON with your study code, add this line just below that comment and save the file.',
+ 'data.studyCode = "listening-pilot"',
+ 'Test with a sample response. Open responses.json and look for studyCode. The CSV columns stay unchanged. Use data.responses to read the confirmed answers in your project.',
+ 'The handler runs when the person requests a download. Multiple clicks can refer to the same session. For automatic collection, implement explicit consent, submission, confirmation and error handling in your own application. The file blocks network requests by default.',
+ '', 'Pilot before use',
+ 'The file implements the browser controls you tried. Scheduling, specialised devices, access permissions and subsequent analysis remain part of your protocol. Traces record changes, up to 20,000, without a calibrated clock. Speech uses typed transcripts. Check whether each response and the saved record reflect what the person felt.',
+ '', 'How to cite Affect Studio',
+ 'If you use the platform or its exported code in research, please cite the software.',
+ citationText()
+ ].join('\n')
+}
+function guideDialog(){
+ showDialog('How to use the exported interface',quickStart()+button('showExport','Back to export')+button('cite','How to cite Affect Studio'))
+}
+function allowsMedia(t){
+ return !['before','spontaneous'].includes(t.time)&&!(t.time==='after'&&t.exposure==='memory')
+}
+function exportLimits(tasks){
+ const messages=new Set()
+ for(const t of tasks){
+  if(t.device==='joystick'||t.device==='voice'||t.moves.some(k=>['hold','speak','double'].includes(k)))messages.add('Use the on-screen controls. Voice, joystick and specialised gestures need separate implementation.')
+  if(t.account==='speech')messages.add('Spoken responses use a typed transcript. No microphone is activated.')
+  if(isTrace(t)||isMark(t))messages.add('Timing uses the browser or a media clock. Traces record changes, up to 20,000 per report, without fixed-rate sampling or sensor synchronisation.')
+  if(t.repeat==='timer'||['system','signal','researcher'].includes(t.trigger))messages.add('The file does not schedule prompts or detect events. Run these steps separately.')
+  if(t.transform.length||t.measure==='derive')messages.add('Check the analysis plan separately. Only explicit word-to-class mappings are applied here.')
+  if(t.orientation==='vertical'||t.labelStyle==='radial'||['picture','personal','wheel'].includes(t.anchorStyle)||t.layout==='embedded'||t.playback.length||t.present==='again')messages.add('Check the preview layout and playback. Custom layouts, playback limits, repeated exposures and synchronisation are not enforced.')
+ }
+ return [...messages].map(m=>'<li>'+esc(m)+'</li>').join('')
+}
+function exportDialog(){
+ normalizeAll()
+ if(!completed())return showDialog('Export code','<p>Complete the highlighted decisions in the design brief before you export.</p>'+button('brief','View design brief','primary'))
+ const limits=exportLimits(study.tasks)
+ const inputs=study.tasks.map((t,i)=>allowsMedia(t)?Array.from({length:isPair(t)?2:1},(_,j)=>'<label>Task '+(i+1)+(isPair(t)?' · '+esc(j?t.right:t.left):'')+'<input type="file" data-asset="'+i+'" data-item="'+j+'" accept="image/png,image/jpeg,image/webp,image/gif,audio/*,video/*"></label>').join(''):'').join('')
+ showDialog('Export code','<div class="exportPanel"><p>Download the participant interface as one editable HTML file with CSS and JavaScript. Open it in a browser, even offline.</p>'+
+ '<div class="exportFile"><div><strong>participant.html</strong><small>'+study.tasks.length+' '+(study.tasks.length===1?'task':'tasks')+' · No installation required</small></div>'+button('exportHTML','Download HTML','primary')+'</div>'+
+ '<p role="status" id="exportStatus"></p><p>At the end of each session, save responses as JSON or CSV. Nothing is sent automatically. Closing the tab clears unsaved responses.</p>'+
+ '<p class="note">The file includes prompts, response options, cues and active analysis rules. Your private design notes, test answers and preview media stay out. Check the file before sharing it.</p>'+
+ (inputs?'<details><summary>Include study media (optional)</summary><p>Choose an image, audio or video for each task. Anyone with the HTML can extract these files. Only include material you can share. Maximum 20 MB in total.</p>'+inputs+'</details>':'<p class="note">Present the stimulus separately. This design does not show media during the response.</p>')+
+ '<h3>Before you run a study</h3><p>Test the browser controls and the saved record. Arrange consent, access and file transfer separately.</p>'+(limits?'<ul>'+limits+'</ul>':'')+
+ '<details><summary>How to use the exported interface</summary>'+quickStart()+'</details>'+
+ '<details><summary>How to cite Affect Studio</summary>'+citationPanel()+'</details><p class="note">If you use the platform or its exported code in research, please cite Affect Studio.</p></div>')
+}
+function participantTask(t,i){
+ // Allowlist only values the participant controls or record need. Drop dormant input.
+ const keys='ctx exposure goal measure criterion tie time replayTarget unit trigger repeat anchor cue expression mode intensity account referent must representation labelStyle scale initial intScale origin moves playback order present feedback revision overwrite ratingHistory retention transform visuals visualRole'.split(' ')
+ const r=Object.fromEntries(keys.map(k=>[k,t[k]]))
+ for(const k of t.visuals){r[k+'Axis']=t[k+'Axis'];r[k+'Order']=t[k+'Order']}
+ return {...r,name:'Task '+(i+1),prompt:promptFor(t),other:t.ctx==='other'?t.other:'',
+  qualities:has(t,'custom')?t.qualities:'',anchors:numeric(t)?t.anchors:'',
+  parts:t.unit==='parts'?t.parts:'',source:t.unit==='linked'?t.source:'',duration:t.unit==='window'?t.duration:'',
+  left:isPair(t)?t.left:'',right:isPair(t)?t.right:'',
+  cueText:t.cue==='none'?'':t.cueText,labelHelp:t.cue==='vocab'?t.labelHelp:'',
+  help:t.anchorStyle==='none'?'':t.help,unlimited:t.account==='speech'?t.unlimited:'',
+  lexicon:has(t,'profile')||customLabel(t)&&t.mode!=='free'?t.lexicon:'',
+  labelTiming:suggests(t)?t.labelTiming:'off',labelSuggestion:suggests(t)?t.labelSuggestion:'',
+  rule:t.transform.length||t.measure==='derive'?t.rule:''}
+}
+function participantHTML(assets=[]){
+ if(!completed())throw Error('Complete the study before exporting.')
+ // Only the shared runtime is included. No editor, study library or previous session.
+ const start='\n// Begin shared participant controls\n',end='\n// End shared participant controls\n'
+ const at=studioSource.indexOf(start),stop=studioSource.indexOf(end,at)
+ if(at<0||stop<0)throw Error('Participant controls unavailable. Reopen Affect Studio to try again.')
+ const runtime=studioSource.slice(at+start.length,stop)
+ const safeJSON=value=>JSON.stringify(value,null,2).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')
+ const values={STUDIO_VERSION,standalone:true,study:{tasks:study.tasks.map(participantTask)},mediaAssets:assets,stimuli,timing,units,ends,labelTimings,visualChannels}
+ const helpers={$,esc,list,has,isTrace,numeric,isPair,isMark,customLabel,express,isGrid,ax,nameOf,cueText,supportsSuggestion,suggests,canReviewRatings,keepsRatingHistory}
+ const js=['"use strict";',...Object.entries(values).map(([k,v])=>'const '+k+' = '+safeJSON(v)+';'),
+ ...Object.entries(helpers).map(([k,f])=>'const '+k+' = '+f.toString()+';'),
+ 'const modal=$("#modal");','function promptFor(t){return t.prompt}',
+ dimensions,allowsMedia,visualAxes,visualChoices,visualMapping,visualArt,visualLive,visualRamp,visualBand,saveAs,runtime,
+ standaloneSession.toString().slice(standaloneSession.toString().indexOf('{')+1,-1)].join('\n')
+ const css=document.querySelector('style').textContent.split('/* Researcher tools */')[0]
+ return ['<!doctype html>',citationComment(),'<html lang="en"><head><meta charset="utf-8">',
+ '<meta name="viewport" content="width=device-width, initial-scale=1">',
+ '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; media-src data: blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">',
+ '<title>Self-report</title><style>',css,
+ 'body{background:#f6f5fb;padding:clamp(12px,4vw,48px) 12px;min-height:100vh}main#modal{padding:clamp(20px,5vw,44px);max-width:720px;margin:auto;background:white;border-radius:22px;border:1px solid var(--line);overflow-wrap:anywhere}#modal h1{font-size:1.55rem}#modal p{margin:14px 0}#modal .pv p{margin:8px 0}#modal .actions{flex-wrap:wrap}#modal .exports{margin-block:20px}#modal .media>*{max-width:100%;display:block}#modal .media img,#modal .media video{max-height:50vh;margin:auto}#modal .pv .prompt{font-size:1.5rem}#modal .pv .kicker{margin:0 0 12px}#modal .taskline{flex-wrap:wrap}#modal .taskline h3{margin:0}#modal .record{overflow-wrap:anywhere}#modal .media audio{width:100%}#modal .lead{font-size:1.08rem}#modalTitle:focus{outline:none}',
+ '</style></he'+'ad><bo'+'dy><main id="modal" aria-labelledby="modalTitle"><noscript>Enable JavaScript to open this task.</noscript></main>',
+ '<scr'+'ipt>',js,'</scr'+'ipt></bo'+'dy></html>'].join('\n')
+}
+async function downloadParticipant(){
+ const status=$('#exportStatus'),trigger=$('[data-act="exportHTML"]'),assets=[]
+ trigger.disabled=true
+ try{
+  let total=0
+  for(const input of modal.querySelectorAll('input[data-asset]')){
+   const file=input.files[0]
+   if(!file)continue
+   const tag=({image:'img',audio:'audio',video:'video'})[file.type.split('/')[0]]
+   if(!tag||!(/^(image\/(png|jpeg|webp|gif)|(audio|video)\/[a-z0-9.+-]+)$/i.test(file.type)))throw Error('Choose a PNG, JPEG, GIF, WebP, audio or video file.')
+   if((total+=file.size)>20000000)throw Error('Use smaller files or present the media separately. The total limit is 20 MB.')
+   status.textContent='Preparing media…'
+   const url=await new Promise((resolve,reject)=>{
+    const reader=new FileReader()
+    reader.onload=()=>resolve(reader.result)
+    reader.onerror=()=>reject(Error('Could not read the file. Try another one.'))
+    reader.readAsDataURL(file)
+   })
+   const {asset,item}=input.dataset
+   ;(assets[+asset]??=[])[+item]={tag,url}
+  }
+  if(!status.isConnected||!modal.open)return
+  saveAs('participant.html',participantHTML(assets),'text/html')
+  status.textContent='Download requested. Open participant.html in your browser to test it.'
+ }catch(err){status.textContent=err.message}
+ finally{trigger.disabled=false}
+}
+
+function standaloneSession(){
+// Standalone session. No requests, cookies or persistent browser storage.
+function sessionData(){
+ return {schema:'affect-studio/1',version:STUDIO_VERSION,responses:demo.log,history:demo.history}
+}
+function sessionCSV(data){
+ // The two JSON columns keep nested fields and the original text intact.
+ const columns=['task','report','reference','status','phase','unit','submitted','valence','arousal','dominance','labels','intensity','account','comment','suggested_label','label_decision','final_label','record_json','history_json']
+ const cell=v=>{
+  if(v==null)return '""'
+  let s=String(v)
+  if(typeof v==='string'&&/^[\s\u0000-\u001f]*[=+@\-＝＋＠－]/u.test(s))s="'"+s
+  return '"'+s.replace(/"/g,'""')+'"'
+ }
+ const lines=data.responses.map(r=>{
+  const rating=name=>r.ratings?.find(a=>a.name===name)?.value
+  const older=data.history.filter(h=>h.task===r.task&&h.report===r.report)
+  return [r.task,r.report,r.reference,r.status,r.phase,r.unit,r.submitted,rating('Valence'),rating('Arousal'),rating('Dominance'),JSON.stringify(r.labels),r.intensity,r.account?.value,r.comment,r.suggestedLabel,r.labelDecision,r.finalLabel,JSON.stringify(r),JSON.stringify(older)].map(cell).join(',')
+ })
+ return '\ufeff'+[columns.join(','),...lines].join('\r\n')+'\r\n'
+}
+function sessionWelcome(){
+ clearDemo()
+ const count=study.tasks.length
+ showDialog('Before you start','<p class="lead">You will complete '+count+' '+(count===1?'task':'tasks')+' about your own experience.</p>'+
+ '<p>Your answers stay in this tab. At the end you can save a copy on this device. Nothing is sent automatically.</p>'+
+ '<p>Closing or reloading this page clears the session. Follow the study team’s instructions about saving your file.</p>'+
+ (study.tasks.some(t=>t.retention!=='raw')?'<p class="note">Some responses include the time you submit them.</p>':'')+
+ (study.tasks.some(t=>keepsRatingHistory(t)||['edit','delete'].includes(t.revision)&&t.overwrite==='retain')?'<p class="note">Some tasks keep earlier versions when you revise an answer. Skipping or deleting a report removes all earlier answers for that report from this session.</p>':'')+
+ '<div class="actions">'+pb('begin','Start','primary')+'</div>')
+}
+function sessionEnd(){
+ const editable=demo.log.map((r,j)=>{
+  let t=study.tasks[r.task-1]
+  if(isMark(t)||!['edit','delete'].includes(t.revision))return ''
+  return '<section class="taskline"><h3>Task '+r.task+' · '+esc(r.reference||'Response '+r.report)+'</h3><div class="row">'+pb('amend','Re-enter response','outline','data-idx="'+j+'"')+(t.revision==='delete'?pb('discard','Delete response','text','data-idx="'+j+'"'):'')+'</div></section>'
+ }).join('')
+ showDialog('End of session','<p class="lead">'+demo.log.length+' '+(demo.log.length===1?'response':'responses')+' in this tab. Nothing has been sent.</p>'+editable+
+ '<p>Save your file before you close this tab. Choose JSON for the complete record or CSV for a spreadsheet.</p>'+
+ '<div class="row exports">'+pb('saveJSON','Download JSON','primary')+pb('saveCSV','Download CSV','outline')+'</div>'+
+ '<p class="note" role="status" id="downloadStatus"></p><div class="actions">'+pb('resetSession','Clear session','text')+'</div>')
+}
+function sessionMedia(t){
+ const assets=mediaAssets[demo.j]||[]
+ return assets.map((m,i)=>{
+  if(!m)return ''
+  let label=isPair(t)?[t.left,t.right][i]:'Study material'
+  return '<div class="media"><strong>'+esc(label)+'</strong>'+(m.tag==='img'?'<img alt="'+esc(label)+'"':'<'+m.tag+' controls preload="metadata"')+' id="asset'+i+'" src="'+esc(m.url)+'">'+(m.tag==='img'?'':'</'+m.tag+'>')+'</div>'
+ }).join('')
+}
+function showDialog(title,body){
+ modal.innerHTML='<h1 id="modalTitle" tabindex="-1">'+esc(title)+'</h1>'+body
+ $('#modalTitle')?.focus?.({preventScroll:true})
+ window.scrollTo?.(0,0)
+}
+modal.addEventListener('click',e=>{
+ const action=e.target.closest('[data-pv]')?.dataset.pv
+ if(action==='begin')return startPreview()
+ if(!demo)return
+ if(action==='resetSession'||action==='exit'){
+  if(window.confirm('Clear every response in this tab? Unsaved answers will be lost. Files you downloaded will stay on this device.'))sessionWelcome()
+  return
+ }
+ if(action==='saveJSON'||action==='saveCSV'){
+  const data=sessionData(),csv=action==='saveCSV'
+  // INTEGRATION POINT — data contains the requested session snapshot.
+  saveAs('responses.'+(csv?'csv':'json'),csv?sessionCSV(data):JSON.stringify(data,null,2),csv?'text/csv':'application/json')
+  $('#downloadStatus').textContent='Download requested. Check that the file is saved before clearing the session.'
+ }
+})
+sessionWelcome()
+}
+
 function studyExport(){
  normalizeAll()
  // Preserve the original v2 format for tasks without a suggestion.
@@ -1034,7 +1323,7 @@ function studyExport(){
 }
 function report(){let data=studyExport();return [study.title||'Affect Studio','Design brief · '+(completed()?'All tasks configured':'Draft'),rowNow()?'Case '+rowNow().id+' · '+rowNow().url+'\n'+rowNow().limit:'',...data.brief.map((s,i)=>['Task '+(i+1)+' · '+s.task,'“'+s.prompt+'”',...s.decisions.map(f=>[f.decision,f.question,...f.answers.map(([k,v])=>k+' — '+v)].join('\n'))].join('\n\n')),'Ask what the interface helped people notice and what they could not express. Inspect original responses before interpreting derived labels.'].filter(Boolean).join('\n\n')}
 function files(){
- showDialog('Your study','<label for="studytitle">Study title</label><input id="studytitle" type="text" maxlength="160" placeholder="Untitled study" value="'+esc(study.title)+'"><p>Save an editable design file or a text brief. Neither includes test responses or local media. Reloading clears your session.</p><div class="row">'+button('json','Save editable study','primary')+button('txt','Save text brief','outline')+'</div><h3>Continue a saved design</h3><p>Open an Affect Studio 2 JSON file. This replaces your current draft.</p>'+button('open','Open study','outline')+'<p id="loadFeedback" class="error" role="alert"></p>')
+ showDialog('Your study','<label for="studytitle">Study title</label><input id="studytitle" type="text" maxlength="160" placeholder="Untitled study" value="'+esc(study.title)+'"><p>Save an editable design file or a text brief. Neither includes test responses or local media. Reloading clears your session.</p><div class="row">'+button('json','Save editable study','primary')+button('txt','Save text brief','outline')+'</div><h3>Participant interface</h3><div class="row studyLinks">'+button('showExport','Export code','outline')+button('howTo','How to use it')+button('cite','How to cite Affect Studio')+'</div><h3>Continue a saved design</h3><p>Open an Affect Studio 2 JSON file. This replaces your current draft.</p>'+button('open','Open study','outline')+'<p id="loadFeedback" class="error" role="alert"></p>')
 }
 function parseStudy(payload){
  if(payload.application!=='Affect Studio'||payload.version!==2||!Array.isArray(payload.study?.tasks)||!payload.study.tasks.length)throw Error('Use an Affect Studio 2 study file.')
@@ -1084,6 +1373,13 @@ document.addEventListener('click',e=>{
  case 'close':modal.close();break
  case 'about':showDialog('The framework',$('#intro').innerHTML);break
  case 'files':files();break
+ case 'cite':citationDialog();break
+ case 'copyCitation':citationCopy();break
+ case 'bibtex':citationBib();break
+ case 'showExport':exportDialog();break
+ case 'exportHTML':downloadParticipant();break
+ case 'howTo':guideDialog();break
+ case 'guideFile':saveAs('Affect-Studio-Quick-Guide.txt',guideText());break
  case 'json':saveAs('Affect-Studio-study.json',JSON.stringify(studyExport(),null,2),'application/json');break
  case 'accessNotes':saveAs('Affect-Studio-accessibility-task-'+(ix+1)+'.txt',accessText(study.tasks[ix],ix));break
  case 'txt':saveAs('Affect-Studio-brief.txt',report());break
@@ -1130,6 +1426,7 @@ draw(false)
 
 ;
 "use strict";
+// Begin shared participant controls
 let demo=null,answer=null,mediaURLs=[],intervalId,lastPreviewControl=null
 const pb=(act,label,cls='outline',attrs='')=>'<button type="button" class="'+cls+'" data-pv="'+act+'" '+attrs+'>'+label+'</button>'
 function clearDemo(){clearInterval(intervalId);mediaURLs.forEach(u=>URL.revokeObjectURL(u));mediaURLs=[];demo=null;answer=null;lastPreviewControl=null}
@@ -1203,7 +1500,7 @@ function labelsPanel(t){
  let title={dominant:'Choose the strongest feeling',single:'Choose one word',several:'Choose all that fit',free:'Name the feeling',second:'Choose another feeling, if any'}[t.mode]
  markup+='<h3 id="wordPrompt">'+title+'</h3>'
  if(t.mode!=='free')markup+='<div role="group" aria-labelledby="wordPrompt" class="'+(t.labelStyle==='list'?'wordlist':'row')+'">'+items.map((w,i)=>pb('tag',esc(w),'pill','aria-pressed="false" data-idx="'+i+'"')).join('')+'</div>'
- if(t.mode==='free'||t.expression.includes('own'))markup+='<label class="label" for="otherWord">Your own term'+(t.mode==='free'?'':' (optional)')+'</label><input id="otherWord" type="text" maxlength="160" aria-describedby="wordPrompt">'
+ if(t.mode==='free'||t.expression.includes('own'))markup+='<label class="label" for="otherWord">Your own term'+(t.mode==='free'?'':' (optional)')+'</label><input id="otherWord" spellcheck="false" autocomplete="off" type="text" maxlength="160" aria-describedby="wordPrompt">'
  if(t.intensity==='yes')markup+=intensity(t,'strength',t.mode==='several'?'Overall intensity of the selection':'Intensity')
  }
  if(has(t,'profile'))markup+=(t.goal.length>1?'<h3>Emotion intensities</h3>':'')+items.map((n,j)=>intensity(t,'p'+j,n)).join('')
@@ -1213,7 +1510,7 @@ function accountPanel(t){
  if(!has(t,'account'))return ''
  const cap={feeling:'Describe your feeling',reason:'Explain why you felt this way',item:'What did the item convey?',context:'Describe any outside influences'}[t.referent]
  const optional=t.must==='no'&&t.goal.length>1
- return '<h3 id="accountPrompt">'+cap+(optional?' (optional)':'')+'</h3>'+(t.account==='sketch'?'<canvas id="canvas" width="840" height="420" aria-label="Draw or describe your feeling below"></canvas>'+pb('erase','Clear drawing','text'):'')+(t.account==='speech'?'<p class="note">Speech rehearsal · Type a sample transcript. No microphone is used. '+esc(t.unlimited)+'</p>':'')+'<label for="account">'+({word:'One word',sketch:'Caption or text alternative',text:'Your words',speech:'Sample transcript'})[t.account]+'</label><textarea rows="2" id="account" maxlength="2000" aria-describedby="accountPrompt"></textarea>'
+ return '<h3 id="accountPrompt">'+cap+(optional?' (optional)':'')+'</h3>'+(t.account==='sketch'?'<canvas id="canvas" width="840" height="420" aria-label="Draw or describe your feeling below"></canvas>'+pb('erase','Clear drawing','text'):'')+(t.account==='speech'?'<p class="note">Type a transcript. No microphone is used. '+esc(t.unlimited)+'</p>':'')+'<label for="account">'+({word:'One word',sketch:'Caption or text alternative',text:'Your words',speech:'Sample transcript'})[t.account]+'</label><textarea rows="2" id="account" spellcheck="false" autocomplete="off" maxlength="2000" aria-describedby="accountPrompt"></textarea>'
 }
 function pairPanel(t){
  let options=[t.left,t.right,...(t.tie==='force'?[]:['Both equally']),...(t.tie==='unsure'?['I’m not sure']:[])]
@@ -1226,15 +1523,16 @@ function references(t){
 }
 function numBox(k,label,v=''){return '<label>'+label+'<input type="number" step="any" min="0" id="'+k+'" value="'+v+'"></label>'}
 function timePanel(t){
- let panel='',last=demo.log.filter(o=>o.task===demo.j+1).at(-1)
- if(['segment','window','frame'].includes(t.unit))panel+='<div class="times">'+numBox('from',t.unit==='frame'?'Moment in seconds':'Start in seconds',last?.end??0)+(t.unit==='segment'?numBox('to','End in seconds'):'')+'</div>'+(t.unit==='window'?'<p class="note">Window duration · '+esc(t.duration)+' seconds</p>':'')
- if(t.unit==='frame'&&t.moves.includes('region'))panel+='<div class="times">'+numBox('regionX','Region centre X (%)',50)+numBox('regionY','Region centre Y (%)',50)+'</div>'
- if(['round','one','moment','post'].includes(t.unit))panel+='<label for="item">'+({post:'Post reference',round:'Round or session',one:'Item reference',moment:'Moment'}[t.unit])+' (optional)</label><input id="item" type="text" maxlength="100" value="'+esc(units[t.unit]+' '+(demo.n+1))+'">'
- if(t.playback.includes('passage'))panel+='<div class="times">'+numBox('passStart','Passage start (s)',0)+numBox('passEnd','End (s), optional')+'</div>'
+ let panel=''
+ if(['segment','window','frame'].includes(t.unit))panel+='<div class="times">'+numBox('from',t.unit==='frame'?'Moment in seconds':'Start in seconds')+(t.unit==='segment'?numBox('to','End in seconds'):'')+'</div>'+(t.unit==='window'?'<p class="note">Window duration · '+esc(t.duration)+' seconds</p>':'')
+ if(t.unit==='frame'&&t.moves.includes('region'))panel+='<div class="times">'+numBox('regionX','Region centre X (%)')+numBox('regionY','Region centre Y (%)')+'</div>'
+ if(['round','one','moment','post'].includes(t.unit))panel+='<label for="item">'+({post:'Post reference',round:'Round or session',one:'Item reference',moment:'Moment'}[t.unit])+' (optional)</label><input id="item" type="text" maxlength="100" autocomplete="off">'
+ if(t.playback.includes('passage'))panel+='<div class="times">'+numBox('passStart','Passage start (s)')+numBox('passEnd','End (s), optional')+'</div>'
  return panel
 }
 function mediaPanel(t){
- if(t.time==='before'||t.time==='spontaneous')return ''
+ if(!allowsMedia(t))return ''
+ if(standalone)return sessionMedia(t)
  return '<details class="media" '+(demo.med.length?'open':'')+'><summary>Try with local media (optional)</summary><p class="note">Use your own audio, image or video, or rehearse with the prompt alone. Media stays on this device. Player controls are for testing and do not enforce the study protocol.</p>'+Array.from({length:isPair(t)?2:1},(_,i)=>'<label>'+(isPair(t)?esc([t.left,t.right][i]):'Local stimulus')+'<input type="file" data-media="'+i+'" accept="image/*,video/*,audio/*"></label><div id="media'+i+'"></div>').join('')+'</details>'
 }
 function attachMedia(i,file){
@@ -1248,7 +1546,7 @@ const cueWords=t=>t.labelHelp.trim()||'Relieved, restless, curious'
 function cuePanel(t){
  let help=esc(cueText(t))
  if(t.cue==='vocab'||t.cue==='mapping')return '<details id="aid"><summary>'+(t.cue==='vocab'?'Help me find a word':'Explain this scale')+'</summary><p>'+help+' '+esc(t.cue==='vocab'?cueWords(t):t.help||'Read both endpoints before choosing.')+'</p></details>'
- return help&&t.cue!=='practice'?'<div class="callout">'+help+'</div>':''
+ return help&&(t.cue!=='practice'||(answer.practice&&t.cueText.trim()))?'<div class="callout">'+help+'</div>':''
 }
 function revealWord(when){
  const t=nowTask()
@@ -1283,21 +1581,21 @@ function previewTask(){
  let stream=isTrace(t)||isMark(t),meta=timing[t.time]+' · '+units[t.unit]
  let opt={unsure:'I’m unsure',skip:'Prefer not to answer',none:'I felt no emotion',recall:'I can’t recall'}
  let bottom=t.expression.filter(k=>opt[k]).map(k=>pb('omit',opt[k],'text','data-val="'+k+'"')).join('')+(t.mode==='second'?pb('omit','No second feeling','text','data-val="second"'):'')
- let body='<div class="pv"><p class="kicker" id="previewTaskName">Task '+(demo.j+1)+' of '+study.tasks.length+' / '+esc(nameOf(t))+'</p><p class="note">'+esc(meta)+'</p>'+
+ let body='<div class="pv"><p class="kicker" id="previewTaskName">Task '+(demo.j+1)+' of '+study.tasks.length+(standalone?'':' / '+esc(nameOf(t)))+'</p><p class="note">'+esc(meta)+'</p>'+
  (practice?'<div class="callout" id="practiceNote">Practice only. Try the controls, then start the task. This response will be discarded.</div>':'')+
  (answer.current?'<span class="badge" id="currentPassage">'+esc(answer.current)+' · '+(demo.n+1)+' of '+refs.length+'</span>':'')+
  '<h3 class="prompt" id="previewPrompt" tabindex="-1" aria-labelledby="previewTaskName '+(answer.current?'currentPassage ':'')+'previewPrompt"'+(practice?' aria-describedby="practiceNote"':'')+'>'+esc(promptFor(t))+'</h3>'+mediaPanel(t)+timePanel(t)+cuePanel(t)+
  (t.help&&t.cue!=='mapping'?'<p class="note">'+esc(t.help)+'</p>':'')+
- (stream?'<div class="livebar flex"><span id="tick">Ready</span>'+pb('run',isTrace(t)?'Start trace':'Start clock','primary')+'</div><p class="note">Rehearsal records changes in milliseconds. Use a playing media timeline when available, otherwise the demo clock runs from start. This is not calibrated data acquisition.</p>':'')+
+ (stream?'<div class="livebar flex"><span id="tick">Ready</span>'+pb('run',isTrace(t)?'Start trace':'Start clock','primary')+'</div><p class="note">Start the clock before responding and stop it when you finish. The timer uses elapsed time or the media timeline.</p>':'')+
  (isMark(t)?pb('stamp','Mark this moment','primary')+'<div id="marks" class="note"></div>':'')+
  (suggests(t)&&!practice&&t.labelTiming!=='after'?'<div id="suggestionNotice" role="status" class="callout"></div>':'')+
  (isPair(t)?pairPanel(t):'')+'<div id="measures">'+fields+'</div>'+
- (t.expression.includes('note')?'<label class="label" for="comment">Your words (optional)</label><textarea id="comment" rows="2"></textarea>':'')+
+ (t.expression.includes('note')?'<label class="label" for="comment">Your words (optional)</label><textarea id="comment" spellcheck="false" autocomplete="off" rows="2"></textarea>':'')+
  (t.expression.includes('sure')?'<h3 id="confidencePrompt">Are you sure?</h3><div class="row" role="group" aria-labelledby="confidencePrompt">'+pb('sure','Yes','pill','data-val="Yes" aria-pressed="false"')+pb('sure','No','pill','data-val="No" aria-pressed="false"')+'</div>':'')+
- (!practice&&keepsRatingHistory(t)?'<p class="note">This preview keeps each set of ratings you review. If you skip this report, no ratings are kept.</p>':'')+
+ (!practice&&keepsRatingHistory(t)?'<p class="note">This task keeps each set of ratings you review. If you skip this report, no ratings are kept.</p>':'')+
  (practice?'':'<div class="row actionMore">'+bottom+'</div>')+
- '<div class="error" id="fail" role="alert"></div><div class="actions">'+pb('exit','Exit preview','text')+(practice?pb('ready','Start task','primary'):pb('answer',t.feedback==='review'?'Review answer':suggests(t)?'Confirm first response':'Submit answer','primary'))+'</div></div><div id="reviewpane" hidden></div>'
- showDialog('Participant preview',body)
+ '<div class="error" id="fail" role="alert"></div><div class="actions">'+pb('exit',standalone?'Clear session':'Exit preview','text')+(practice?pb('ready','Start task','primary'):pb('answer',t.feedback==='review'?'Review answer':suggests(t)?'Confirm first response':'Submit answer','primary'))+'</div></div><div id="reviewpane" hidden></div>'
+ showDialog(standalone?(practice?'Practice':'Your experience'):'Participant preview',body)
  revealWord('before')
  if(t.labelTiming==='during')$('#measures').addEventListener('input',()=>revealWord('during'))
  demo.med.forEach((f,i)=>{if(f)attachMedia(i,f)})
@@ -1319,8 +1617,8 @@ function stamp(){
 function streamChange(t){if(!isTrace(t)||!answer.start||answer.stop)return
  let vec=dimensions(t).map((_,i)=>answer.vals['d'+i]??null)
  if(vec.some(x=>x===null))return
- if(answer.trace.length>=20000){statusError('Rehearsal limit reached. Stop the trace to continue.');return}
  if(answer.trace.length&&answer.trace.at(-1).slice(1).every((v,i)=>v===vec[i]))return
+ if(answer.trace.length>=20000){answer.traceTruncated=true;statusError('The trace contains 20,000 changes. Further changes cannot be saved. Stop the trace to continue.');return}
  answer.trace.push([stamp(),...vec])}
 function recordPoint(key,v){
  revealWord('during')
@@ -1362,48 +1660,53 @@ function wire(t){
 
 function makeAnswer(t,s,field){
  let r={task:demo.j+1,report:demo.n+1,name:nameOf(t),perspective:'own feeling',phase:timing[t.time],unit:units[t.unit],status:s||'answered'}
+ r.context=t.ctx==='other'?t.other:stimuli[t.ctx]
  if(t.time==='replay')r.target=t.replayTarget==='past'?'Remembered experience':'Current reaction to replay'
  if(answer.current)r.reference=answer.current
- if(['round','one','moment','post'].includes(t.unit)&&field('item'))r.reference=field('item')
- if(t.retention!=='raw')r.submitted=new Date().toISOString()
- if(t.retention==='detail'){r.question=promptFor(t);r.aidOpened=answer.opened}
- if(t.cue==='vocab'&&answer.opened)r.wordsShownOnRequest=cueWords(t)
+ if(t.retention==='detail'){
+  r.question=promptFor(t)
+  if(t.cue==='vocab'||t.cue==='mapping')r.aidOpened=answer.opened
+  if(t.cue==='vocab'&&answer.opened)r.wordsShownOnRequest=cueWords(t)
+  r.localMediaSelected=Array.from({length:isPair(t)?2:1},(_,i)=>!!((standalone?mediaAssets[demo.j]?.[i]:demo.med[i])&&$('#asset'+i)))
+ }
  if(s&&answer.wordShown)Object.assign(r,{suggestedLabel:answer.wordShown,labelTiming:t.labelTiming,labelDecision:'not asked',finalLabel:null})
+ // Keep fixed task references on omissions, never copy a partially completed response.
+ if(s)return r
+ if(['round','one','moment','post'].includes(t.unit)&&field('item'))r.reference=field('item')
  const readN=(k)=>{let v=field(k);if(v===''||!Number.isFinite(+v)||+v<0)throw Error('Provide valid times or coordinates.');return +v}
- if(['segment','window','frame'].includes(t.unit)){r.start=readN('from');r.selectedBy=t.trigger;r.timeUnit='seconds'
+ if(['segment','window','frame'].includes(t.unit)){r.start=readN('from');r.plannedTrigger=t.trigger;r.timeUnit='seconds'
  if(t.unit==='segment'){r.end=readN('to');if(r.end<=r.start)throw Error('The end must follow the start.')}
  if(t.unit==='window')r.end=r.start+Number(t.duration)
  if(t.unit==='frame'&&t.moves.includes('region')){r.region=[readN('regionX'),readN('regionY')];if(r.region.some(v=>v>100))throw Error('Region positions must be between 0 and 100.')}
  }
- if(s)return r
  if(t.playback.includes('passage')){r.passageStart=readN('passStart');if(field('passEnd')){r.passageEnd=readN('passEnd');if(r.passageEnd<=r.passageStart)throw Error('Check passage boundaries.')}}
  if(isPair(t)){if(answer.pair===null)throw Error('Choose a response to the comparison.');r.pair=[t.left,t.right];r.choice=[t.left,t.right,'Tie','Uncertain'][answer.pair];r.criterion=t.criterion}
  if(isTrace(t)||isMark(t)){
  if(!answer.stop)throw Error('Start and stop the recording first.')
- r.clock=answer.useMedia?'Media in milliseconds':'Demo in milliseconds'
+ r.clock=answer.useMedia?'Media in milliseconds':'Elapsed time in milliseconds'
  if(isMark(t)){r.marks=answer.marks.slice();if(!r.marks.length)throw Error('Record a moment before continuing.')}
- if(isTrace(t)){if(!answer.trace.length)throw Error('Record a value for each dimension.');r.traceColumns=['Time (ms)',...dimensions(t)];r.changes=answer.trace.slice();r.traceEnd=answer.stop}
+ if(isTrace(t)){if(!answer.trace.length)throw Error('Record a value for each dimension.');r.traceColumns=['Time (ms)',...dimensions(t)];r.changes=answer.trace.slice();r.traceEnd=answer.stop;if(answer.traceTruncated)r.traceTruncated=true}
  }
  const value=k=>{if(answer.vals[k]===undefined)throw Error('Choose each rating. If you mean the initial value, select it explicitly.');return answer.vals[k]}
  if(numeric(t)){r.ratings=ax(t).map(([name,l,h],i)=>({name,value:value('d'+i),range:band(t,name).slice(0,2),anchors:[l,h]}))}
  if(customLabel(t)){
  let words=answer.tags.map(i=>list(t.lexicon)[i]);if((t.mode==='free'||t.expression.includes('own'))&&field('otherWord'))words=t.mode==='several'?[...words,field('otherWord')]:[field('otherWord')]
  if(!words.length)throw Error('Choose a word or use an available alternative.')
- r.labels=words;if(t.intensity==='yes')r.intensity=value('strength')
+ r.labels=words;if(t.intensity==='yes'){r.intensity=value('strength');r.intensityRange=t.intScale;r.minimumMeaning=t.origin}
  if(t.transform.includes('classes')){
  let rules=t.rule.split(/[\n;,]+/).map(x=>x.split('=').map(y=>y.trim())).filter(arr=>arr.length===2&&arr.every(Boolean))
- r.derivedClasses=words.map(x=>rules.find(v=>v[0].toLowerCase()===x.toLowerCase())?.[1]||'Mapping unspecified')}
+ r.derivedClasses=words.map(x=>rules.find(v=>v[0].toLowerCase()===x.trim().toLowerCase())?.[1]||'Mapping unspecified')}
  }
  if(has(t,'profile')){r.emotionIntensities=list(t.lexicon).map((w,j)=>[w,value('p'+j)]);r.intensityRange=t.intScale;r.minimumMeaning=t.origin}
  if(has(t,'account')){
  let a=field('account')
  if(!a&&!answer.ink&&(t.must==='yes'||t.goal.length===1))throw Error('Add your response before continuing.')
- if(a&&t.account==='word'&&a.split(/\s+/).length>1)throw Error('Enter one word.')
+ if(a&&t.account==='word'&&a.trim().split(/\s+/).length>1)throw Error('Enter one word.')
  if(a)r.account={form:t.account==='speech'?'Sample transcript':t.account,about:t.referent,value:a}
  if(answer.ink)r.image=$('#canvas').toDataURL()
  }
  if(t.expression.includes('sure')){if(!answer.confidence)throw Error('Answer the separate confidence question.');r.sure=answer.confidence}
- if(field('comment'))r.comment=field('comment')
+ if(t.expression.includes('note')&&field('comment'))r.comment=field('comment')
  if(t.transform.length||t.measure==='derive')r.plannedAnalysis={steps:[...(t.measure==='derive'?['Derived valence and arousal']:[]),...t.transform],rule:t.rule||'Unspecified. No score calculated.'}
  return r
 }
@@ -1438,9 +1741,19 @@ function nextDemo(){
  if(demo.editing){demo.editing=false;demo.j=demo.backTo[0];demo.n=demo.backTo[1];delete demo.backTo;return showEnd()}
  let refs=references(nowTask())
  if(demo.n+1<refs.length){demo.n++;previewTask();return}
+ mediaURLs.forEach(u=>URL.revokeObjectURL(u));mediaURLs=[];demo.med=[]
  demo.j++;demo.n=0
  if(demo.j>=study.tasks.length)return showEnd()
  previewTask()
+}
+function responseReview(r){
+ const lines=[reviewSummary(r),r.account?.value,r.comment]
+ if(r.start!=null)lines.push('Seconds · '+r.start+(r.end!=null?' to '+r.end:''))
+ if(r.region)lines.push('Region · '+r.region.join('%, ')+'%')
+ if(r.passageStart!=null)lines.push('Passage (seconds) · '+r.passageStart+(r.passageEnd!=null?' to '+r.passageEnd:''))
+ if(r.marks)lines.push('Marked moments (ms) · '+r.marks.join(', '))
+ if(r.changes)lines.push(r.changes.length+' changes · '+r.traceEnd+' ms')
+ return '<div class="record">'+lines.filter(Boolean).map(esc).join('\n')+(r.image?'<img alt="Your drawing" src="'+r.image+'">':'')+'</div>'
 }
 function reviewSummary(r){
  const values=[r.reference,r.status!=='answered'?r.status:'',r.choice,r.labels?.join(', ')]
@@ -1453,13 +1766,22 @@ function reviewSummary(r){
 function submitAnswer(s){
  let t=nowTask()
  let r
- try{r=makeAnswer(t,s,k=>$('#'+k)?.value.trim()||'')}catch(e){return statusError(e.message)}
+ try{r=makeAnswer(t,s,k=>{
+  const raw=$('#'+k)?.value||''
+  if(!raw.trim())return ''
+  return ['account','comment','otherWord'].includes(k)?raw:raw.trim()
+ })}catch(e){return statusError(e.message)}
  recordReview(t,r)
  answer.pending=r
  if(t.feedback!=='review')return confirmInitial()
  let stage=$('#reviewpane');stage.hidden=false;$('.pv').hidden=true
  const summary=reviewSummary(r)
- stage.innerHTML='<h3 tabindex="-1"'+(summary?' aria-describedby="reviewSummary"':'')+'>Does this reflect what you meant?</h3><span id="reviewSummary" hidden>'+esc(summary)+'</span>'+printed(r)+'<div class="actions">'+pb('edit','Revise')+pb('confirm',suggests(t)&&!s?'Confirm first response':'Confirm','primary')+'</div>'
+ let check='Does this response reflect how you feel?'
+ if(s)check='Is this the response you want to submit?'
+ else if(isMark(t))check='Are these the moments you wanted to mark?'
+ else if(t.goal.length===1&&has(t,'account')&&t.referent!=='feeling')check='Is this the account you want to submit?'
+ else if(t.time==='after'||(t.time==='replay'&&t.replayTarget==='past')||isPair(t)||isTrace(t))check='Does this response reflect how you felt?'
+ stage.innerHTML='<h3 tabindex="-1"'+(summary?' aria-describedby="reviewSummary"':'')+'>'+check+'</h3><span id="reviewSummary" hidden>'+esc(summary)+'</span>'+(standalone?responseReview(r):printed(r))+'<div class="actions">'+pb('edit','Revise')+pb('confirm',suggests(t)&&!s?'Confirm first response':'Confirm','primary')+'</div>'
  modal.scrollTop=0;stage.querySelector('h3')?.focus?.()
 }
 function confirmInitial(){
@@ -1476,8 +1798,8 @@ function confirmInitial(){
   '<p>Your first response stays as you gave it. You can use this word, reject it or give a different one.</p>'+
   '<div class="row" role="group" aria-label="Response to the suggested word">'+
   ['Accept','Reject','Replace'].map((name,i)=>pb('decide',name,'pill','aria-pressed="false" data-val="'+['accepted','rejected','replaced'][i]+'"')).join('')+'</div>'+
-  '<div id="replaceWord" hidden><label class="label" for="finalWord">Your word</label><input id="finalWord" type="text" maxlength="160" autocomplete="off"></div>'+
-  '<div id="labelError" role="alert" class="error"></div><div class="actions">'+pb('exit','Exit preview','text')+pb('finishLabel','Submit response','primary')+'</div></div>'
+  '<div id="replaceWord" hidden><label class="label" for="finalWord">Your word</label><input id="finalWord" spellcheck="false" autocomplete="off" type="text" maxlength="160" autocomplete="off"></div>'+
+  '<div id="labelError" role="alert" class="error"></div><div class="actions">'+pb('exit',standalone?'Clear session':'Exit preview','text')+pb('finishLabel','Submit response','primary')+'</div></div>'
  modal.scrollTop=0;stage.querySelector('h3').focus()
 }
 function chooseLabelDecision(value){
@@ -1502,21 +1824,32 @@ function finishLabel(){
  Object.assign(r,{suggestedLabel:word,labelTiming:nowTask().labelTiming,labelDecision:decision,finalLabel})
  commit()
 }
+function forgetVersions(record){
+ demo.history=demo.history.filter(r=>r.task!==record.task||r.report!==record.report)
+}
 function commit(){
  if(!answer.pending)return
  let r=answer.pending,t=nowTask();answer.pending=null;clearInterval(intervalId)
- if(demo.editing){let index=demo.editAt;if(t.overwrite==='retain')demo.history.push(demo.log[index]);demo.log[index]=r;return nextDemo()}
+ if(t.retention==='time'||t.retention==='detail')r.submitted=new Date().toISOString()
+ if(demo.editing){
+  const index=demo.editAt
+  if(r.status!=='answered')forgetVersions(r)
+  else if(t.overwrite==='retain')demo.history.push(demo.log[index])
+  demo.log[index]=r
+  return nextDemo()
+ }
  demo.log.push(r)
  if(['segment','window','frame'].includes(t.unit)||t.repeat!=='once'&&!references(t).length&&!isTrace(t)&&!isMark(t)){
- showDialog('Test response saved',printed(r)+'<div class="row">'+pb('another','Add another response')+pb('next',demo.j===study.tasks.length-1?'View records':'Next task','primary')+'</div>');return}
+ showDialog(standalone?'Response recorded':'Test response saved',(standalone?'':printed(r))+'<div class="row">'+pb('another','Add another response')+pb('next',demo.j===study.tasks.length-1?(standalone?'Finish':'View records'):'Next task','primary')+'</div>');return}
  nextDemo()
 }
 function showEnd(){
- clearInterval(intervalId)
+ clearInterval(intervalId);answer=null;lastPreviewControl=null
+ if(standalone)return sessionEnd()
  const body=demo.log.map((r,j)=>{let t=study.tasks[r.task-1],editable=['edit','delete'].includes(t.revision)&&!isMark(t)
  return '<h3>Task '+r.task+' / '+esc(r.name)+'</h3>'+printed(r)+(editable?pb('amend','Re-enter response','outline','data-idx="'+j+'"')+(t.revision==='delete'?pb('discard','Delete response','text','data-idx="'+j+'"'):''):'')}).join('')
  const comparison=demo.log.some(r=>r.suggestedLabel)?'<p class="note">Compare the suggested word with the participant’s decision. A match alone cannot tell you whether the suggestion influenced the report.</p>'+pb('downloadLabels','Save label comparisons'):''
- showDialog('Example records','<p>These are rehearsal responses. No answers, drawings or media are uploaded. Closing the preview clears them.</p>'+comparison+body+(demo.history.length?'<details><summary>Earlier versions</summary>'+demo.history.map(printed).join('')+'</details>':'')+'<p class="note">Ask what the person could recognise and what they could express. Check that the retained data preserves the distinction you needed.</p><div class="row">'+pb('repeat','Try again','primary')+pb('exit','Back to design')+'</div>')
+ showDialog('Example records','<p>These are rehearsal responses. No answers, drawings or media are uploaded. Closing the preview clears them.</p>'+comparison+body+(demo.history.length?'<details><summary>Earlier versions</summary>'+demo.history.map(printed).join('')+'</details>':'')+'<p class="note">Ask what helped the person recognise how they felt. How well did the response capture that experience? How well does the saved record capture it?</p><div class="row">'+pb('repeat','Try again','primary')+pb('exit','Back to design')+'</div>')
 }
 function highlight(el,v){el.classList.toggle('chosen',v);el.setAttribute('aria-pressed',String(v))}
 modal.addEventListener('change',e=>{let i=e.target.dataset.media,file=e.target.files?.[0];if(demo&&i!==undefined&&file)attachMedia(i,file)})
@@ -1526,7 +1859,7 @@ modal.addEventListener('click',e=>{
  if($('#fail'))$('#fail').textContent=''
  switch(pv){
  case 'ready':demo.practised.add(demo.j);previewTask();break
- case 'exit':modal.close();break
+ case 'exit':if(!standalone)modal.close();break
  case 'repeat':startPreview();break
  case 'another':demo.n++;previewTask();break
  case 'next':nextDemo();break
@@ -1564,9 +1897,17 @@ modal.addEventListener('click',e=>{
   saveAs('Affect-Studio-label-comparisons.json',JSON.stringify({study:study.title,rehearsal:true,comparisons},null,2),'application/json')
   break}
  case 'edit':reviseAnswer();break
- case 'discard':if(study.tasks[demo.log[i].task-1].overwrite==='retain')demo.history.push(demo.log[i]);demo.log.splice(i,1);showEnd();break
+ case 'discard':{
+  if(standalone&&!window.confirm('Delete this response and its earlier versions from this session?'))break
+  const removed=demo.log[i]
+  if(!removed||study.tasks[removed.task-1].revision!=='delete')break
+  demo.log.splice(i,1)
+  forgetVersions(removed)
+  showEnd();break
+ }
  case 'amend':demo.editing=true;demo.editAt=i;demo.backTo=[demo.j,demo.n];demo.j=demo.log[i].task-1;demo.n=demo.log[i].report-1;previewTask();break
  }
 })
 
+// End shared participant controls
 </script></body></html>

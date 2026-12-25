@@ -50,7 +50,7 @@ for(let i=0;i<3;i++){
  press('answer')
  assert(!!answer.pending)
  assert.equal(demo.log.length,i)
- assert($('#reviewpane').innerHTML.includes('Does this reflect what you meant?'))
+ assert($('#reviewpane').innerHTML.includes('Does this response reflect how you felt?'))
  // Going back without a change must not create another version.
  press('edit')
  press('answer')

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Affect Studio or its exported code in your research, please cite this software."
+type: software
+title: Affect Studio
+authors:
+  - family-names: Nave
+    given-names: Carla
+version: "2.1.0"
+date-released: 2026-12-25
+url: "https://helloasuka.github.io/affect-studio/"
+repository-code: "https://github.com/helloasuka/affect-studio"
